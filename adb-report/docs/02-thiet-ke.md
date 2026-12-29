@@ -697,7 +697,7 @@ Môi trường dự kiến để đo [18 quan hệ ở B2](#luoc-do-co-so) là S
 
 ### Phân tích khối lượng truy vấn
 
-Nguồn dự toán là [bản phân tích tần suất và tải trọng](../../../FitLifeHub-Tan-suat-va-tai-trong.pdf) trang 1–4. [Sổ chung](FitLifeHub.xlsx) dùng tần suất K01–K10 và phân bổ nhánh của bản này. Các hệ số chi tiết khác là giả định mô phỏng có thể điều chỉnh trong sổ. Xem số đo thực nghiệm [Q01](#q01-a) và [Q02](#q02-a) để đối chiếu với dự toán.
+Nguồn dự toán là [bản phân tích tần suất và tải trọng](../../../FitLifeHub-Tan-suat-va-tai-trong.pdf) trang 1–4. [Sổ chung](FitLifeHub.xlsx) dùng tần suất K01–K10 và phân bổ nhánh của bản này. Các hệ số chi tiết khác là giả định mô phỏng có thể điều chỉnh trong sổ. Xem số đo thực nghiệm [Q01](#q01-a), [Q02](#q02-a), [Q03](#q03-a), [Q04](#q04-a) và [Q05](#q05-a) để đối chiếu với dự toán.
 
 - **K** là một lượt nghiệp vụ. **T** là một thao tác bên trong lượt. Số lần gọi T mỗi ngày bằng lượt K nhân số lần thực hiện bình quân, kể cả trường hợp đọc rồi từ chối ghi.
 - **TruyXuat** tách 166 dòng theo T, quan hệ và loại I/R/U/D. Với mỗi dòng, tải ngày bằng số lần gọi nhân số dòng dự kiến xét hoặc thay đổi. MaTran ghi các đường truy xuất nghiệp vụ. Số đọc nội bộ để kiểm tra khóa, số trang đọc và thời gian chờ phải đo riêng.
@@ -814,9 +814,101 @@ Trong phần Messages của lượt đối chiếu, Nguoi luôn phát sinh 1.377
 
 **Điểm nghẽn.** Cả ba kế hoạch đều quét chỉ mục phân cụm của HoaDon rồi nối bằng Nested Loops. Bước quét chiếm 89% chi phí ước lượng. Theo Messages, HoaDon phát sinh 11.402 lượt đọc logic trong mỗi lượt đối chiếu, chiếm từ 99,82% đến 100% tổng số lượt đọc tương ứng (11.422, 11.415 và 11.402). Ở ca thứ ba, bước quét trả 0 dòng nhưng vẫn đọc 11.402 trang logic. Các số này thuộc lượt đối chiếu riêng, khác phạm vi trung bình trong bảng.
 
-**Liên hệ V1.** Cả 60 mẫu Q02 đều vượt 50 ms, nhanh nhất là 59,682 ms. Q02 liệt kê các gói, còn Q05 kiểm tra sự tồn tại của một gói hợp lệ. Cần đo Q05 và toàn bộ lượt xác thực dưới tải đồng thời để đánh giá mục tiêu tại cổng.
+**Liên hệ V1.** Cả 60 mẫu Q02 đều vượt 50 ms, nhanh nhất là 59,682 ms. Q02 liệt kê các gói, còn Q05 kiểm tra sự tồn tại của một gói hợp lệ. [Kết quả Q05](#q05-a) cho thấy phép kiểm tra có thể dừng sớm khi tìm thấy gói. Cần đo toàn bộ lượt xác thực dưới tải đồng thời để đánh giá mục tiêu tại cổng.
 
 **Phương án thử cho bản B.** SSMS gợi ý chỉ mục không phân cụm trên `HoaDon(TrangThai, MaHV, ThoiDiemThanhToan)`. Mức tác động 99,723% là ước lượng của bộ tối ưu. Ưu tiên kiểm tra phương án đặt MaHV trước TrangThai để tra lịch sử một hội viên, sau đó lọc khoảng thời gian thanh toán. So sánh từng phương án trên Q02, Q05 và Q14, đồng thời đo chi phí ghi của Q03 và Q04 trước khi chọn.
+
+<a id="q03-a"></a>
+
+##### Q03 · Lập hóa đơn và điều chỉnh dòng bán, bản A
+
+[Tệp Q03.rpt](../../results/baseline/Q03/Q03.rpt) ghi nhận 40 mẫu của [Q03](../../baseline/Q03-Lap-hoa-don.sql). Mỗi ca có 20 lượt đo và bộ đếm báo `OK`. Nhân viên N000016 lập đơn cho hội viên N034180 tại CN01 ngày 31/12/2025. Cả hai ca đều dùng lại nơi lập đã có của nhân viên trong ngày.
+
+| Ca | TB (ms) | Trung vị (ms) | Min–Max (ms) | CPU TB (ms) | Đọc logic TB |
+|---|---:|---:|---:|---:|---:|
+| 1 · Lập đơn hai dòng | 0,727 | 1,001 | 0,000–1,540 | 0,286 | 68 |
+| 2 · Lập đơn và điều chỉnh | 0,765 | 0,999 | 0,000–3,894 | 0,322 | 94 |
+
+**Tính đúng.** Truy vấn danh mục trả ba mã G01, SP002 và SP003. Đơn ở ca 1 có một G01 và một SP002. Ca 2 tăng số lượng G01 lên hai, xóa dòng SP002 rồi thêm lại một SP002. Cả hai kết quả trước khi hoàn tác đều có đúng hai dòng. Phép thử dừng ở hóa đơn chưa thanh toán.
+
+**Kế hoạch thực thi và số lượt đọc.** Hai cột ảnh liên kết tới từng câu lệnh theo thứ tự thực hiện trong SSMS. Số đọc dưới đây cộng theo bảng trong Messages của lượt đối chiếu từng ca.
+
+| Thao tác | Ảnh ca 1 | Ảnh ca 2 | Đọc logic mỗi lần thực hiện |
+|---|---|---|---:|
+| Kiểm tra kỳ công tác | [Câu 1](../../results/baseline/Q03/plan-01-01.png) | [Câu 1](../../results/baseline/Q03/plan-02-01.png) | 2 |
+| Tra nơi lập theo ngày | [Câu 2](../../results/baseline/Q03/plan-01-02.png) | [Câu 2](../../results/baseline/Q03/plan-02-02.png) | 2 |
+| Đối chiếu chi nhánh | [Câu 3](../../results/baseline/Q03/plan-01-03.png) | [Câu 3](../../results/baseline/Q03/plan-02-03.png) | 2 |
+| Tra mặt hàng, tồn kho và gói cung cấp | [Câu 4](../../results/baseline/Q03/plan-01-04.png) | [Câu 4](../../results/baseline/Q03/plan-02-04.png) | 18 |
+| Thêm hóa đơn | [Câu 5](../../results/baseline/Q03/plan-01-05.png) | [Câu 5](../../results/baseline/Q03/plan-02-05.png) | 7 |
+| Thêm hai dòng bán | [Câu 6](../../results/baseline/Q03/plan-01-06.png) | [Câu 6](../../results/baseline/Q03/plan-02-06.png) | 20 |
+| Sửa số lượng G01 | — | [Câu 7](../../results/baseline/Q03/plan-02-07.png) | 3 |
+| Xóa dòng SP002 | — | [Câu 8](../../results/baseline/Q03/plan-02-08.png) | 6 |
+| Thêm lại SP002 | — | [Câu 9](../../results/baseline/Q03/plan-02-09.png) | 10 |
+
+SQL Server dùng Clustered Index Seek để tra kỳ công tác, nơi lập, danh mục và kiểm tra các khóa ngoại. Khi xóa dòng bán, SQL Server dò ChiTietGoi để kiểm tra tham chiếu và không tìm thấy gói đã cấp cho dòng này. Các tỷ lệ chi phí trong ảnh chỉ có ý nghĩa trong từng câu lệnh.
+
+Ba thao tác điều chỉnh phát sinh thêm 19 lượt đọc ở lượt đối chiếu, nâng tổng từ 51 lên 70. Trong 20 lượt đo mỗi ca, bộ đếm của lô SQL tăng từ 68 lên 94 lượt đọc trung bình, chênh 26 lượt (38,2%). Hai nguồn có phạm vi thu thập khác nhau. Chưa xác định nguyên nhân chênh lệch giữa hai nguồn.
+
+**Đánh giá.** Mỗi ca có 8/20 mẫu hiển thị 0 ms. Độ phân giải thời gian ở thang đo này chưa đủ để kết luận từ chênh lệch trung bình 0,038 ms. Phép đo loại trừ hoàn tác và chưa tính chi phí COMMIT. Các kế hoạch hiện có chưa cho thấy điểm nghẽn cần thêm chỉ mục riêng cho Q03. Khi thử chỉ mục HoaDon cho Q02, Q05 và Q14, đo lại Q03 để đánh giá chi phí duy trì chỉ mục lúc ghi. Nhánh tạo mới NoiLapTheoNgay và tranh chấp giữa các phiên chưa được thử trong hai ca này.
+
+<a id="q04-a"></a>
+
+##### Q04 · Thanh toán, trừ kho, cấp gói và xét hạng, bản A
+
+[Tệp Q04.rpt](../../results/baseline/Q04/Q04.rpt) ghi nhận 40 mẫu của [Q04](../../baseline/Q04-Thanh-toan.sql). Mỗi ca có 20 lượt đo, bộ đếm báo `OK`. Hóa đơn mẫu được lập trước khi bấm giờ. Mỗi lượt được hoàn tác sau khi đo nên số liệu chưa bao gồm chi phí COMMIT.
+
+| Ca | TB (ms) | Trung vị (ms) | Min–Max (ms) | CPU TB (ms) | Đọc logic TB |
+|---|---:|---:|---:|---:|---:|
+| 1 · Hỗn hợp, lên Platinum | 141,942 | 141,155 | 134,370–161,712 | 141,264 | 11.534 |
+| 2 · Bán lẻ, giữ Gold | 111,044 | 111,457 | 100,268–119,967 | 110,249 | 11.485 |
+
+**Tính đúng.** Hội viên N034180 tại CN01 được giảm 5% theo hạng Gold trước khi xét lại hạng. Cả hai ca đều trừ một SP002 và còn tồn 0 trước khi hoàn tác. Chi tiêu trong kỳ từ 01/01/2025 đến hết 31/12/2025 bằng 11.335.010 đồng đã thu trước đó cộng số thực thu của đơn mới.
+
+| Ca | Tổng tiền (đ) | Giảm (đ) | Thực thu (đ) | Chi tiêu 12 tháng (đ) | Điểm trong kỳ | Hạng sau thu | Gói cấp |
+|---|---:|---:|---:|---:|---:|---|---:|
+| 1 · Hai G01 và một SP002 | 8.620.000 | 431.000 | 8.189.000 | 19.524.010 | 195 | Platinum | 2 |
+| 2 · Một SP002 | 220.000 | 11.000 | 209.000 | 11.544.010 | 115 | Gold | 0 |
+
+Ca 1 tạo hai đơn vị G01 cùng dòng bán, có `ThuTuGoi` lần lượt là 1 và 2. Cảnh báo loại giá trị NULL xuất hiện khi `COUNT(DISTINCT sp.MaHang)` bỏ qua dòng G01 do phép nối trái với SanPhamBanLe. Phép đếm vẫn cho đúng một mã sản phẩm cần trừ kho. Ca 2 thực hiện câu cấp gói với 0 dòng được thêm và bỏ qua cập nhật HoiVien vì hạng giữ nguyên.
+
+**Kế hoạch thực thi.** Mỗi liên kết mở ảnh SSMS của một câu lệnh. Hai cột số đọc lấy từ Messages của lượt đối chiếu riêng, gồm cả Worktable. Bảng thời gian phía trên dùng trung bình của 20 lượt đo mỗi ca.
+
+| Thao tác | Ảnh ca 1 | Ảnh ca 2 | Đọc logic ca 1 | Đọc logic ca 2 |
+|---|---|---|---:|---:|
+| Tra hóa đơn và tỷ lệ giảm theo hạng | [Câu 1](../../results/baseline/Q04/plan-01-01.png) | [Câu 1](../../results/baseline/Q04/plan-02-01.png) | 9 | 9 |
+| Tính tổng tiền, đếm sản phẩm và gói | [Câu 2](../../results/baseline/Q04/plan-01-02.png) | [Câu 2](../../results/baseline/Q04/plan-02-02.png) | 20 | 14 |
+| Ghi nhận thanh toán | [Câu 3](../../results/baseline/Q04/plan-01-03.png) | [Câu 3](../../results/baseline/Q04/plan-02-03.png) | 3 | 3 |
+| Trừ tồn kho | [Câu 4](../../results/baseline/Q04/plan-01-04.png) | [Câu 4](../../results/baseline/Q04/plan-02-04.png) | 9 | 7 |
+| Cấp từng đơn vị gói | [Câu 5](../../results/baseline/Q04/plan-01-05.png) | [Câu 5](../../results/baseline/Q04/plan-02-05.png) | 32 | 5 |
+| Đọc hạng hiện tại | [Câu 6](../../results/baseline/Q04/plan-01-06.png) | [Câu 6](../../results/baseline/Q04/plan-02-06.png) | 2 | 2 |
+| Tính chi tiêu 12 tháng (T20) | [Câu 7](../../results/baseline/Q04/plan-01-07.png) | [Câu 7](../../results/baseline/Q04/plan-02-07.png) | 11.441 | 11.441 |
+| Chọn hạng theo hạn mức | [Câu 8](../../results/baseline/Q04/plan-01-08.png) | [Câu 8](../../results/baseline/Q04/plan-02-08.png) | 2 | 2 |
+| Cập nhật hạng khi thay đổi | [Câu 9](../../results/baseline/Q04/plan-01-09.png) | — | 4 | — |
+| **Tổng** | | | **11.522** | **11.483** |
+
+**Điểm nghẽn V4.** Ở cả hai ca, câu 7 quét chỉ mục phân cụm của HoaDon với 11.402 lượt đọc logic và 0 lượt đọc vật lý để lọc ra 13 hóa đơn, so với 4 hóa đơn ước lượng. SQL Server dùng Nested Loops để tra ChiTietHoaDon theo khóa, đọc thêm 39 trang logic và lấy 25 dòng ở ca 1, 24 dòng ở ca 2. Tổng 11.441 lượt đọc của T20 chiếm **99,30%** ở ca 1 và **99,63%** ở ca 2. Tỷ lệ này đo lượng đọc. Chênh lệch 30,898 ms giữa hai trung bình chưa thể quy riêng cho việc cấp gói hay đổi hạng.
+
+**Phương án thử cho bản B.** Q04 và [Q02](#q02-a) cùng quét HoaDon khi tra lịch sử của một hội viên. SSMS gợi ý `HoaDon(TrangThai, MaHV, ThoiDiemThanhToan)` với mức tác động ước tính 99,863% cho câu 7. Thử thêm phương án `HoaDon(MaHV, TrangThai, ThoiDiemThanhToan) INCLUDE (GiamGiaTheoHang)` để đọc cả khoản giảm khi tính thực thu. Đo riêng T20–T21 qua Q14, kiểm tra lợi ích trên Q02, Q04, Q05 và chi phí duy trì chỉ mục khi lập đơn, thanh toán ở Q03–Q04. Hai ca đơn phiên chưa đánh giá thời gian chờ giữa các quầy cùng thu.
+
+<a id="q05-a"></a>
+
+##### Q05 · Xác thực quyền tập Gym tại cổng, bản A
+
+[Q05](../../baseline/Q05-Xac-thuc-vao-tap.sql) kiểm tra quyền tập tại CN01 lúc 20 giờ 15 ngày 15/01/2025. [Q05.rpt](../../results/baseline/Q05/Q05.rpt) có 40 mẫu mỗi ca, cả hai bộ đếm đều báo `OK`. Kết quả khớp với danh sách gói của [Q02](#q02-a). N000001 có hai đơn vị G03 hợp lệ nên nhận `CoQuyenTap = 1`. N077000 không có gói phù hợp nên nhận `CoQuyenTap = 0`.
+
+| Ca và ảnh SSMS | TB (ms) | Trung vị (ms) | P95 (ms) | Min–Max (ms) | CPU TB (ms) | Đọc logic TB | Dưới 50 ms |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| [N000001 · Được vào](../../results/baseline/Q05/plan-01.png) | 0,431 | 0,000 | 1,141 | 0,000–1,894 | 0,303 | 53 | 40/40 |
+| [N077000 · Từ chối](../../results/baseline/Q05/plan-02.png) | 66,659 | 66,849 | 74,826 | 57,747–79,054 | 66,241 | 11.415 | 0/40 |
+
+**Vì sao cùng kế hoạch nhưng thời gian khác nhau?** Cả hai ca đều dùng Clustered Index Scan trên HoaDon và Nested Loops (Left Semi Join) để kiểm tra `EXISTS`. Trong lượt đối chiếu, Messages ghi nhận hai mức đọc khác nhau.
+
+- **Được vào.** SQL Server tìm thấy gói hợp lệ đầu tiên sau 30 lượt đọc logic trên HoaDon nên có thể dừng sớm. Tổng cộng có 47 lượt đọc trên tất cả các bảng. Ở Q02, việc liệt kê đủ gói cho cùng hội viên và ngày cần 11.402 lượt đọc riêng trên HoaDon.
+- **Từ chối.** Phép quét HoaDon không trả dòng nào và cần 11.402 trong tổng số 11.409 lượt đọc logic (99,94%). Dù số lượt đọc vật lý bằng 0, lần đo nhanh nhất của ca này vẫn mất 57,747 ms.
+
+**Đánh giá V1.** Cả 40 lượt từ chối đều vượt ngưỡng 50 ms ngay trong một phiên. Ca được vào có 24 mẫu hiển thị 0 ms do độ phân giải thời gian. Kết quả nhanh của N000001 phụ thuộc vào việc tìm được gói sớm. Khi thử bản B, cần giữ cả hai ca và bổ sung hội viên có gói nằm cuối thứ tự quét. Tỷ lệ hai ca trong phép đo không đại diện cho lưu lượng thực tế tại cổng. Q05 chưa bao gồm dò lượt mở (Q06), ghi lượt vào (Q07) hay thời gian chờ dưới tải đồng thời.
+
+**Phương án thử cho bản B.** SSMS đề xuất `HoaDon(TrangThai, MaHV, ThoiDiemThanhToan)` với mức tác động ước tính 99,6304%. Đối chiếu với phương án đặt MaHV trước tại [Q04](#q04-a). So sánh số lượt đọc, P95 và số lượt vượt ngưỡng của từng ca, đồng thời kiểm tra chi phí ghi ở Q03 và Q04.
 
 ##### Phạm vi đánh giá V1–V5
 
