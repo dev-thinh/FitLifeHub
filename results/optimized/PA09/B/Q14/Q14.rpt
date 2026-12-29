@@ -24,7 +24,7 @@ Microsoft SQL Server 2005 XML Showplan
 
 
  SQL Server Execution Times:
-   CPU time = 0 ms,  elapsed time = 27 ms.
+   CPU time = 0 ms,  elapsed time = 0 ms.
 Table 'PA09_ChiTieu'. Scan count 0, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
 Microsoft SQL Server 2005 XML Showplan
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -32,7 +32,7 @@ Microsoft SQL Server 2005 XML Showplan
 
 
  SQL Server Execution Times:
-   CPU time = 0 ms,  elapsed time = 9 ms.
+   CPU time = 0 ms,  elapsed time = 20 ms.
 
  SQL Server Execution Times:
    CPU time = 0 ms,  elapsed time = 0 ms.
@@ -43,7 +43,7 @@ Microsoft SQL Server 2005 XML Showplan
 
 
  SQL Server Execution Times:
-   CPU time = 0 ms,  elapsed time = 9 ms.
+   CPU time = 0 ms,  elapsed time = 0 ms.
 
  SQL Server Execution Times:
    CPU time = 0 ms,  elapsed time = 0 ms.
@@ -59,7 +59,7 @@ N034180              11335010.00                             113                
    CPU time = 0 ms,  elapsed time = 0 ms.
 
  SQL Server Execution Times:
-   CPU time = 0 ms,  elapsed time = 47 ms.
+   CPU time = 0 ms,  elapsed time = 22 ms.
 
  SQL Server Execution Times:
    CPU time = 0 ms,  elapsed time = 0 ms.
@@ -92,7 +92,7 @@ Microsoft SQL Server 2005 XML Showplan
 
 
  SQL Server Execution Times:
-   CPU time = 0 ms,  elapsed time = 15 ms.
+   CPU time = 0 ms,  elapsed time = 0 ms.
 Table 'PA09_ChiTieu'. Scan count 0, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
 Microsoft SQL Server 2005 XML Showplan
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -100,7 +100,7 @@ Microsoft SQL Server 2005 XML Showplan
 
 
  SQL Server Execution Times:
-   CPU time = 0 ms,  elapsed time = 3 ms.
+   CPU time = 0 ms,  elapsed time = 7 ms.
 
  SQL Server Execution Times:
    CPU time = 0 ms,  elapsed time = 0 ms.
@@ -111,7 +111,7 @@ Microsoft SQL Server 2005 XML Showplan
 
 
  SQL Server Execution Times:
-   CPU time = 0 ms,  elapsed time = 8 ms.
+   CPU time = 0 ms,  elapsed time = 0 ms.
 
  SQL Server Execution Times:
    CPU time = 0 ms,  elapsed time = 0 ms.
@@ -127,7 +127,7 @@ N100000              4410000.00                              44                 
    CPU time = 0 ms,  elapsed time = 0 ms.
 
  SQL Server Execution Times:
-   CPU time = 0 ms,  elapsed time = 28 ms.
+   CPU time = 0 ms,  elapsed time = 12 ms.
 
  SQL Server Execution Times:
    CPU time = 0 ms,  elapsed time = 0 ms.
@@ -160,7 +160,7 @@ Microsoft SQL Server 2005 XML Showplan
 
 
  SQL Server Execution Times:
-   CPU time = 16 ms,  elapsed time = 10 ms.
+   CPU time = 0 ms,  elapsed time = 0 ms.
 Table 'PA09_ChiTieu'. Scan count 0, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
 Microsoft SQL Server 2005 XML Showplan
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -168,7 +168,7 @@ Microsoft SQL Server 2005 XML Showplan
 
 
  SQL Server Execution Times:
-   CPU time = 0 ms,  elapsed time = 6 ms.
+   CPU time = 0 ms,  elapsed time = 8 ms.
 
  SQL Server Execution Times:
    CPU time = 0 ms,  elapsed time = 0 ms.
@@ -179,7 +179,7 @@ Microsoft SQL Server 2005 XML Showplan
 
 
  SQL Server Execution Times:
-   CPU time = 0 ms,  elapsed time = 5 ms.
+   CPU time = 0 ms,  elapsed time = 8 ms.
 
  SQL Server Execution Times:
    CPU time = 0 ms,  elapsed time = 0 ms.
@@ -195,7 +195,7 @@ N021868              19532680.00                             195                
    CPU time = 0 ms,  elapsed time = 0 ms.
 
  SQL Server Execution Times:
-   CPU time = 16 ms,  elapsed time = 22 ms.
+   CPU time = 0 ms,  elapsed time = 17 ms.
 
  SQL Server Execution Times:
    CPU time = 0 ms,  elapsed time = 0 ms.
@@ -204,72 +204,72 @@ N021868              19532680.00                             195                
    CPU time = 0 ms,  elapsed time = 0 ms.
 MaQ  Ca          Ten                                                                                                  SoLanDo     AvgElapsed_ms                           Median_ms                               Min_ms                                  Max_ms                                  P95_ms                                  AvgCPU_ms                               AvgLogicalReads                         AvgSql_ms                               BoDem
 ---- ----------- ---------------------------------------------------------------------------------------------------- ----------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- -------------------
-Q14  1           N034180 • 12 hóa đơn                                                                                 20          2.086                                   0.655                                   0.000                                   20.999                                  NULL                                    0.180                                   7.00                                    0.180                                   OK
-Q14  2           N100000 • 1 hóa đơn                                                                                  20          0.450                                   0.000                                   0.000                                   1.013                                   NULL                                    0.084                                   7.00                                    0.085                                   OK
-Q14  3           N021868 • 25 hóa đơn                                                                                 20          0.300                                   0.000                                   0.000                                   2.002                                   NULL                                    0.066                                   7.00                                    0.067                                   OK
+Q14  1           N034180 • 12 hóa đơn                                                                                 20          0.427                                   0.500                                   0.000                                   1.009                                   NULL                                    0.069                                   7.00                                    0.069                                   OK
+Q14  2           N100000 • 1 hóa đơn                                                                                  20          0.276                                   0.159                                   0.000                                   1.005                                   NULL                                    0.055                                   7.00                                    0.056                                   OK
+Q14  3           N021868 • 25 hóa đơn                                                                                 20          0.201                                   0.000                                   0.000                                   1.011                                   NULL                                    0.070                                   7.00                                    0.070                                   OK
 
 MaQ  Ca          Lan         Elapsed_ms
 ---- ----------- ----------- ---------------------------------------
-Q14  1           1           11.999
-Q14  1           2           1.004
-Q14  1           3           0.000
-Q14  1           4           0.000
-Q14  1           5           20.999
-Q14  1           6           0.999
-Q14  1           7           1.001
-Q14  1           8           0.998
-Q14  1           9           1.002
+Q14  1           1           0.499
+Q14  1           2           1.006
+Q14  1           3           0.506
+Q14  1           4           0.499
+Q14  1           5           0.000
+Q14  1           6           1.009
+Q14  1           7           0.506
+Q14  1           8           0.502
+Q14  1           9           0.501
 Q14  1           10          0.000
-Q14  1           11          0.312
-Q14  1           12          0.000
-Q14  1           13          1.006
-Q14  1           14          0.000
-Q14  1           15          0.000
-Q14  1           16          0.000
+Q14  1           11          0.508
+Q14  1           12          0.498
+Q14  1           13          0.501
+Q14  1           14          0.500
+Q14  1           15          0.502
+Q14  1           16          0.500
 Q14  1           17          0.000
-Q14  1           18          1.383
+Q14  1           18          0.000
 Q14  1           19          0.000
-Q14  1           20          1.012
-Q14  2           1           1.001
+Q14  1           20          0.500
+Q14  2           1           1.005
 Q14  2           2           0.000
 Q14  2           3           0.000
 Q14  2           4           0.000
-Q14  2           5           0.999
-Q14  2           6           0.000
-Q14  2           7           1.000
-Q14  2           8           0.000
-Q14  2           9           0.000
-Q14  2           10          1.000
-Q14  2           11          0.000
-Q14  2           12          0.000
-Q14  2           13          1.013
-Q14  2           14          0.989
-Q14  2           15          0.998
-Q14  2           16          0.000
-Q14  2           17          0.000
-Q14  2           18          1.001
+Q14  2           5           0.318
+Q14  2           6           0.682
+Q14  2           7           0.499
+Q14  2           8           0.501
+Q14  2           9           0.502
+Q14  2           10          0.000
+Q14  2           11          0.508
+Q14  2           12          0.503
+Q14  2           13          0.000
+Q14  2           14          0.000
+Q14  2           15          0.000
+Q14  2           16          0.497
+Q14  2           17          0.502
+Q14  2           18          0.000
 Q14  2           19          0.000
-Q14  2           20          1.001
-Q14  3           1           0.000
-Q14  3           2           0.000
-Q14  3           3           0.000
-Q14  3           4           0.000
-Q14  3           5           1.000
+Q14  2           20          0.000
+Q14  3           1           0.502
+Q14  3           2           0.501
+Q14  3           3           0.499
+Q14  3           4           0.500
+Q14  3           5           0.000
 Q14  3           6           0.000
-Q14  3           7           0.000
-Q14  3           8           0.999
-Q14  3           9           0.000
+Q14  3           7           1.011
+Q14  3           8           0.512
+Q14  3           9           0.501
 Q14  3           10          0.000
-Q14  3           11          1.001
+Q14  3           11          0.000
 Q14  3           12          0.000
 Q14  3           13          0.000
 Q14  3           14          0.000
-Q14  3           15          2.002
+Q14  3           15          0.000
 Q14  3           16          0.000
 Q14  3           17          0.000
 Q14  3           18          0.000
 Q14  3           19          0.000
-Q14  3           20          1.001
+Q14  3           20          0.000
 
 
-Completion time: 2026-12-29T19:23:05.0137714+07:00
+Completion time: 2026-12-29T20:12:00.2477400+07:00

@@ -52,7 +52,7 @@ Microsoft SQL Server 2005 XML Showplan
 
 
  SQL Server Execution Times:
-   CPU time = 0 ms,  elapsed time = 211 ms.
+   CPU time = 0 ms,  elapsed time = 36 ms.
 
  SQL Server Execution Times:
    CPU time = 0 ms,  elapsed time = 0 ms.
@@ -67,7 +67,7 @@ Microsoft SQL Server 2005 XML Showplan
 
 
  SQL Server Execution Times:
-   CPU time = 0 ms,  elapsed time = 15 ms.
+   CPU time = 0 ms,  elapsed time = 10 ms.
 
  SQL Server Execution Times:
    CPU time = 0 ms,  elapsed time = 0 ms.
@@ -81,7 +81,7 @@ Microsoft SQL Server 2005 XML Showplan
 
 
  SQL Server Execution Times:
-   CPU time = 0 ms,  elapsed time = 10 ms.
+   CPU time = 0 ms,  elapsed time = 4 ms.
 
  SQL Server Execution Times:
    CPU time = 0 ms,  elapsed time = 0 ms.
@@ -94,7 +94,7 @@ Microsoft SQL Server 2005 XML Showplan
 
 
  SQL Server Execution Times:
-   CPU time = 0 ms,  elapsed time = 9 ms.
+   CPU time = 0 ms,  elapsed time = 8 ms.
 
  SQL Server Execution Times:
    CPU time = 0 ms,  elapsed time = 0 ms.
@@ -108,7 +108,7 @@ Microsoft SQL Server 2005 XML Showplan
 
 
  SQL Server Execution Times:
-   CPU time = 16 ms,  elapsed time = 11 ms.
+   CPU time = 0 ms,  elapsed time = 8 ms.
 
  SQL Server Execution Times:
    CPU time = 0 ms,  elapsed time = 0 ms.
@@ -119,7 +119,7 @@ Microsoft SQL Server 2005 XML Showplan
 
 
  SQL Server Execution Times:
-   CPU time = 0 ms,  elapsed time = 6 ms.
+   CPU time = 0 ms,  elapsed time = 0 ms.
 
  SQL Server Execution Times:
    CPU time = 0 ms,  elapsed time = 0 ms.
@@ -130,7 +130,7 @@ Microsoft SQL Server 2005 XML Showplan
 
 
  SQL Server Execution Times:
-   CPU time = 0 ms,  elapsed time = 6 ms.
+   CPU time = 0 ms,  elapsed time = 9 ms.
 
  SQL Server Execution Times:
    CPU time = 0 ms,  elapsed time = 0 ms.
@@ -141,7 +141,7 @@ Microsoft SQL Server 2005 XML Showplan
 
 
  SQL Server Execution Times:
-   CPU time = 0 ms,  elapsed time = 5 ms.
+   CPU time = 0 ms,  elapsed time = 0 ms.
 
  SQL Server Execution Times:
    CPU time = 0 ms,  elapsed time = 0 ms.
@@ -152,7 +152,7 @@ Microsoft SQL Server 2005 XML Showplan
 
 
  SQL Server Execution Times:
-   CPU time = 0 ms,  elapsed time = 7 ms.
+   CPU time = 0 ms,  elapsed time = 8 ms.
 
  SQL Server Execution Times:
    CPU time = 0 ms,  elapsed time = 0 ms.
@@ -167,17 +167,17 @@ Microsoft SQL Server 2005 XML Showplan
 
 
  SQL Server Execution Times:
-   CPU time = 0 ms,  elapsed time = 15 ms.
+   CPU time = 0 ms,  elapsed time = 14 ms.
 MaHV                 ChiTieu12Thang                          DiemTrongKy          HangCu               HangMoi              TongTien                                GiamGiaTheoHang                         ThanhTien
 -------------------- --------------------------------------- -------------------- -------------------- -------------------- --------------------------------------- --------------------------------------- ---------------------------------------
 N034180              19524010.00                             195                  G                    P                    8620000.00                              431000.00                               8189000.00
 
 
  SQL Server Execution Times:
-   CPU time = 0 ms,  elapsed time = 0 ms.
+   CPU time = 0 ms,  elapsed time = 1 ms.
 
  SQL Server Execution Times:
-   CPU time = 16 ms,  elapsed time = 301 ms.
+   CPU time = 0 ms,  elapsed time = 106 ms.
 
  SQL Server Execution Times:
    CPU time = 0 ms,  elapsed time = 0 ms.
@@ -239,7 +239,7 @@ Microsoft SQL Server 2005 XML Showplan
 
 
  SQL Server Execution Times:
-   CPU time = 0 ms,  elapsed time = 26 ms.
+   CPU time = 0 ms,  elapsed time = 11 ms.
 
  SQL Server Execution Times:
    CPU time = 0 ms,  elapsed time = 0 ms.
@@ -253,7 +253,7 @@ Microsoft SQL Server 2005 XML Showplan
 
 
  SQL Server Execution Times:
-   CPU time = 0 ms,  elapsed time = 15 ms.
+   CPU time = 0 ms,  elapsed time = 6 ms.
 
  SQL Server Execution Times:
    CPU time = 0 ms,  elapsed time = 0 ms.
@@ -266,7 +266,7 @@ Microsoft SQL Server 2005 XML Showplan
 
 
  SQL Server Execution Times:
-   CPU time = 0 ms,  elapsed time = 18 ms.
+   CPU time = 0 ms,  elapsed time = 10 ms.
 
  SQL Server Execution Times:
    CPU time = 0 ms,  elapsed time = 0 ms.
@@ -281,7 +281,7 @@ Microsoft SQL Server 2005 XML Showplan
 
 
  SQL Server Execution Times:
-   CPU time = 0 ms,  elapsed time = 20 ms.
+   CPU time = 0 ms,  elapsed time = 11 ms.
 
  SQL Server Execution Times:
    CPU time = 0 ms,  elapsed time = 0 ms.
@@ -292,7 +292,7 @@ Microsoft SQL Server 2005 XML Showplan
 
 
  SQL Server Execution Times:
-   CPU time = 0 ms,  elapsed time = 8 ms.
+   CPU time = 0 ms,  elapsed time = 0 ms.
 
  SQL Server Execution Times:
    CPU time = 0 ms,  elapsed time = 0 ms.
@@ -303,7 +303,7 @@ Microsoft SQL Server 2005 XML Showplan
 
 
  SQL Server Execution Times:
-   CPU time = 16 ms,  elapsed time = 10 ms.
+   CPU time = 0 ms,  elapsed time = 10 ms.
 
  SQL Server Execution Times:
    CPU time = 0 ms,  elapsed time = 0 ms.
@@ -314,7 +314,7 @@ Microsoft SQL Server 2005 XML Showplan
 
 
  SQL Server Execution Times:
-   CPU time = 0 ms,  elapsed time = 9 ms.
+   CPU time = 0 ms,  elapsed time = 0 ms.
 
  SQL Server Execution Times:
    CPU time = 0 ms,  elapsed time = 0 ms.
@@ -325,7 +325,7 @@ Microsoft SQL Server 2005 XML Showplan
 
 
  SQL Server Execution Times:
-   CPU time = 0 ms,  elapsed time = 11 ms.
+   CPU time = 0 ms,  elapsed time = 7 ms.
 
  SQL Server Execution Times:
    CPU time = 0 ms,  elapsed time = 0 ms.
@@ -341,7 +341,7 @@ N034180              11544010.00                             115                
    CPU time = 0 ms,  elapsed time = 0 ms.
 
  SQL Server Execution Times:
-   CPU time = 16 ms,  elapsed time = 160 ms.
+   CPU time = 0 ms,  elapsed time = 96 ms.
 
  SQL Server Execution Times:
    CPU time = 0 ms,  elapsed time = 0 ms.
@@ -357,51 +357,51 @@ MaHoaDon             STT         ThuTuGoi    NgayBatDau NgayKetThuc
 
 MaQ  Ca          Ten                                                                                                  SoLanDo     AvgElapsed_ms                           Median_ms                               Min_ms                                  Max_ms                                  P95_ms                                  AvgCPU_ms                               AvgLogicalReads                         AvgSql_ms                               BoDem
 ---- ----------- ---------------------------------------------------------------------------------------------------- ----------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- -------------------
-Q04  1           Hỗn hợp • lên Platinum                                                                               20          6.026                                   1.004                                   0.000                                   80.514                                  NULL                                    0.798                                   100.35                                  2.838                                   OK
-Q04  2           Bán lẻ • giữ Gold                                                                                    20          4.899                                   2.499                                   1.000                                   53.995                                  NULL                                    1.066                                   51.00                                   1.079                                   OK
+Q04  1           Hỗn hợp • lên Platinum                                                                               20          0.827                                   1.000                                   0.499                                   1.509                                   NULL                                    0.403                                   100.00                                  0.410                                   OK
+Q04  2           Bán lẻ • giữ Gold                                                                                    20          0.752                                   0.500                                   0.000                                   4.014                                   NULL                                    0.299                                   51.00                                   0.300                                   OK
 
 MaQ  Ca          Lan         Elapsed_ms
 ---- ----------- ----------- ---------------------------------------
-Q04  1           1           80.514
-Q04  1           2           1.000
-Q04  1           3           1.000
-Q04  1           4           13.001
-Q04  1           5           1.000
-Q04  1           6           1.001
-Q04  1           7           1.001
-Q04  1           8           1.000
-Q04  1           9           1.002
-Q04  1           10          1.006
-Q04  1           11          0.997
-Q04  1           12          1.002
-Q04  1           13          1.995
-Q04  1           14          2.001
-Q04  1           15          0.000
-Q04  1           16          3.993
-Q04  1           17          2.003
-Q04  1           18          3.001
-Q04  1           19          1.995
-Q04  1           20          2.005
-Q04  2           1           53.995
-Q04  2           2           2.995
-Q04  2           3           1.995
-Q04  2           4           1.998
-Q04  2           5           2.999
-Q04  2           6           1.996
-Q04  2           7           1.000
-Q04  2           8           2.995
-Q04  2           9           1.003
-Q04  2           10          2.001
-Q04  2           11          2.004
-Q04  2           12          3.003
-Q04  2           13          2.001
-Q04  2           14          2.996
-Q04  2           15          2.003
-Q04  2           16          3.001
-Q04  2           17          2.998
-Q04  2           18          1.001
-Q04  2           19          3.002
-Q04  2           20          2.998
+Q04  1           1           0.997
+Q04  1           2           1.006
+Q04  1           3           1.005
+Q04  1           4           0.499
+Q04  1           5           1.004
+Q04  1           6           0.502
+Q04  1           7           0.499
+Q04  1           8           1.509
+Q04  1           9           1.000
+Q04  1           10          0.500
+Q04  1           11          0.502
+Q04  1           12          1.005
+Q04  1           13          0.501
+Q04  1           14          1.003
+Q04  1           15          1.006
+Q04  1           16          0.499
+Q04  1           17          1.007
+Q04  1           18          1.000
+Q04  1           19          0.499
+Q04  1           20          1.005
+Q04  2           1           0.999
+Q04  2           2           0.501
+Q04  2           3           0.500
+Q04  2           4           0.500
+Q04  2           5           4.014
+Q04  2           6           1.003
+Q04  2           7           1.007
+Q04  2           8           1.000
+Q04  2           9           1.005
+Q04  2           10          0.505
+Q04  2           11          0.000
+Q04  2           12          0.506
+Q04  2           13          0.500
+Q04  2           14          0.500
+Q04  2           15          0.500
+Q04  2           16          0.500
+Q04  2           17          0.000
+Q04  2           18          0.511
+Q04  2           19          0.497
+Q04  2           20          0.496
 
 
-Completion time: 2026-12-29T19:16:23.4495969+07:00
+Completion time: 2026-12-29T20:05:25.8230412+07:00
