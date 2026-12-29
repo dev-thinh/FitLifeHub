@@ -1392,7 +1392,9 @@ Bảng dùng số trung bình mỗi ca trong `AvgLogicalReads` và `AvgElapsed_m
 
 ### C9. Quyết định sau khi đo C và tác động lên mô hình
 
-Giữ cấu hình C đã đo làm mốc cho demo. [Kết quả A/B/C](04-ket-qua-ABC.md) bao gồm 30 ca một phiên. Bảng dưới chốt phạm vi sử dụng từng PA. Các thử nghiệm đồng thời vẫn cần thực hiện.
+[Dựng và kiểm tra hai database demo](../../optimized/demo/README.md) · [Cài final độc lập trên nguồn](../../optimized/final/README.md)
+
+Giữ cấu hình C đã đo làm mốc đối chiếu. Sau [đối chứng Q04 và Q14](04-ket-qua-ABC.md#doi-chung-pa09), demo chọn **18 bảng và 9 PA (PA01–PA08, PA10)**. Dùng Q04 và Q14 gốc với PA02/B3, giữ cách viết Q11 của PA07. Cài đặt C vẫn phục vụ tái lập phép đo 10 PA và có thêm bảng PA09.
 
 | PA | Quyết định | Căn cứ và giới hạn |
 |---|---|---|
@@ -1404,16 +1406,39 @@ Giữ cấu hình C đã đo làm mốc cho demo. [Kết quả A/B/C](04-ket-qua
 | PA06 | Giữ IX_PA06_Goi, tạm giữ IX_PA06_KyThu | Khi bật lại chỉ mục gói, Q12 giảm từ 22.187 xuống 4.931 lượt đọc. Q10 và Q12 trong C chọn IX_PA10_HoaDon. Cần thử riêng trước khi bỏ chỉ mục kỳ thu. |
 | PA07 | Giữ cách viết Q11 | Khớp 18 khung giờ mỗi chi nhánh. Đây là thay đổi câu SQL. |
 | PA08 | Giữ cho Q13 | Thời gian và CPU giảm trong số liệu quan sát, số đọc tăng. Đối soát chi nhánh theo ngày dạy khi chuyển PT. |
-| PA09 | Giữ cho kỳ đã kiểm chứng | Q14 đọc 7 trang mỗi ca. Chỉ dùng tổng khi đúng kỳ và đã cập nhật đủ giao dịch. |
+| PA09 | Loại khỏi demo, giữ minh chứng B và C | Tổng lưu sẵn giảm CPU và lượt đọc ở 5 ca nhưng không giảm độ trễ nhất quán. Tính từ nguồn tránh phải đồng bộ tổng khi ghi và trượt kỳ. |
 | PA10 | Giữ hai chỉ mục phân vùng trong C | Q10 và Q12 dùng chỉ mục hóa đơn. Chưa tách được lợi ích của phân vùng. Hai bảng gốc và khóa chính giữ nguyên. |
 
 **Đánh giá lại mô hình.** [Trước khi cài](../../results/optimized/C/before.rpt) có đủ 18 quan hệ cơ sở. [Script C](../../optimized/C/install.sql) giữ nguyên thuộc tính, khóa chính và khóa ngoại của các quan hệ này. EERD đã có thuộc tính dẫn xuất chi tiêu và quy tắc DX05. Kết quả [chuẩn hóa](#chuan-hoa) của 18 quan hệ vẫn áp dụng. C bổ sung 12 chỉ mục và một bảng dẫn xuất, nâng tổng số bảng của mô hình triển khai lên 19. Các bảng đề xuất ở C7 chưa được cài.
 
 - **PA03 và KB03.** Chỉ mục duy nhất trên `CheckIn(MaHV)` chỉ áp dụng khi `ThoiGianRa IS NULL`. Đây là cách thực thi DX05 trên toàn chuỗi. MaHV không trở thành khóa của lịch sử CheckIn. Thử Q06–Q07 từ hai cổng với cùng hội viên, chỉ một lượt mở được ghi nhận. Sau khi ghi ra, hội viên phải vào lại được.
 - **PA09 và KB01, KB02, KB05.** `PA09_ChiTieu(MaHV, TinhDen, TongChiTieu)` lưu một mốc gần nhất cho mỗi hội viên có trong bảng. Khóa MaHV xác định TinhDen và TongChiTieu. Bảng chưa có khóa ngoại tới HoiVien. Dữ liệu lặp lại tổng có thể tính từ HoaDon và ChiTietHoaDon, nên khóa chính không bảo đảm tổng đúng. [Đối soát C](../../results/optimized/C/verify.rpt) khớp 100.000 hội viên tại mốc 01/01/2026.
-- **Điều kiện dùng PA09 trong demo.** Khởi tạo tổng khi tạo hội viên hoặc tính từ nguồn nếu thiếu. Khi thanh toán, cập nhật hóa đơn, tổng và hạng trong cùng giao dịch, tuần tự hóa theo hội viên. Nếu khác mốc hoặc có sửa đổi chưa phản ánh, tính lại từ nguồn theo khoảng 12 tháng ở C5. Thử Q04 và Q14 với hai hóa đơn cùng hội viên, thanh toán lặp, rollback và khoản thu vừa ra khỏi kỳ. So tiền và hạng với truy vấn gốc sau từng ca. Chưa có minh chứng cho các ca này.
+- **Nếu thử lại PA09 trong tương lai.** Khởi tạo tổng khi tạo hội viên hoặc tính từ nguồn nếu thiếu. Khi thanh toán, cập nhật hóa đơn, tổng và hạng trong cùng giao dịch, tuần tự hóa theo hội viên. Nếu khác mốc hoặc có sửa đổi chưa phản ánh, tính lại từ nguồn theo khoảng 12 tháng ở C5. Thử Q04 và Q14 với hai hóa đơn cùng hội viên, thanh toán lặp, rollback và khoản thu vừa ra khỏi kỳ. So tiền và hạng với truy vấn gốc sau từng ca. Chưa có minh chứng cho các ca này.
 
 Nếu bổ sung cơ chế duy trì tổng, đo lại Q04, Q14 và các thao tác ghi liên quan. Nếu thay chỉ mục kỳ thu, kiểm tra Q03, Q04, Q10 và Q12. Giữ riêng kết quả cấu hình mới để so với C đã đo.
+
+<a id="giao-dich-demo"></a>
+
+### C10. Thiết kế giao dịch đồng thời cho tám kịch bản
+
+Áp dụng cho [FitLifeHub_Final](../../optimized/demo/README.md). Khi chạy cùng nghiệp vụ trên FitLifeHub_A, giữ nguyên quy trình giao dịch và ghi nhận riêng trường hợp thiếu ràng buộc duy nhất PA03 ở KB03. Đây là thiết kế và tiêu chí kiểm thử. Các lần đo A/B/C một phiên chưa kiểm chứng các tình huống bên dưới.
+
+**Quy ước chung.** Mỗi thao tác xác nhận dùng một giao dịch ngắn ở READ COMMITTED. Nhận dữ liệu nhập trước khi mở giao dịch, lấy khóa rồi đọc lại điều kiện ghi. Dùng `SET XACT_ABORT ON`, `TRY/CATCH`, hoàn tác khi `XACT_STATE() <> 0` trong nhánh lỗi và chỉ báo thành công sau COMMIT. Mã trả về âm của `sp_getapplock` phải dẫn tới hoàn tác. Phân biệt lỗi chờ quá hạn, deadlock và từ chối nghiệp vụ. Sau mất kết nối, tra lại trạng thái theo mã giao dịch trước khi gửi lại.
+
+| Kịch bản | Ranh giới giao dịch và cách phối hợp | Hai phiên A, B và điều kiện đạt |
+|---|---|---|
+| [KB01](#kb01) · Hồ sơ | Khi đăng ký, khóa ứng dụng theo từng SĐT, CCCD đã chuẩn hóa và có giá trị. Khi sửa, khóa cả giá trị cũ và mới theo cùng thứ tự. Tra lại Nguoi và hai vai trò trước khi ghi. PA01 hỗ trợ tìm kiếm, không áp đặt duy nhất. | A và B đăng ký cùng khách. B đọc lại sau A, dùng lại định danh đã xác nhận hoặc yêu cầu phân biệt. Không tự ghép hai người chỉ vì trùng số điện thoại. |
+| [KB02](#kb02) · Thu tiền | Mỗi lần sửa nháp khóa hóa đơn và kiểm tra còn nháp. Khi thu, khóa dòng HoiVien trước rồi HoaDon bằng `UPDLOCK, HOLDLOCK`. Kiểm tra lại chủ đơn, nơi bán và trạng thái. Áp dụng [C6.2](#ton-kho), tính hạng từ nguồn trong giao dịch. Q14 độc lập khi ghi hạng cũng khóa cùng hội viên. | Hai đơn khác nhau của cùng hội viên, cùng kỳ. B phải thấy khoản A đã xác nhận. So hạng cuối với Q14 tính lại sau cả hai khoản. Thử thu lặp cùng đơn và sửa nháp khi đang thu, không cấp gói hai lần. |
+| [KB03](#kb03) · Cổng | Xác thực Q05, dò Q06 và ghi vào Q07 trong một giao dịch. PA03/B2 bảo vệ cả khi hai lần dò đều trống. Chỉ báo đã có lượt mở khi xác định xung đột đúng chỉ mục này. Ghi ra bằng UPDATE có điều kiện của Q07, kiểm tra ngay số dòng. | Hai cổng dùng hai MaCheckIn khác nhau cho cùng MaHV. Chỉ một lượt mở. Hai phiên đóng cùng lượt, đúng một lần đổi giờ ra. Sau đó được vào lại nếu còn quyền. |
+| [KB04](#kb04) · Lịch PT | Trước [khóa ngày ở C6.1](#khoa-lich), lấy khóa Shared theo mã PT để phối hợp KB06. Khóa Exclusive theo đơn vị gói (MaHoaDon, STT, ThuTuGoi) trước khi kiểm tra và hoàn thành. Đọc lại trạng thái lịch và Q09 ngay trong khóa. | A và B đặt cùng PT với giờ giao nhau, chỉ một lịch được giữ. Thử thêm hai lịch khác ngày tranh buổi cuối của cùng gói. Chỉ một buổi được chuyển sang hoàn thành. |
+| [KB05](#kb05) · Tồn kho | Dùng cùng quy trình thu của KB02 và [phép trừ có điều kiện ở C6.2](#ton-kho). Hai đơn của hai hội viên khác nhau để kiểm tra đúng tranh chấp trên TonKho. | Tồn ban đầu 1. A trừ, B chờ. Nếu A xác nhận thì B thiếu hàng. Nếu A hoàn tác thì B có thể mua. Kiểm tra cả đơn, tồn, gói, hạng và chi nhánh khác. |
+| [KB06](#kb06) · Điều chuyển | Lấy khóa Exclusive trên cùng tài nguyên PT của KB04. Đọc lại CongTac, KyDayTheoNgay và lịch liên quan trước khi đóng kỳ cũ và mở kỳ mới. Đề xuất từ chối chuyển nếu còn liên kết ngày dạy không hợp lệ sau chuyển, giữ nguyên lịch sử. | A chuyển PT, B đặt lịch tại nơi cũ từ ngày chuyển. Nếu A xác nhận trước, B phải kiểm tra lại và từ chối. Nếu B giữ lịch trước, A phải báo vướng lịch. Q13 vẫn tính buổi cũ đúng nơi. |
+| [KB07](#kb07) · Báo cáo chi nhánh | Đọc Q10 và Q11 của PA07 trong cùng giao dịch nhất quán theo quy ước báo cáo bên dưới. | A đang thu hoặc ghi lượt, B xem báo cáo. B không thấy thay đổi chưa xác nhận. Mở báo cáo mới sau COMMIT và đối chiếu theo nơi bán, nơi tập. |
+| [KB08](#kb08) · Doanh thu gói | Đọc tổng từng gói và xếp hạng Q12 trên cùng tập dữ liệu đã xác nhận, giữ các gói đồng hạng. | A thu đơn hỗn hợp, B xem báo cáo. Sau COMMIT, lần xem mới chỉ tăng phần dòng gói. Sau ROLLBACK, tổng không đổi. |
+
+**Thứ tự khóa lịch.** Mọi thao tác KB04 lấy khóa PT cấp nhân viên trước, rồi khóa ngày, rồi khóa đơn vị gói. Với mỗi nhóm, lấy đủ tài nguyên cũ và mới theo thứ tự mã cố định, bỏ trùng. KB06 lấy khóa PT cấp nhân viên ngay ở chế độ Exclusive. Dùng cùng tên tài nguyên, database, principal và chủ sở hữu Transaction. Nếu dữ liệu đọc lại làm thay đổi tập khóa, hoàn tác rồi lập lại tập khóa.
+
+**Đọc báo cáo.** Với KB07–KB08, ưu tiên SNAPSHOT trong một giao dịch đọc khi `snapshot_isolation_state_desc = 'ON'` trong sys.databases. Nếu chưa bật, dùng SERIALIZABLE cho đợt kiểm thử ngắn và ghi nhận thời gian chờ. Giữ nguyên cấu hình database. READ_COMMITTED_SNAPSHOT riêng lẻ chỉ bảo đảm ảnh chụp theo câu lệnh. Trả mức cô lập của phiên về READ COMMITTED sau khi kết thúc. Khi B chờ khóa, cho A kết thúc trước rồi mới đợi kết quả B.
 
 <a id="ung-dung"></a>
 
@@ -1426,10 +1451,10 @@ Nếu bổ sung cơ chế duy trì tổng, đo lại Q04, Q14 và các thao tác
 | Nghiệp vụ | Truy vấn trọng tâm | Phương án và ràng buộc | Kịch bản demo |
 |---|---|---|---|
 | K01 | Q01 | [PA01](#pa01) | [KB01 · Hồ sơ hội viên](#kb01) |
-| K02, K03, K04 | Q03, Q04, Q14 | [PA02](#pa02), [PA09](#pa09) · V4 | [KB02 · Mua gói và xét hạng](#kb02) |
+| K02, K03, K04 | Q03, Q04, Q14 | [PA02/B3](#pa02), tính chi tiêu từ hóa đơn · V4 | [KB02 · Mua gói và xét hạng](#kb02) |
 | K05, K06 | Q02, Q05, Q06, Q07 | [PA02](#pa02), [PA03](#pa03) · V1 | [KB03 · Vào và ra phòng tập](#kb03) |
 | K07, K08 | Q08, Q09 | [PA04](#pa04), [PA05](#pa05), [khóa lịch](#khoa-lich) · V2 | [KB04 · Đặt và sử dụng buổi PT](#kb04) |
-| K02, K03, K04 | Q03, Q04 | [Trừ tồn có điều kiện](#ton-kho), [PA02](#pa02), [PA09](#pa09) khi xét hạng trong C | [KB05 · Bán sản phẩm cuối](#kb05) |
+| K02, K03, K04 | Q03, Q04 | [Trừ tồn có điều kiện](#ton-kho), [PA02/B3](#pa02) khi xét hạng | [KB05 · Bán sản phẩm cuối](#kb05) |
 | K08, K10 | Q13 | [PA08](#pa08), lịch sử công tác · V5 | [KB06 · Điều chuyển và hoa hồng](#kb06) |
 | K09 | Q10, Q11 | [PA06](#pa06), [PA07](#pa07), [PA10](#pa10), [tổng hợp](#tong-hop-v3) · V3 | [KB07 · Hoạt động chi nhánh](#kb07) |
 | K09 | Q12 | [PA06](#pa06), [PA10](#pa10), [tổng hợp](#tong-hop-v3) | [KB08 · Doanh thu gói toàn chuỗi](#kb08) |

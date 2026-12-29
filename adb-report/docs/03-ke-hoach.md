@@ -59,7 +59,7 @@ Mỗi thành viên cần minh chứng tham gia cả bốn phần. Nộp báo cá
 
 #### C · Đánh giá theo tần suất
 
-- Đo 30 ca gốc của Q01–Q14 trên A và cấu hình cuối. Giữ riêng các ca bổ sung và kiểm thử đồng thời. Kiểm tra kết quả, trạng thái sau ghi, lỗi, tranh chấp và yêu cầu bắt buộc trước khi xét tốc độ.
+- Đã đo 30 ca gốc của Q01–Q14 trên A và C. [Đối chứng bổ sung](04-ket-qua-ABC.md#doi-chung-pa09) chỉ đo Q04 và Q14 tính từ hóa đơn trên C. Chưa có bộ đo riêng 30 ca trên FitLifeHub_Final. Giữ riêng các ca bổ sung và kiểm thử đồng thời. Kiểm tra kết quả, trạng thái sau ghi, lỗi, tranh chấp và yêu cầu bắt buộc trước khi xét tốc độ.
 - Tính riêng CPU (ms/ngày) và đọc logic (lượt/ngày) theo công thức `Σ tần suất thao tác/ngày × Σ (tỷ trọng ca × chi phí trung bình mỗi ca)`. Dùng cùng tần suất và tỷ trọng cho A và C. Tỷ trọng trong một thao tác phải cộng thành 1. Khi thiếu tỷ trọng, báo theo ca hoặc theo các giả định ghi rõ, không dùng số mẫu benchmark làm tỷ trọng thực tế.
 - Dùng [tần suất truy vấn](02-thiet-ke.md#q14) theo từng thao tác. Nếu Q05 đã bao gồm tra gói thì chỉ cộng Q02 cho lượt liệt kê độc lập. Nếu Q04 đã xét hạng thì chỉ cộng Q14 cho lần xét độc lập. Tách Q07 thành ghi vào và ghi ra. Không cộng chi phí của các phương án riêng để dự đoán chi phí tổ hợp.
 - Báo riêng độ trễ từng ca quan trọng, P95 khi đủ mẫu, số lượt vượt ngưỡng, lỗi, dung lượng và chi phí bảo trì. Tổng CPU giảm vẫn có thể đi kèm thời gian chờ tại cổng tăng. Đánh giá V1 trên toàn bộ bước tra quyền dưới tải, không suy ra từ Q06 đơn lẻ.
@@ -223,6 +223,19 @@ Ghi phiên bản hệ quản trị, cấu hình, bộ dữ liệu, tham số, m�
 <a id="demo"></a>
 
 ## 3. Kịch bản demo
+
+Đối chứng trên [hai database A và Final](../../optimized/demo/README.md) khôi phục từ cùng bản sao lưu. Dùng SSMS thu SQL và kế hoạch thực thi của từng kết nối. Kiểm tra dữ liệu đầu kỳ trước khi so sánh. Hai phiên tranh chấp trong cùng kịch bản phải kết nối cùng một database.
+
+### Kiểm thử hai phiên trước khi chạy xuyên suốt
+
+Áp dụng [ma trận giao dịch KB01–KB08](02-thiet-ke.md#giao-dich-demo) trên FitLifeHub_Final sau khi [verify-pair.sql](../../optimized/demo/verify-pair.sql) báo `PAIR_OK`. Nếu đối chứng trên A, mở cả hai phiên mới trên FitLifeHub_A. Ưu tiên KB04 và KB05 vì cần chứng minh hai yêu cầu cùng tranh một tài nguyên.
+
+1. Mở hai cửa sổ SSMS, kiểm tra cùng database và khác `@@SPID`. Lưu mã dữ liệu thử và trạng thái ban đầu. Dùng dữ liệu mới hoặc khôi phục cùng điểm xuất phát cho từng nhánh.
+2. A dừng sau khi giữ khóa hoặc ghi thay đổi, trước COMMIT. B gửi yêu cầu cạnh tranh. Ghi thời điểm B bắt đầu, kết quả hoặc trạng thái chờ. Chỉ tạm dừng trong bản thử.
+3. Cho A COMMIT, chờ B kết thúc. Dùng cửa sổ thứ ba đọc lại dữ liệu đã xác nhận. Thử lại với A ROLLBACK và đổi vai khi cần. Với báo cáo, mở giao dịch đọc mới sau khi A kết thúc.
+4. Lưu kết quả A, B, thời gian chờ và dữ liệu đối chiếu cuối theo từng KB. Kiểm tra cả hai phiên có `@@TRANCOUNT = 0`. Timeout hoặc deadlock chưa chứng minh quy tắc nghiệp vụ được thực thi. Ghi riêng ca chưa đạt và lỗi cần xử lý.
+
+### Diễn tập xuyên suốt
 
 Xem [bảng K → Q → PA → KB và đặc tả tám kịch bản](02-thiet-ke.md#ung-dung). Dùng bộ dữ liệu thử riêng, lưu trạng thái trước khi bắt đầu và chọn cùng tháng cho ngày mua, lượt tập, ngày dạy và điều chuyển. Ghi nhận số liệu báo cáo trước và sau để kiểm tra phần thay đổi trên nền dữ liệu lớn. Các lượt đo có ROLLBACK không tạo dữ liệu chuyển tiếp. Trong diễn tập, xác nhận các giao dịch thành công và chỉ hoàn tác giao dịch lỗi.
 

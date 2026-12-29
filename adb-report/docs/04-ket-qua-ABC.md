@@ -4,6 +4,10 @@
 
 Dùng [cấu hình C](../../optimized/C/README.md) với Q04 và Q14 của PA09, Q11 của PA07. Đã kiểm tra đúng nhãn ba tệp này, số mẫu từng ca và bộ đếm OK. Các dòng kết quả nghiệp vụ hiển thị trong báo cáo khớp A và B theo từng ca, kể cả số lần xuất hiện, sau khi chuẩn hóa khoảng trắng và bỏ qua thứ tự dòng. Q11 khớp 18 khung giờ ở mỗi chi nhánh. Đây là phép đo một phiên, chưa kiểm chứng tranh chấp đồng thời hay tổng chi tiêu khi trượt kỳ.
 
+## Phạm vi kết quả
+
+Bản C trong báo cáo sử dụng 10 PA và có bảng tổng PA09. [Hai database demo](../../optimized/demo/README.md) đều có 18 bảng. FitLifeHub_Final giữ 9 PA và tính chi tiêu từ hóa đơn. Bộ 670 mẫu của C không đại diện cho một lượt đo riêng trên FitLifeHub_Final.
+
 ## Đọc kết quả trước khi ra quyết định
 
 - **Q01–Q05** có cùng bản dựng SQL Server ở A và C. C giảm mạnh thời gian Q02, Q04 và ca Q05 bị từ chối. Q03 tăng 30 và 46 lượt đọc so với A, trong khi thời gian trung bình vẫn dưới 0,5 ms. Các mẫu rất ngắn có nhiều giá trị 0 ms, nên ưu tiên xem cả CPU và số đọc.
@@ -11,7 +15,26 @@ Dùng [cấu hình C](../../optimized/C/README.md) với Q04 và Q14 của PA09,
 - **Q07** tăng từ 15 và 9 lượt đọc ở B2 của PA03 lên 21 ở cả hai ca C. PA10 thêm chỉ mục trên CheckIn. Cần đối chứng riêng nếu muốn quy phần tăng cho PA10. Q13 ở C có số đọc bằng PA08/B nhưng cao hơn A.
 - **Q10 và Q12** có thời gian tăng dù CPU và số đọc giảm so với A. Q12 ở C có trung vị 470,409 ms, mẫu nhanh nhất mất 400,110 ms. Q12 trả đúng G04 với 9.265 gói và 41.692.500.000 đồng. Phép thử riêng dưới đây ủng hộ giữ IX_PA06_Goi cho Q12. Chưa tách được tác động của IX_PA06_KyThu.
 - **Q11** tại CN01 giảm từ 4.331,460 xuống 1.036,363 ms so với A, nhưng PA07/B riêng ghi 397,993 ms trên 17.0. Chưa thể kết luận PA10 làm chậm cách viết mới.
-- **PA09** trả đúng tiền và hạng, Q14 dùng 7 lượt đọc ở cả ba ca. Chưa có số đo chi phí duy trì tổng quá mốc 01/01/2026. Nếu cần tách lợi ích, chạy thêm Q04 và Q14 gốc ngay trên C và lưu riêng.
+- **PA09** giảm CPU và lượt đọc trong cả 5 ca. [Đối chứng Q04 và Q14](#doi-chung-pa09) cho thấy lợi ích về độ trễ chưa nhất quán. Demo dùng truy vấn gốc và giữ 18 bảng.
+
+<a id="doi-chung-pa09"></a>
+
+## Q04 và Q14 trên C khi bỏ qua bảng tổng PA09
+
+Hai đường tính chạy trên SQL Server 16.0.1000.6, mỗi bên 5 ca × 20 mẫu, tất cả bộ đếm OK. Cột số liệu theo thứ tự **dùng PA09 → tính từ hóa đơn**. Báo cáo lúc 22:18 mang nhãn A vì dùng SQL gốc trên C. Bảng PA09 vẫn tồn tại khi đo. 100 mẫu đối chứng được lưu riêng ngoài 670 mẫu của C.
+
+| Ca | Trung bình (ms) | CPU (ms) | Lượt đọc logic |
+|---|---:|---:|---:|
+| Q04 · Hỗn hợp | 0,752 → 0,702 | 0,324 → 0,373 | 132 → 167 |
+| Q04 · Bán lẻ | 0,626 → 0,553 | 0,258 → 0,328 | 83 → 118 |
+| Q14 · 12 hóa đơn | 0,255 → 0,250 | 0,054 → 0,116 | 7 → 43 |
+| Q14 · 1 hóa đơn | 0,201 → 0,300 | 0,045 → 0,054 | 7 → 10 |
+| Q14 · 25 hóa đơn | 0,175 → 0,350 | 0,057 → 0,242 | 7 → 82 |
+
+- [Q04 dùng PA09](../../results/optimized/C/Q04/Q04.rpt) và [Q04 tính từ hóa đơn](../../results/optimized/C/without-PA09/Q04.rpt) khớp tiền, chi tiêu, điểm, hạng, tồn và gói cấp. Đơn hỗn hợp thu 8.189.000 đồng, cấp hai gói và lên Platinum. Đơn bán lẻ thu 209.000 đồng và giữ Gold.
+- [Q14 dùng PA09](../../results/optimized/C/Q14/Q14.rpt) và [Q14 tính từ hóa đơn](../../results/optimized/C/without-PA09/Q14.rpt) khớp chi tiêu, điểm và hạng ở cả ba hội viên.
+
+**Chọn tính từ hóa đơn cho demo.** Chấp nhận chi phí CPU và lượt đọc cao hơn để tránh duy trì tổng khi thanh toán và trượt kỳ. Chênh lệch thời gian trung bình lớn nhất là 0,175 ms. Hai cách có cùng trung vị từng ca, 1 ms ở Q04 và 0 ms ở Q14. Chưa đo tải đồng thời hoặc chi phí chuyển kỳ. Nếu xét hạng thường xuyên cho hội viên có nhiều hóa đơn, cần đo lại theo tải đó trước khi áp dụng quyết định này.
 
 ## Kế hoạch thực thi Q10 và Q12
 

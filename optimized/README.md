@@ -1,5 +1,9 @@
 # Thực nghiệm A → B → C trên SSMS
 
+**[Dựng hai database demo A và Final](demo/README.md)** từ một bản sao lưu của nguồn C hoặc final. Nếu đã có cả hai đích, chỉ chạy [verify-pair.sql](demo/verify-pair.sql) trước khi diễn tập trên dữ liệu đầu kỳ.
+
+**[Cài final độc lập](final/README.md)** trên FitLifeHub khi cần thử riêng cấu hình 18 bảng và 9 PA. Có thể dựng cặp demo trực tiếp từ C mà không cần gỡ C. Bản C bên dưới giữ PA09 để tái lập benchmark.
+
 **[Chạy bản C trong SSMS](C/README.md)** để thử chung cả 10 PA. Xem [kết quả A/B](../adb-report/docs/02-thiet-ke.md#quyet-dinh-vat-ly). Bảng bên dưới dành cho thử nghiệm riêng từng PA trên bản sao FitLifeHub 2025.
 
 ## Phân công và tệp cần chạy

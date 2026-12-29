@@ -17,9 +17,20 @@ CSC12002 · 2627.ADB.01 · Đồ án nhóm trong 10 tuần
 
 [Đối chiếu schema.sql](02-thiet-ke.md#schema) xác nhận 18 bảng, 83 cột, 18 PK và 23 FK. [Tải trọng và 14 phép đo](02-thiet-ke.md#workload) dùng giả định 365 ngày cho 12 chi nhánh.
 
+## Trình diễn A và Final
+
+[Dựng và kiểm tra hai database](../../optimized/demo/README.md) trên cùng SQL Server. Dùng [verify-pair.sql](../../optimized/demo/verify-pair.sql) trước khi ghi dữ liệu demo. Cả hai bản đã được kiểm tra metadata, mỗi bản có 18 bảng, 18 khóa chính và không có bảng tổng PA09. Việc đối chiếu nội dung từng bảng cần kết quả `PAIR_OK` tại thời điểm bắt đầu diễn tập.
+
+| Database | Chỉ mục ngoài khóa chính | SQL nghiệp vụ |
+|---|---:|---|
+| FitLifeHub_A | 0 | Q01–Q14 gốc |
+| FitLifeHub_Final | 12 | PA01–PA08 và PA10. Dùng [Q11 viết lại](../../optimized/PA07/Q11.sql) và 13 Q gốc, gồm Q04 và Q14 |
+
+Giữ `FitLifeHub` làm nguồn. Các tệp benchmark có lệnh chuyển về nguồn, dữ liệu thử và vòng lặp đo. Khi tích hợp ứng dụng, chỉ lấy SQL nghiệp vụ và chọn kết nối trước khi mở giao dịch. Thu kế hoạch thực thi qua SSMS để kiểm tra chỉ mục thực dùng. Khi thử tranh chấp, hai phiên phải cùng dùng một database.
+
 ## Dữ liệu và thực nghiệm hiện tại
 
-Kết quả nạp trong SSMS khớp [thống kê của bộ dữ liệu 2025](../../data/du-lieu-2025/thong-ke.json) ở cả 18 bảng, tổng cộng **8.883.493 dòng**. Việc chuyển tệp vào `data/` không yêu cầu nạp lại CSDL đang dùng.
+Kết quả nạp trong SSMS khớp [thống kê của bộ dữ liệu 2025](../../data/du-lieu-2025/thong-ke.json) ở cả 18 bảng, tổng cộng **8.883.493 dòng**. Thư mục `data/` được bỏ qua trong Git. Các đường dẫn dữ liệu bên dưới dành cho máy đã có bộ dữ liệu cục bộ.
 
 | Thư mục từ gốc FitLifeHub | Nội dung |
 |---|---|
@@ -27,10 +38,10 @@ Kết quả nạp trong SSMS khớp [thống kê của bộ dữ liệu 2025](..
 | [data/du-lieu-2025/](../../data/du-lieu-2025/) | 18 tệp TSV, số dòng từng bảng và [tập lệnh nạp](../../data/du-lieu-2025/nap-du-lieu.sql) dành cho CSDL trống |
 | [baseline/](../../baseline/) | [14 tệp SQL độc lập](02-thiet-ke.md#q14) cho bản A trên lược đồ đã chuẩn hóa |
 | [results/baseline/](../../results/baseline/) | Kết quả trước tối ưu (A), chia theo Q01–Q14. Đã lưu tệp đo và ảnh SSMS cho cả 14 truy vấn. |
-| [results/optimized/](../../results/optimized/) | Minh chứng B theo PA, biến thể và mã Q. Xem [cách lưu kết quả](03-ke-hoach.md#luu-minh-chung). |
+| [results/optimized/](../../results/optimized/) | Minh chứng B theo PA và [kết quả tích hợp C](../../results/optimized/C/). Xem [cách lưu kết quả](03-ke-hoach.md#luu-minh-chung). |
 | [adb-report/](../) | [Báo cáo chính](../main.pdf), nguồn LaTeX, hình và tài liệu thiết kế |
 
-Bản A có 30 ca, 670 lượt đo. Bản B có 19 báo cáo truy vấn cho 10 cấu hình chính. Xem [kết quả và giới hạn đối chứng](02-thiet-ke.md#quyet-dinh-vat-ly). [Bản C đã chạy đủ 30 ca, 670 mẫu](04-ket-qua-ABC.md). Đã đối chứng Q12 và khôi phục bản C. Đã [chốt phạm vi từng PA và đánh giá tác động lên mô hình](02-thiet-ke.md#quyet-dinh-sau-c). Bước tiếp theo là chuẩn bị kiểm thử đồng thời cho [tám kịch bản demo](03-ke-hoach.md#demo).
+Bản A có 30 ca, 670 lượt đo. Bản B có 19 báo cáo truy vấn cho 10 cấu hình chính. Xem [kết quả và giới hạn đối chứng](02-thiet-ke.md#quyet-dinh-vat-ly). [Bản C đã chạy đủ 30 ca, 670 mẫu](04-ket-qua-ABC.md). Sau [đối chứng Q04 và Q14](04-ket-qua-ABC.md#doi-chung-pa09), [cấu hình demo](../../optimized/demo/README.md) giữ 18 bảng và 9 PA, loại PA09. Xem [đánh giá tác động lên mô hình](02-thiet-ke.md#quyet-dinh-sau-c), [thiết kế giao dịch](02-thiet-ke.md#giao-dich-demo) và [kế hoạch kiểm thử hai phiên](03-ke-hoach.md#demo).
 
 ## Cách đọc sổ chung
 
