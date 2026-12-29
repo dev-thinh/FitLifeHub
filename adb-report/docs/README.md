@@ -6,7 +6,7 @@ CSC12002 · 2627.ADB.01 · Đồ án nhóm trong 10 tuần
 
 **[Lược đồ logic sau chuẩn hóa gồm 18 quan hệ](02-thiet-ke.md#luoc-do-co-so)**, với [18 khóa chính](02-thiet-ke.md#khoa-chinh) và [23 khóa ngoại](02-thiet-ke.md#khoa-ngoai). Từ ánh xạ ban đầu, việc tách HoaDon và LichHen tạo thêm NoiLapTheoNgay và KyDayTheoNgay. [Kết quả kiểm chứng](02-thiet-ke.md#danh-gia-chuan-hoa), thiết kế vật lý và ma trận truy xuất cùng dùng lược đồ 18 quan hệ.
 
-[Đề gốc](2627-CSDLNC-DA.CLC.pdf) là căn cứ đối chiếu yêu cầu và thang điểm. Đã có kết quả bản A của [Q01](02-thiet-ke.md#q01-a), [Q02](02-thiet-ke.md#q02-a), [Q03](02-thiet-ke.md#q03-a), [Q04](02-thiet-ke.md#q04-a) và [Q05](02-thiet-ke.md#q05-a). Chưa có mã ứng dụng hay kết quả khảo sát.
+[Đề gốc](2627-CSDLNC-DA.CLC.pdf) là căn cứ đối chiếu yêu cầu và thang điểm. Đã phân tích [14 truy vấn bản A](02-thiet-ke.md#q14) và lập [bảng ánh xạ tám kịch bản demo](02-thiet-ke.md#ung-dung). Chưa có mã ứng dụng hay kết quả khảo sát.
 
 | Tài liệu | Nội dung cần xem |
 |---|---|
@@ -26,11 +26,11 @@ Kết quả nạp trong SSMS khớp [thống kê của bộ dữ liệu 2025](..
 | [data/](../../data/) | [Chương trình sinh và kiểm tra dữ liệu](../../data/sinh_du_lieu.py), dùng seed 2025 |
 | [data/du-lieu-2025/](../../data/du-lieu-2025/) | 18 tệp TSV, số dòng từng bảng và [tập lệnh nạp](../../data/du-lieu-2025/nap-du-lieu.sql) dành cho CSDL trống |
 | [baseline/](../../baseline/) | [14 tệp SQL độc lập](02-thiet-ke.md#q14) cho bản A trên lược đồ đã chuẩn hóa |
-| [results/baseline/](../../results/baseline/) | Kết quả trước tối ưu (A), chia theo Q01–Q14. Đã lưu tệp đo và ảnh SSMS của [Q01](../../results/baseline/Q01/), [Q02](../../results/baseline/Q02/), [Q03](../../results/baseline/Q03/), [Q04](../../results/baseline/Q04/) và [Q05](../../results/baseline/Q05/). |
+| [results/baseline/](../../results/baseline/) | Kết quả trước tối ưu (A), chia theo Q01–Q14. Đã lưu tệp đo và ảnh SSMS cho cả 14 truy vấn. |
 | [results/optimized/](../../results/optimized/) | Kết quả sau tối ưu (B), cùng mã truy vấn và tên tệp để so sánh với A |
 | [adb-report/](../) | [Báo cáo chính](../main.pdf), nguồn LaTeX, hình và tài liệu thiết kế |
 
-Bước hiện tại là [đo bản A trong SSMS](03-ke-hoach.md#ssms). Đã ghi nhận 340 mẫu qua Q01–Q05. Tiếp theo là [Q06 · Dò lượt chưa đóng](../../baseline/Q06-Do-luot-mo.sql). Lưu kết quả vào [results/baseline/Q06/](../../results/baseline/Q06/) theo [quy ước lưu minh chứng](03-ke-hoach.md#luu-minh-chung). Các tệp tự tách lượt làm nóng, đo và đối chiếu XML cho 30 ca. Số dòng nạp và kết quả dự kiến dùng để đối chiếu dữ liệu. Thời gian, số trang đọc và kế hoạch thực thi cần lấy từ từng lần chạy.
+Bản A có 30 ca, 670 lượt đo. Đã chuẩn bị [SQL và phân công PA01–PA10](../../optimized/README.md) theo [quy trình A → B → C](03-ke-hoach.md#abc). Đã nhận minh chứng PA03/B1. Chưa chốt cấu hình cuối. Xem [các phương án bản B](02-thiet-ke.md#phuong-an-b), [kiểm soát giao dịch](02-thiet-ke.md#kiem-soat-dong-thoi), [bảng tổng hợp](02-thiet-ke.md#tong-hop-v3), [quy ước lưu minh chứng](03-ke-hoach.md#luu-minh-chung) và [kế hoạch diễn tập](03-ke-hoach.md#demo).
 
 ## Cách đọc sổ chung
 

@@ -37,6 +37,36 @@ Mỗi thành viên cần minh chứng tham gia cả bốn phần. Nộp báo cá
 
 ## 2. Kế hoạch thực nghiệm
 
+<a id="abc"></a>
+
+### Thực nghiệm A → B → C
+
+[Xem phân công và hướng dẫn SSMS cho cả 10 PA](../../optimized/README.md). Nhóm tự thu minh chứng. Mỗi PA chỉ có một cấu hình B chính. Dấu ⭐ trong bảng phân công và đầu tệp SQL chỉ bản ưu tiên đo, các biến thể còn lại được giữ để đối chứng khi cần. Giữ kết quả PA03/B1 đã thu làm đối chiếu bổ sung. Không có vòng thử tổ hợp trung gian.
+
+| Giai đoạn | Phạm vi | Minh chứng |
+|---|---|---|
+| A · Đối chứng | Dữ liệu 2025 và truy vấn gốc. Kiểm tra môi trường và đo lại phần cần thiết nếu khác máy hoặc cấu hình | Kết quả và kế hoạch trước tối ưu |
+| B · Từng PA | Mỗi lần chỉ áp dụng cấu hình của một PA. Sau khi đo, gỡ về A. Chỉ thử thêm biến thể khi cần giải thích vấn đề | Một index.rpt cho mỗi cấu hình thay đổi cấu trúc, báo cáo và ảnh theo từng Q |
+| C · Tổng thể | Cài đồng thời các PA được chọn trên một máy, đo đủ Q01–Q14 và so với A trên chính máy đó | Danh sách PA, dung lượng, kết quả từng ca và ghi nhận tác động chéo |
+
+| TV1 | Đo B | TV2 | Đo B |
+|---|---|---|---|
+| PA03 · B2 | Q06, Q07 | PA02 · B3 | Q02, Q03, Q04, Q05, Q14 |
+| PA07 | Q11 riêng | PA06 | Q10, Q12 |
+| PA04 | Q08 | PA01 | Q01 |
+| PA05 | Q09 | PA08 | Q13 |
+| PA10 | Q10, Q11 gốc, Q12 | PA09 | Q04 và Q14 riêng |
+
+Ở C, kiểm tra thêm ảnh hưởng của PA03 lên Q11, PA02 lên Q08, Q10 và Q12, PA06 lên Q03 và Q04, cũng như chi phí cập nhật lịch và hồ sơ. Khi có suy giảm, lặp cặp thử có và không có thành phần nghi ngờ trên các ca bị ảnh hưởng. Không suy ra đóng góp riêng của từng chỉ mục trong một cấu hình chỉ từ kết quả chung. Ghi rõ giai đoạn và mã cấu hình trong DoKiem, giữ kết quả theo máy.
+
+#### C · Đánh giá theo tần suất
+
+- Đo 30 ca gốc của Q01–Q14 trên A và cấu hình cuối. Giữ riêng các ca bổ sung và kiểm thử đồng thời. Kiểm tra kết quả, trạng thái sau ghi, lỗi, tranh chấp và yêu cầu bắt buộc trước khi xét tốc độ.
+- Tính riêng CPU (ms/ngày) và đọc logic (lượt/ngày) theo công thức `Σ tần suất thao tác/ngày × Σ (tỷ trọng ca × chi phí trung bình mỗi ca)`. Dùng cùng tần suất và tỷ trọng cho A và B. Tỷ trọng trong một thao tác phải cộng thành 1. Khi thiếu tỷ trọng, báo theo ca hoặc theo các giả định ghi rõ, không dùng số mẫu benchmark làm tỷ trọng thực tế.
+- Dùng [tần suất truy vấn](02-thiet-ke.md#q14) theo từng thao tác. Nếu Q05 đã bao gồm tra gói thì chỉ cộng Q02 cho lượt liệt kê độc lập. Nếu Q04 đã xét hạng thì chỉ cộng Q14 cho lần xét độc lập. Tách Q07 thành ghi vào và ghi ra. Không cộng chi phí của các phương án riêng để dự đoán chi phí tổ hợp.
+- Báo riêng độ trễ từng ca quan trọng, P95 khi đủ mẫu, số lượt vượt ngưỡng, lỗi, dung lượng và chi phí bảo trì. Tổng CPU giảm vẫn có thể đi kèm thời gian chờ tại cổng tăng. Đánh giá V1 trên toàn bộ bước tra quyền dưới tải, không suy ra từ Q06 đơn lẻ.
+- Ghi kết luận giữ, loại hoặc cần đo thêm cho từng thành phần, kèm truy vấn được lợi, truy vấn chậm đi, mức chênh lệch và đường dẫn bằng chứng. Nếu chỉ đo được một phần, ghi phạm vi ước tính thay vì kết luận cho toàn hệ thống.
+
 ### Chọn truy vấn để đo
 
 [Phân tích tải](02-thiet-ke.md#workload) đối chiếu 55 thao tác trong 10 kịch bản với 18 quan hệ sau chuẩn hóa. Số liệu tại HoSoTV, TruyXuat và TaiGio là **ước tính để chọn ca thử**. Mỗi lần đo ghi mã Q, các thao tác T liên quan và bản A/B vào DoKiem. [Danh sách đầy đủ Q01–Q14](02-thiet-ke.md#q14) bao gồm cả các phép đo thành phần.
@@ -160,7 +190,13 @@ Lưu Results, Messages và kế hoạch thực thi của từng bản. Có thể
 
 #### Thư mục kết quả SSMS
 
-Từ thư mục gốc FitLifeHub, lưu mỗi truy vấn vào thư mục cùng mã trong [results/baseline/](../../results/baseline/) cho bản A hoặc [results/optimized/](../../results/optimized/) cho bản B. Mỗi bản đã có sẵn Q01–Q14. Giữ tệp SQL gốc trong [baseline/](../../baseline/).
+Giữ nguyên [SQL gốc](../../baseline/) và [minh chứng A hiện có](../../results/baseline/). Dùng thư mục riêng cho mỗi lần chạy, kể cả khi đo lại A. Ví dụ dưới đây dùng đường dẫn tương đối từ gốc repo.
+
+| Cấu hình | Thư mục ví dụ |
+|---|---|
+| A đo lại | `results/baseline/Q06/lan-02/` |
+| B độc lập | `results/optimized/vong-1/PA03/B1/lan-01/Q06/` |
+| C toàn hệ thống | `results/optimized/C/cau-hinh-01/lan-01/Q01/` |
 
 | Minh chứng | Ví dụ cho [Q02 bản A](../../results/baseline/Q02/) |
 |---|---|
@@ -168,7 +204,7 @@ Từ thư mục gốc FitLifeHub, lưu mỗi truy vấn vào thư mục cùng m�
 | Ảnh kế hoạch theo thứ tự ca | `plan-01.png`, `plan-02.png`, `plan-03.png` |
 | Kế hoạch gốc nếu lưu từ lưới kết quả | `plan-01.sqlplan`. Nếu một ca có nhiều kế hoạch, thêm số thứ tự câu lệnh như `plan-01-02.sqlplan`. |
 
-Bản B lưu cùng tên tại [results/optimized/Q02/](../../results/optimized/Q02/). Nếu giữ nhiều lần đo độc lập, dùng thư mục con `lan-01/`, `lan-02/` để tránh ghi đè. Xem [bộ minh chứng Q01](../../results/baseline/Q01/).
+Giữ tên tệp như bản A, chẳng hạn `Q06.rpt`, `plan-01.png`, `plan-02.png`. Ở cấp `lan-01/` lưu danh sách script đã áp dụng theo thứ tự, ảnh chỉ mục, dung lượng trước và sau, thông số môi trường. Tăng số lần đo khi lặp lại, đổi mã cấu hình khi thay thành phần.
 
 Trang DoKiem ghi mã thao tác và tham số ở cột D, số đọc logic và CPU ở L–M, kết quả đối chiếu ở O, đường dẫn ảnh và log ở P. Chỉ điền sau khi chạy.
 
@@ -176,7 +212,7 @@ Trang DoKiem ghi mã thao tác và tham số ở cột D, số đọc logic và 
 
 ### Đối chứng
 
-A là cách đọc hoặc ghi cơ sở. B thay đổi một phương án mỗi lần theo [thiết kế vật lý](02-thiet-ke.md#vat-ly). Lưu phiên bản hệ quản trị, cấu hình, bộ dữ liệu, tham số, mức đồng thời, cách làm nóng bộ nhớ, số lần chạy và số lỗi. So khớp kết quả trước khi diễn giải tốc độ. Nếu B gộp nhiều thay đổi, đo riêng từng thay đổi rồi đo bản kết hợp. Trang DoKiem dành cho số đo thực tế, ô trống là chưa đo.
+A là cách đọc hoặc ghi cơ sở. B thay đổi một phương án mỗi lần theo [thiết kế vật lý](02-thiet-ke.md#vat-ly). Lưu phiên bản hệ quản trị, cấu hình, bộ dữ liệu, tham số, mức đồng thời, cách làm nóng bộ nhớ, số lần chạy và số lỗi. So khớp kết quả trước khi diễn giải tốc độ. Ở C đo cấu hình tổng thể theo cùng điều kiện với A. Trang DoKiem dành cho số đo thực tế, ô trống là chưa đo.
 
 | Mã | Dữ liệu và thao tác | Minh chứng cần có |
 |---|---|---|
@@ -186,12 +222,21 @@ A là cách đọc hoặc ghi cơ sở. B thay đổi một phương án mỗi l
 | V4 | Cùng một hội viên thanh toán đồng thời ở hai quầy. Thử khoản thu đến biên 12 tháng khi không có giao dịch mới | Thời gian đến lúc có thể in, kết quả tính lại trên cùng dữ liệu và thời điểm, sai lệch nếu có |
 | V5 | PT có các kỳ A → B → A, các buổi trước và sau chuyển, buổi chưa có tiền | Nối LichHen → KyDayTheoNgay → CongTac. Bảng chi tiết theo MaLichHen, MaNV, NgayBatDauCongTac và MaCN. Tổng từng nơi khớp tổng các buổi đủ điều kiện |
 
+<a id="demo"></a>
+
 ## 3. Kịch bản demo
 
-1. **K01–K04.** Tạo hội viên, tra gói cung cấp theo chi nhánh và so sánh tồn kho hai chi nhánh, lập hóa đơn có hai đơn vị gói cùng dòng và một sản phẩm. Thử sửa, bỏ dòng rồi đối chiếu số tồn, người mua và từng ThuTuGoi.
-2. **K05–K06.** Tra gói còn hạn của hội viên theo loại và CungCap tại nơi vào, ghi vào và ra theo MaCheckIn. Trình bày chênh lệch thời gian giữa truy vấn gốc và bản thử.
-3. **K07–K08.** Chọn đơn vị gói thứ hai và một kỳ công tác. Dùng hai phiên yêu cầu cùng PT, ghi kết quả, sau đó hoàn thành buổi hợp lệ.
-4. **K10 và K09.** Chuyển PT sang nơi khác, kiểm tra lại buổi cũ và tổng hoa hồng. So sánh doanh thu theo nơi phát hành với lượt tập theo nơi vào.
+Xem [bảng K → Q → PA → KB và đặc tả tám kịch bản](02-thiet-ke.md#ung-dung). Dùng bộ dữ liệu thử riêng, lưu trạng thái trước khi bắt đầu và chọn cùng tháng cho ngày mua, lượt tập, ngày dạy và điều chuyển. Ghi nhận số liệu báo cáo trước và sau để kiểm tra phần thay đổi trên nền dữ liệu lớn. Các lượt đo có ROLLBACK không tạo dữ liệu chuyển tiếp. Trong diễn tập, xác nhận các giao dịch thành công và chỉ hoàn tác giao dịch lỗi.
+
+| Luồng | Thứ tự và dữ liệu dùng lại | Minh chứng cần lưu |
+|---|---|---|
+| Hội viên Gym | KB01 → KB02 → KB03 → KB07 và KB08. Dùng lại mã người, đơn đã thu và gói còn hạn. KB08 lấy dòng gói của KB02 | Hồ sơ, dòng nháp đã sửa và xóa, hạng trước và sau, mã lượt vào ra, giờ có mặt, chênh lệch doanh thu |
+| Dịch vụ PT | KB01 → KB02 → KB04 → KB06. Dùng hai hội viên khác nhau. Hoàn thành buổi trước và sau ngày chuyển | Mã hai phiên, lịch thành công và bị từ chối, số buổi còn lại, kỳ công tác và tiền theo từng nơi |
+| Bán lẻ | KB01 → KB05 → KB07. Đối chiếu thêm KB08 để loại dòng bán lẻ | Tồn hai chi nhánh, hai đơn, trạng thái sau khi cả hai phiên kết thúc và số tiền thực thu |
+
+Khi trình diễn chung, dùng lại dữ liệu KB01 và KB02, hoàn thành KB03–KB06 rồi mới chạy KB07 và KB08. Nếu chạy riêng từng luồng, dựng lại tiền điều kiện trên cùng bản dữ liệu đầu kỳ. Chọn khoảng sáu tháng của KB08 bao gồm tháng đang thử.
+
+**Kiểm chứng kỹ thuật.** Lưu kết quả hai phiên theo [C6](02-thiet-ke.md#kiem-soat-dong-thoi) và thời điểm làm mới theo [C7](02-thiet-ke.md#tong-hop-v3). Đối chiếu kết quả với Q10–Q12 tại cùng mốc. Kèm số đo A/B theo từng phương án, ghi rõ kết quả nào lấy từ benchmark và kết quả nào quan sát khi thao tác. Dùng phép thử V1 riêng để đánh giá tải tại cổng.
 
 ## 4. Truy vết bàn giao
 

@@ -22,6 +22,8 @@ Các đường truy xuất dùng [18 quan hệ sau chuẩn hóa](02-thiet-ke.md#
 
 ## 2. Mười kịch bản liên kết
 
+K01–K10 dùng để ước lượng tần suất và số lượt truy xuất. [Tám kịch bản demo KB01–KB08](02-thiet-ke.md#ung-dung) sử dụng lại các thao tác này theo [ba luồng diễn tập](03-ke-hoach.md#demo). Mỗi thao tác được tính theo mã K gốc để tránh tính hai lần khi nhiều luồng cùng lập đơn và thanh toán.
+
 | Mã | Nghiệp vụ | Dữ liệu và thao tác dự kiến | Tình huống kiểm chứng |
 | --- | --- | --- | --- |
 | K01 | Hồ sơ hội viên | Tra người theo mã, đối chiếu họ tên, số điện thoại, Email và CCCD. Ghi ngày đăng ký và hạng của hội viên. Khi người đó cũng là nhân viên, dùng chung định danh người. | Một người có hai vai trò vẫn chỉ có một hồ sơ liên hệ. Hai kết quả trùng tên không được tự gộp. |

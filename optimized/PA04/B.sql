@@ -1,0 +1,20 @@
+﻿-- ⭐ PA04 · Ưu tiên chạy trước trong giai đoạn B.
+USE [FitLifeHub];
+IF DB_NAME() <> N'FitLifeHub' OR DB_ID() <= 4 OR @@TRANCOUNT <> 0 OR (@@OPTIONS & 2) <> 0
+    THROW 51700, N'Mở phiên FitLifeHub mới ở chế độ tự động xác nhận.', 1;
+SET ANSI_NULLS, ANSI_PADDING, ANSI_WARNINGS, ARITHABORT, CONCAT_NULL_YIELDS_NULL, QUOTED_IDENTIFIER ON;
+SET NUMERIC_ROUNDABORT OFF;
+SET XACT_ABORT ON;
+SET LOCK_TIMEOUT 10000;
+BEGIN TRY
+    BEGIN TRANSACTION;
+    CREATE NONCLUSTERED INDEX IX_PA04_PT ON dbo.LichHen
+        (MaNV, Ngay, GioBatDau) INCLUDE (GioKetThuc, TrangThai);
+    CREATE NONCLUSTERED INDEX IX_PA04_Ngay ON dbo.LichHen
+        (Ngay, GioBatDau) INCLUDE (GioKetThuc, TrangThai, MaNV, MaHoaDon, STT, ThuTuGoi);
+    COMMIT TRANSACTION;
+END TRY
+BEGIN CATCH
+    IF XACT_STATE() <> 0 ROLLBACK TRANSACTION;
+    THROW;
+END CATCH;
