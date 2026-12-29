@@ -27,10 +27,10 @@ Kết quả nạp trong SSMS khớp [thống kê của bộ dữ liệu 2025](..
 | [data/du-lieu-2025/](../../data/du-lieu-2025/) | 18 tệp TSV, số dòng từng bảng và [tập lệnh nạp](../../data/du-lieu-2025/nap-du-lieu.sql) dành cho CSDL trống |
 | [baseline/](../../baseline/) | [14 tệp SQL độc lập](02-thiet-ke.md#q14) cho bản A trên lược đồ đã chuẩn hóa |
 | [results/baseline/](../../results/baseline/) | Kết quả trước tối ưu (A), chia theo Q01–Q14. Đã lưu tệp đo và ảnh SSMS cho cả 14 truy vấn. |
-| [results/optimized/](../../results/optimized/) | Kết quả sau tối ưu (B), cùng mã truy vấn và tên tệp để so sánh với A |
+| [results/optimized/](../../results/optimized/) | Minh chứng B theo PA, biến thể và mã Q. Xem [cách lưu kết quả](03-ke-hoach.md#luu-minh-chung). |
 | [adb-report/](../) | [Báo cáo chính](../main.pdf), nguồn LaTeX, hình và tài liệu thiết kế |
 
-Bản A có 30 ca, 670 lượt đo. Đã chuẩn bị [SQL và phân công PA01–PA10](../../optimized/README.md) theo [quy trình A → B → C](03-ke-hoach.md#abc). Đã nhận minh chứng PA03/B1. Chưa chốt cấu hình cuối. Xem [các phương án bản B](02-thiet-ke.md#phuong-an-b), [kiểm soát giao dịch](02-thiet-ke.md#kiem-soat-dong-thoi), [bảng tổng hợp](02-thiet-ke.md#tong-hop-v3), [quy ước lưu minh chứng](03-ke-hoach.md#luu-minh-chung) và [kế hoạch diễn tập](03-ke-hoach.md#demo).
+Bản A có 30 ca, 670 lượt đo. Bản B có 19 báo cáo truy vấn cho 10 cấu hình chính. Xem [kết quả và giới hạn đối chứng](02-thiet-ke.md#quyet-dinh-vat-ly). [Bản C đã chạy đủ 30 ca, 670 mẫu](04-ket-qua-ABC.md). Đã đối chứng Q12 và khôi phục bản C. Đã [chốt phạm vi từng PA và đánh giá tác động lên mô hình](02-thiet-ke.md#quyet-dinh-sau-c). Bước tiếp theo là chuẩn bị kiểm thử đồng thời cho [tám kịch bản demo](03-ke-hoach.md#demo).
 
 ## Cách đọc sổ chung
 

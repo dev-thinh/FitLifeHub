@@ -693,7 +693,7 @@ Cả hai phương án có cùng giới hạn ở [A5.3](#kiem-chung-quan-niem). 
 
 ## C. Thiết kế vật lý để thử nghiệm
 
-Môi trường dự kiến để đo [18 quan hệ ở B2](#luoc-do-co-so) là SQL Server 2022. Các truy vấn được thực thi và phân tích trực tiếp trong SSMS 22 theo [quy trình thu minh chứng](03-ke-hoach.md#ssms). Các chỉ mục và cấu trúc lưu trữ đề xuất cho bản B chưa được đo. Các mẫu T-SQL dùng tham số `@...` cần khai báo theo kiểu cột và dữ liệu của từng ca thử.
+[Bản A](../../results/baseline/) đo 14 truy vấn trên [18 quan hệ](#luoc-do-co-so). [Bản B](../../results/optimized/) đo riêng từng phương án. Xem [kết quả và đề xuất cho C](#quyet-dinh-vat-ly) cùng [điều kiện đối chứng](03-ke-hoach.md#abc).
 
 <a id="workload"></a>
 
@@ -1018,7 +1018,7 @@ Các bảng dưới đây lấy thời gian và số lượt đọc logic trung 
 
 **Chi phí trung gian chiếm phần lớn.** Hai lượt đối chiếu cùng đọc 354.096 trang CheckIn và 4 trang ChiNhanh. Worktable phát sinh 2.951.526 lượt đọc tại CN01 và 995.430 tại CN12, tương ứng khoảng 89% và 74% tổng lượt đọc. Chênh lệch số đọc giữa hai ca gần như nằm trọn ở Worktable. Các số này chưa đủ để kết luận có tràn bộ nhớ ra đĩa.
 
-**Đọc kế hoạch.** [Toàn cảnh](../../results/baseline/Q11/plan-01.png) và [nhánh xử lý khoảng giao](../../results/baseline/Q11/plan-01-02.png) cho thấy Nested Loops kết hợp ngày, khung giờ và lượt tập. Một Table Spool trả cộng dồn 20.877.480 dòng so với 732.384 ước lượng. Đây là số dòng đi qua toán tử qua nhiều lần đọc lại. [Nhánh tổng hợp](../../results/baseline/Q11/plan-01-01.png) có Window Spool phục vụ tính mốc giờ ra lớn nhất trước đó để tránh cộng trùng thời gian của cùng hội viên. Ba ảnh mô tả kế hoạch ở các mức chi tiết, không đủ căn cứ để gán riêng một ảnh cho CN12.
+**Đọc kế hoạch.** [Toàn cảnh](../../results/baseline/Q11/plan-01.png) và [nhánh xử lý khoảng giao](../../results/baseline/Q11/plan-01-detail-02.png) cho thấy Nested Loops kết hợp ngày, khung giờ và lượt tập. Một Table Spool trả cộng dồn 20.877.480 dòng so với 732.384 ước lượng. Đây là số dòng đi qua toán tử qua nhiều lần đọc lại. [Nhánh tổng hợp](../../results/baseline/Q11/plan-01-detail-01.png) có Window Spool phục vụ tính mốc giờ ra lớn nhất trước đó để tránh cộng trùng thời gian của cùng hội viên. Ba ảnh mô tả kế hoạch ở các mức chi tiết, không đủ căn cứ để gán riêng một ảnh cho CN12.
 
 **Phương án thử cho bản B.** Đo riêng hai thay đổi. Đầu tiên thử chỉ mục CheckIn theo chi nhánh và thời gian. Tiếp theo thử chỉ sinh các khung giờ thực sự giao với mỗi lượt để giảm số dòng trung gian. Theo dõi cả Worktable và CheckIn. Đối chiếu đủ 18 dòng mỗi nơi, gồm lượt đến, lượt thiếu giờ ra, phút hiện diện và tỷ lệ lấp đầy. Bổ sung ca qua biên tháng, lượt mở và các khoảng chồng nhau.
 
@@ -1065,13 +1065,13 @@ Các bảng dưới đây lấy thời gian và số lượt đọc logic trung 
 
 | Ca | Mẫu | TB (ms) | Trung vị (ms) | Min–Max (ms) | CPU TB (ms) | Đọc logic TB |
 |---|---:|---:|---:|---:|---:|---:|
-| [N034180 · 12 hóa đơn](../../results/baseline/Q14/plan-02.png) | 20 | 21,549 | 21,345 | 17,050–28,104 | 190,949 | 12.004 |
-| [N100000 · 1 hóa đơn](../../results/baseline/Q14/plan-05.png) | 20 | 24,611 | 24,324 | 19,558–29,602 | 191,511 | 11.971 |
-| [N021868 · 25 hóa đơn](../../results/baseline/Q14/plan-08.png) | 20 | 21,779 | 21,336 | 16,753–27,578 | 199,734 | 12.043 |
+| [N034180 · 12 hóa đơn](../../results/baseline/Q14/plan-01-02.png) | 20 | 21,549 | 21,345 | 17,050–28,104 | 190,949 | 12.004 |
+| [N100000 · 1 hóa đơn](../../results/baseline/Q14/plan-02-02.png) | 20 | 24,611 | 24,324 | 19,558–29,602 | 191,511 | 11.971 |
+| [N021868 · 25 hóa đơn](../../results/baseline/Q14/plan-03-02.png) | 20 | 21,779 | 21,336 | 16,753–27,578 | 199,734 | 12.043 |
 
 **Kết quả.** N034180 chi 11.335.010 đồng, được 113 điểm và giữ hạng G. N100000 chi 4.410.000 đồng, được 44 điểm và giữ hạng S. N021868 chi 19.532.680 đồng, được 195 điểm và giữ hạng P. Cả ba ca đều bỏ qua nhánh `UPDATE HoiVien` do hạng mới trùng hạng cũ.
 
-**Chi phí theo số hóa đơn.** [Đọc hạng cũ](../../results/baseline/Q14/plan-01.png) và [chọn hạng mới](../../results/baseline/Q14/plan-03.png) mỗi bước chỉ cần 2 lượt đọc ở ca đầu. Khi tính chi tiêu, Clustered Index Scan trên HoaDon cần 11.964 lượt đọc ở cả ba ca. Nested Loops kết hợp Seek trên ChiTietHoaDon chỉ cần lần lượt 36, 3 và 75 lượt đọc. Vì vậy ca có 1 hóa đơn vẫn mất trung bình 24,611 ms. Không nên cộng thời gian Q14 vào Q04 vì Q04 đã có bước xét hạng.
+**Chi phí theo số hóa đơn.** [Đọc hạng cũ](../../results/baseline/Q14/plan-01-01.png) và [chọn hạng mới](../../results/baseline/Q14/plan-01-03.png) mỗi bước chỉ cần 2 lượt đọc ở ca đầu. Khi tính chi tiêu, Clustered Index Scan trên HoaDon cần 11.964 lượt đọc ở cả ba ca. Nested Loops kết hợp Seek trên ChiTietHoaDon chỉ cần lần lượt 36, 3 và 75 lượt đọc. Vì vậy ca có 1 hóa đơn vẫn mất trung bình 24,611 ms. Không nên cộng thời gian Q14 vào Q04 vì Q04 đã có bước xét hạng.
 
 **Phương án thử cho bản B.** Đo cùng chỉ mục HoaDon đề xuất ở Q04 cho cả Q02, Q05 và Q14. So sánh số đọc khi số hóa đơn tăng và bổ sung ca đổi hạng thật. Chỉ cân nhắc lưu tổng dẫn xuất sau khi đo chi phí truy vấn theo chỉ mục và kiểm tra cách loại khoản thu vừa ra khỏi kỳ 12 tháng.
 
@@ -1189,7 +1189,7 @@ Dùng khóa và tham chiếu cho điều kiện cục bộ. Dùng thủ tục gi
 
 ### C5. Thiết kế các phương án tối ưu vật lý cho bản B
 
-Mười phương án dưới đây là giả thuyết cần kiểm chứng. Bản A giữ nguyên các truy vấn và dữ liệu đã đo. Ở B chỉ chạy một cấu hình chính cho từng PA theo [bảng phân công](../../optimized/README.md). Các lựa chọn khác trong C5 là phương án dự phòng. Ở C đo chung các PA được giữ. Các mã KB chỉ kịch bản demo đã chốt, khác với mã K dùng trong dự toán tần suất.
+C5 mô tả cấu trúc và điều kiện kiểm tra của từng PA. [Bảng phân công](../../optimized/README.md) chỉ rõ tệp SQL dùng cho từng cấu hình. Các biến thể dự phòng chỉ được tính là đã đo khi có báo cáo riêng.
 
 | Thứ tự thử | Phương án | Truy vấn chính | Kịch bản và lý do |
 |---|---|---|---|
@@ -1233,7 +1233,7 @@ Các khóa đề xuất dưới đây dùng chỉ mục không phân cụm. Cộ
 
 [Căn cứ Q06](#q06-a), [Q07](#q07-a) · KB03. Cả hai ca Q06 đọc 29.698 trang CheckIn trong lượt đối chiếu. Q07 đã tìm nhanh theo MaCheckIn khi đóng lượt.
 
-- **Thiết kế.** So sánh `CheckIn(ThoiGianRa, MaHV) INCLUDE (ThoiGianVao, MaCN)` với `CheckIn(MaHV) INCLUDE (ThoiGianRa, ThoiGianVao, MaCN) WHERE ThoiGianRa IS NULL`. Phương án lọc chỉ chứa lượt đang mở. Đưa cột kiểm tra NULL vào mức lá và giữ đủ cột trả về. Sau khi kiểm tra dữ liệu trùng, thử khóa duy nhất trên MaHV trong tập lọc theo DX05. Đưa MaCN vào khóa duy nhất sẽ cho phép một người mở lượt tại hai nơi.
+- **Thiết kế.** B1 lập chỉ mục trên `CheckIn(ThoiGianRa, MaHV) INCLUDE (ThoiGianVao, MaCN)` cho toàn bộ lịch sử. B2 dùng chỉ mục duy nhất trên `CheckIn(MaHV) INCLUDE (ThoiGianRa, ThoiGianVao, MaCN) WHERE ThoiGianRa IS NULL`. Khóa chỉ gồm MaHV để ngăn một hội viên mở hai lượt ở hai chi nhánh theo DX05. B2 kiểm tra lượt mở trùng trước khi tạo chỉ mục.
 - **Đối chứng.** Thử trên cùng tập dữ liệu có nhiều lượt mở ở cả A và B vì dữ liệu gốc đều đã đóng. Đo lại Q06 có và không có kết quả, Q07 khi thêm rồi đóng lượt. Chỉ mục lọc phải thêm và loại một mục qua mỗi vòng vào, ra. Thử hai cổng cùng nhận một hội viên và hai yêu cầu cùng đóng một lượt. Mỗi tình huống chỉ được ghi thành công một lần.
 - **Tiêu chí.** Ưu tiên phương án giảm số đọc và CPU ở cả hai ca, giữ đúng ràng buộc và có chi phí ghi chấp nhận được. Đánh giá ngưỡng 50 ms trên toàn bộ bước tra quyền bắt buộc dưới tải, tách riêng thời gian ghi.
 
@@ -1252,7 +1252,7 @@ Các khóa đề xuất dưới đây dùng chỉ mục không phân cụm. Cộ
 
 [Căn cứ Q09](#q09-a) · KB04. LichHen chiếm 3.808 trong 3.816 lượt đọc đối chiếu. Cần phân biệt hai đơn vị gói trên cùng dòng hóa đơn.
 
-- **Thiết kế.** So sánh `LichHen(MaHoaDon, STT, ThuTuGoi, TrangThai)` với chỉ mục trên ba cột đầu lọc `TrangThai = N'Đã hoàn thành'`. Bản đầy đủ còn có thể hỗ trợ nối từ đơn vị gói đến lịch ở Q08. Bản lọc bỏ các lịch chưa hoàn thành nên không phục vụ đủ phép dò trùng.
+- **Thiết kế.** [PA05/B](../../optimized/PA05/B.sql) lập chỉ mục trên `LichHen(MaHoaDon, STT, ThuTuGoi)` với bộ lọc `TrangThai = N'Đã hoàn thành'`. Chỉ mục này phục vụ phép đếm Q09. Q08 còn cần những lịch chưa hoàn thành để phát hiện trùng giờ.
 - **Đối chứng.** Giữ LEFT JOIN và điều kiện trạng thái trong phép nối để trả cả gói chưa dùng. Kiểm tra số buổi còn lại 6 và 8, bổ sung gói chưa dùng, hết lượt và hai đơn vị cùng dòng. Đo chuyển trạng thái sang hoàn thành và sửa lại trạng thái. Nếu số đọc tương đương, xét dung lượng cùng lợi ích thực đo ở Q08 trước khi chọn.
 
 <a id="pa06"></a>
@@ -1262,7 +1262,6 @@ Các khóa đề xuất dưới đây dùng chỉ mục không phân cụm. Cộ
 [Căn cứ Q10](#q10-a), [Q12](#q12-a) · KB07, KB08. Mỗi lượt đối chiếu đều đọc 11.964 trang HoaDon và 10.907 trang ChiTietHoaDon. PA02 đặt MaHV trước, trong khi cả hai báo cáo đều không biết trước hội viên.
 
 - **Theo kỳ thu.** Thử `HoaDon(TrangThai, ThoiDiemThanhToan) INCLUDE (MaNV, NgayLap, GiamGiaTheoHang)`. Q10 dùng cột bổ sung để tìm nơi lập và trừ giảm hạng. Q12 chỉ xét doanh thu dòng. So sánh kỳ một tháng và sáu tháng vì khi lấy phần lớn dữ liệu, quét có thể ít tốn CPU hơn nhiều lần dò.
-- **Theo nơi lập.** Nếu Q10 vẫn đọc nhiều, thử riêng đường nối từ `NoiLapTheoNgay(MaCN, MaNV, NgayLap)` sang `HoaDon(MaNV, NgayLap, TrangThai, ThoiDiemThanhToan)` theo C3. Đo phần lợi ích tăng thêm của chỉ mục thứ hai. Luôn lọc kỳ thu bằng ThoiDiemThanhToan.
 - **Theo gói.** Trong cùng cấu hình PA06, dùng `ChiTietHoaDon(MaHang) INCLUDE (SoLuong, DonGiaBan, TienKhuyenMai)` cho Q12. Giữ nếu giảm chi phí đọc hoặc CPU sau khi tính cả ghi dòng ở Q03. Kiểm tra Q10 với hóa đơn nhiều dòng, lập và thu khác tháng. Q12 phải giữ đầy đủ gói đồng hạng. Đo thêm Q04 vì thanh toán làm thay đổi khóa chỉ mục theo kỳ thu.
 
 <a id="pa07"></a>
@@ -1271,9 +1270,7 @@ Các khóa đề xuất dưới đây dùng chỉ mục không phân cụm. Cộ
 
 [Căn cứ Q11](#q11-a) · KB07. CN01 mất trung bình 4.331,460 ms. Worktable chiếm khoảng 89% lượt đọc đối chiếu ở CN01 và 74% ở CN12. Cần tách chi phí lấy lượt tập khỏi chi phí tạo các khoảng giao.
 
-| Lần thử | Thay đổi so với A | Dấu hiệu cần tìm |
-|---|---|---|
-| B | [Q11 viết lại](../../optimized/PA07/Q11.sql) với GENERATE_SERIES, giữ cấu trúc A | Đối chiếu các khoảng giao, số đọc Worktable, CPU và thời gian ở cả hai cơ sở |
+Bản B dùng [Q11 viết lại](../../optimized/PA07/Q11.sql) với `GENERATE_SERIES` và giữ nguyên cấu trúc lưu trữ của A.
 
 **Cách viết lại.** Lấy lượt giao với kỳ, cắt theo từng ngày thực sự có mặt và giờ mở cửa. Chỉ sinh các khung giao với phần còn lại của lượt. Đếm lượt đến theo giờ vào gốc. Với lượt thiếu giờ ra, giữ cờ ở khung vào theo Q11 và không tự gán thời lượng. Gộp phần thời gian chồng nhau theo hội viên, ngày và khung trước khi cộng phút. Nối kết quả về danh sách khung hoạt động để giữ cả giờ trống.
 
@@ -1285,8 +1282,8 @@ Các khóa đề xuất dưới đây dùng chỉ mục không phân cụm. Cộ
 
 [Căn cứ Q13](#q13-a) · KB06. LichHen cần 3.808 lượt đọc mỗi ca, CongTac chỉ cần 5. Ưu tiên thử trên lịch dạy trước khi thêm chỉ mục cho bảng kỳ công tác.
 
-- **Thiết kế.** Thử `LichHen(TrangThai, Ngay) INCLUDE (MaNV, TienHoaHong)` khi bắt đầu từ lịch hoàn thành trong tháng. So với đường tìm từ PT theo ngày ở C3 bằng cách đo PA04 trước rồi thử riêng `LichHen(MaNV, Ngay, TrangThai) INCLUDE (TienHoaHong)`. Hai khóa bắt đầu bằng MaNV và Ngay có thể trùng công dụng. Chỉ giữ cả hai nếu Q08 và Q13 đều cho thấy lợi ích riêng.
 - **Đối chứng.** Giữ phép nối qua KyDayTheoNgay và CongTac. Kiểm tra 64 buổi ở CN01 và 77 buổi ở CN02 của N000001, đối chiếu từng MaLichHen khi PT quay về nơi cũ và khi chưa chốt tiền. Đo chi phí cập nhật TienHoaHong. Với dự toán 0,4 lần báo cáo/ngày, ưu tiên dùng lại chỉ mục nếu mức cải thiện riêng nhỏ.
+- **Thiết kế.** [PA08/B](../../optimized/PA08/B.sql) dùng `LichHen(TrangThai, Ngay) INCLUDE (MaNV, TienHoaHong)` để tìm lịch đã hoàn thành trong tháng. Ở C, kiểm tra Q13 khi cùng có các chỉ mục lịch của PA04 và PA05.
 
 #### C5.2. Thử nghiệm cấu trúc bổ sung
 
@@ -1294,9 +1291,9 @@ Các khóa đề xuất dưới đây dùng chỉ mục không phân cụm. Cộ
 
 ##### PA09 · Lưu tổng chi tiêu 12 tháng theo hội viên
 
-[Căn cứ Q04](#q04-a), [Q14](#q14-a) · KB02. Trong [B của PA09](../../optimized/PA09/B.sql), đo tổng chi tiêu tại mốc 01/01/2026. Chỉ xem xét giữ ở C nếu lợi ích bù được chi phí duy trì. Phần xử lý trượt kỳ dưới đây là yêu cầu mở rộng. Ba ca Q14 hiện tại đều giữ nguyên hạng nên phải bổ sung ca đổi hạng trước khi ra quyết định.
+[Căn cứ Q04](#q04-a), [Q14](#q14-a) · KB02. Trong [B của PA09](../../optimized/PA09/B.sql), đo tổng chi tiêu tại mốc 01/01/2026. Thử ở C và chỉ giữ cho ứng dụng nếu lợi ích bù được chi phí duy trì. Phần xử lý trượt kỳ dưới đây là yêu cầu mở rộng. Ba ca Q14 hiện tại đều giữ nguyên hạng nên phải bổ sung ca đổi hạng trước khi ra quyết định.
 
-**Cấu trúc và duy trì.** Thử lưu TongChiTieu12Thang và mốc tính TinhDen theo MaHV. Giữ hóa đơn làm nguồn đối soát. Tại mốc t, tính thực thu từng đơn đúng một lần trong khoảng từ `DATEADD(month, -12, t)` đến trước t. Khi tiến mốc, cộng khoản mới vào kỳ và trừ khoản đã ra khỏi kỳ theo thời điểm thu. Dùng PA02 để tìm các khoản thay đổi. Nếu mốc cũ quá xa hoặc hóa đơn quá khứ bị sửa, tính lại toàn kỳ cho hội viên bị ảnh hưởng.
+**Cấu trúc và duy trì.** PA09 lưu giá trị dẫn xuất TongChiTieu12Thang vào cột TongChiTieu cùng mốc TinhDen theo MaHV. Bản đo dùng mốc cố định. Quy trình dưới đây áp dụng khi mở rộng sang kỳ trượt. Giữ hóa đơn làm nguồn đối soát. Tại mốc t, tính thực thu từng đơn đúng một lần trong khoảng từ `DATEADD(month, -12, t)` đến trước t. Khi tiến mốc, cộng khoản mới vào kỳ và trừ khoản đã ra khỏi kỳ theo thời điểm thu. Dùng PA02 để tìm các khoản thay đổi. Nếu mốc cũ quá xa hoặc hóa đơn quá khứ bị sửa, tính lại toàn kỳ cho hội viên bị ảnh hưởng.
 
 **Chi phí và tiêu chí.** Đồng bộ việc cập nhật tổng với giao dịch thu theo từng hội viên. Xử lý khoản hết kỳ cả ngày không mua hàng, kiểm tra độ mới trước khi dùng tổng xét hạng. Đối chiếu với phép tính lại của A tại cùng mốc cho hai quầy cùng thu, giao dịch hoàn tác, đúng biên 12 tháng và cuối tháng. Tách điểm trong kỳ khỏi điểm tích lũy suốt đời. Loại phương án nếu lệch tiền hoặc hạng, hay nếu thời gian tiết kiệm không bù chi phí đồng bộ, đối soát và xử lý hết kỳ.
 
@@ -1368,24 +1365,55 @@ Các khóa đề xuất dưới đây dùng chỉ mục không phân cụm. Cộ
 
 <a id="quyet-dinh-vat-ly"></a>
 
-### C8. Quyết định thiết kế vật lý
+### C8. Kết quả A/B và cấu hình thử tích hợp
 
-**Đã chốt cho bản B** gồm các ràng buộc phải giữ và phạm vi thực nghiệm bên dưới. **Chưa chốt cấu hình cuối cùng** vì hiện mới có số đo bản A. Cột cuối là điều kiện để đánh giá từng lựa chọn khi có số đo bản B.
+[Minh chứng A](../../results/baseline/) gồm 30 ca của 14 truy vấn. Mười cấu hình B chính có **19 báo cáo và 40 ca** vì một số truy vấn được dùng để kiểm tra nhiều PA. Bộ đếm của cả 40 ca báo `OK`. Trạng thái này xác nhận việc thu số đo, chưa xác nhận tính đúng nghiệp vụ hay khả năng xử lý đồng thời. PA03/B1 là đối chứng bổ sung.
 
-| Kịch bản | Quyết định cho bản B | Căn cứ để giữ hoặc loại |
+Bảng dùng số trung bình mỗi ca trong `AvgLogicalReads` và `AvgElapsed_ms` của tệp `.rpt`. Các số liệu so sánh A với B, riêng PA03 so sánh hai biến thể B. [Bảng A/B/C](04-ket-qua-ABC.md) ghi kết quả tích hợp của 30 ca và các điểm cần đối chứng thêm.
+
+| PA và minh chứng | Kết quả quan sát | Đề xuất cho C |
 |---|---|---|
-| KB01 | [PA01](#pa01) · Thử hai chỉ mục lọc riêng cho SDT và CCCD trên Nguoi, cho phép trùng giá trị | Q01 trả đủ hồ sơ và giảm đọc ở cả hai đường tìm. Đo thêm chi phí sửa thông tin |
-| KB02, KB03 | [PA02](#pa02) · Thử dùng chung HoaDon(MaHV, TrangThai, ThoiDiemThanhToan), so với thứ tự đặt TrangThai trước | So sánh Q02, Q05, Q14 và toàn bộ Q04. Đo chi phí ghi Q03 và Q04 trước khi chọn thứ tự khóa |
-| KB03 | [PA03](#pa03) · Mỗi hội viên chỉ có một lượt mở toàn chuỗi. Thử chỉ mục duy nhất trên MaHV với `ThoiGianRa IS NULL` | Hai cổng cùng nhận chỉ ghi được một lượt. Đo Q06, Q07 và thời gian tra quyền dưới tải |
-| KB04 | [PA04](#pa04), [PA05](#pa05), [C6.1](#khoa-lich) · Khóa theo PT và hội viên trong ngày, kiểm tra lại trước khi ghi. Thử chỉ mục theo lịch và theo đơn vị gói | Không trùng lịch khi đặt đồng thời, cho phép giờ tiếp giáp. So Q08, Q09 và chi phí ghi lịch |
-| KB05 | [C6.2](#ton-kho) · Giữ phép trừ tồn có điều kiện của Q04 trong giao dịch thanh toán. Hoàn tác cả đơn khi thiếu hàng | Hai quầy mua đơn vị cuối chỉ thu được một đơn, tồn không âm, đơn lỗi không được cấp gói |
-| KB06 | [PA08](#pa08) · Giữ đường nối qua KyDayTheoNgay và CongTac. Thử chỉ mục LichHen theo trạng thái và ngày dạy | Q13 khớp từng buổi khi PT quay về nơi cũ. So với dùng lại chỉ mục PA04 |
-| KB07, KB08 | [PA06](#pa06) · Thử chỉ mục theo kỳ thu, nơi lập và mã gói riêng từng lần | Q10 trừ giảm hạng một lần mỗi đơn, Q12 giữ gói đồng hạng. Đo cả Q03 và Q04 |
-| KB07 | [PA07](#pa07) · Chỉ sinh các khung giao với lượt tập. Đo riêng và kết hợp với chỉ mục CheckIn(MaCN, ThoiGianVao) | Q11 giữ đủ khung giờ và phút hiện diện, giảm đọc Worktable. Kiểm tra chi phí Q07 |
-| KB02 | [PA09](#pa09) · Đo tổng lưu sẵn cho kỳ cố định. Xét giữ nếu Q04 vẫn chậm sau PA02 | Đối soát Q14 khi khoản thu hết kỳ và hai quầy cùng thu. Loại nếu lệch hạng hoặc tiền |
-| KB07, KB08 | [PA10](#pa10), [C7](#tong-hop-v3) · Đánh giá phân vùng tháng riêng với ba bảng tổng hợp doanh thu chi nhánh, lấp đầy và doanh thu gói | Bảo toàn khóa toàn cục, đối chiếu Q10–Q12 qua biên tháng. Đo độ trễ làm mới và chi phí bảo trì |
+| [PA01/B](../../results/optimized/PA01/B/) · KB01 | Q01 tìm theo SĐT hoặc CCCD giảm từ 1.385 xuống 17 lượt đọc. Khi không khớp, số đọc giảm từ 1.377 xuống 6. | Giữ cả hai chỉ mục. Đo thêm chi phí sửa hồ sơ. |
+| [PA02/B3](../../results/optimized/PA02/B3/) · KB02, KB03, KB05 | Q02 còn 3–31 lượt đọc. Q05 từ chối giảm từ 11.415 xuống 16. Q04 thanh toán đơn hỗn hợp giảm từ 11.534 xuống 143. Q03 tăng 6 lượt đọc ở mỗi ca. | Giữ B3. Kiểm tra Q08, Q10, Q12 và đo lại đối chứng Q14. Chưa đủ căn cứ xếp hạng B1–B4. |
+| [PA03/B2](../../results/optimized/PA03/B2/) · KB03 | So với [B1](../../results/optimized/PA03/B1/), Q06 giảm từ 3 xuống 2 và từ 9 xuống 8 lượt đọc. Q07 ghi ra giảm từ 15 xuống 9, ghi vào xấp xỉ 15 ở cả hai bản. | Giữ B2 để giới hạn một lượt mở mỗi hội viên. Đối chứng lại Q06, Q07 và thử hai cổng ghi cùng lúc. |
+| [PA04/B](../../results/optimized/PA04/B/) · KB04 | Q08 giao nhau giảm từ 31,895 xuống 1,402 ms. Ca tiếp giáp giảm từ 11,899 xuống 0,476 ms. | Giữ cặp chỉ mục. Kiểm tra tranh chấp khi đặt lịch theo [C6.1](#khoa-lich). |
+| [PA05/B](../../results/optimized/PA05/B/) · KB04 | Cả hai ca Q09 giảm từ 3.822 xuống 17 lượt đọc. | Giữ chỉ mục lọc. Đo chi phí chuyển lịch sang trạng thái hoàn thành. |
+| [PA06/B](../../results/optimized/PA06/B/) · KB07, KB08 | Q10 giảm từ 23.256 xuống 11.319 lượt đọc. Q12 giảm từ 22.927 xuống 4.928 lượt đọc và giảm CPU, nhưng thời gian tăng từ 181,616 lên 392,234 ms. | Cài cùng PA10. Kiểm tra thời gian, CPU và chỉ mục thực dùng ở Q10, Q12 cùng chi phí ghi Q03, Q04. |
+| [PA07/B](../../results/optimized/PA07/B/) · KB07 | Q11 tại CN01 giảm từ 4.331,460 xuống 397,993 ms. Tại CN12, trung vị B là 203,005 ms nhưng có lượt tới 9.408,193 ms. | Dùng Q11 viết lại. So đủ 18 khung giờ mỗi chi nhánh và kiểm tra lại độ dao động tại CN12. |
+| [PA08/B](../../results/optimized/PA08/B/) · KB06 | Q13 tại CN01 giảm từ 33,123 xuống 12,773 ms nhưng lượt đọc tăng từ 4.137 lên 7.152. CN02 cũng nhanh hơn và đọc nhiều hơn. | Thử cùng PA04 và PA05. Đo chi phí cập nhật lịch và kiểm tra hoa hồng theo từng nơi dạy. |
+| [PA09/B](../../results/optimized/PA09/B/) · KB02 | Q14 còn 7 lượt đọc mỗi ca với tổng lưu sẵn tại 01/01/2026. Chưa có số đo thời gian dựng và duy trì tổng khi kỳ thay đổi. | Dùng Q04 và Q14 riêng ở C. So với truy vấn gốc trên cùng cấu hình khi cần tách lợi ích tăng thêm so với PA02/B3. |
+| [PA10/B](../../results/optimized/PA10/B/) · KB07, KB08 | Q12 giảm từ 181,616 xuống 143,893 ms. Q11 gốc tại CN01 giảm từ 4.331,460 xuống 1.903,739 ms. [Báo cáo phân vùng](../../results/optimized/PA10/B/partition.rpt) ghi 14 phân vùng trên mỗi chỉ mục. | Thử cả hai chỉ mục với Q11 của PA07. Kiểm tra Q03, Q04, Q07 và số phân vùng thực đọc. Chưa tách được lợi ích của phân vùng khỏi lợi ích thêm chỉ mục. |
 
-Khi kết thúc mỗi phép thử, ghi mã phương án, cấu hình đã đo, liên kết minh chứng A/B, kết luận giữ hoặc loại và lý do. Các ràng buộc về lượt mở, trùng lịch, tồn kho và lịch sử công tác vẫn phải được bảo đảm dù thay đổi cách cài đặt.
+**Lần thử C đầu tiên gồm cả 10 PA.** Dùng PA02/B3, PA03/B2 và bản B chính của các PA còn lại. [Bộ script C](../../optimized/C/README.md) cài 12 chỉ mục và bảng tổng PA09. Khi đo, dùng Q04 và Q14 của PA09, Q11 của PA07 cùng 11 truy vấn gốc. Chưa loại PA nào. Nếu có suy giảm, giữ nguyên các điều kiện khác và thử tháo riêng thành phần nghi ngờ trên các ca liên quan. Không cộng mức giảm từ các phép đo B. Kiểm tra [tồn kho KB05](#ton-kho) và [lịch KB04](#khoa-lich) bằng hai phiên riêng.
+
+**Giới hạn đối chứng.** Kế hoạch A của Q01–Q05 ghi SQL Server 16.0, Q06–Q14 ghi 17.0. Các cặp khác phiên bản gồm PA02/Q14, PA03/Q06–Q07 và PA09/Q04. Không dùng chênh lệch thời gian của các cặp này để quy lợi ích cho PA. Các tệp `index.rpt` của PA04–PA06 và PA08–PA10 ghi 16.0 trong khi kế hoạch B tương ứng ghi 17.0. Chúng mô tả cấu trúc trên máy kiểm tra, chưa xác nhận cấu hình ở lần đo B. C đã đo trên 16.0.1000.6. Kết quả so sánh với A ở Q06–Q14 chỉ mang tính mô tả. Để tách tác động của một PA, dùng cùng máy, dữ liệu và cấu hình theo [kế hoạch thực nghiệm](03-ke-hoach.md#abc).
+
+<a id="quyet-dinh-sau-c"></a>
+
+### C9. Quyết định sau khi đo C và tác động lên mô hình
+
+Giữ cấu hình C đã đo làm mốc cho demo. [Kết quả A/B/C](04-ket-qua-ABC.md) bao gồm 30 ca một phiên. Bảng dưới chốt phạm vi sử dụng từng PA. Các thử nghiệm đồng thời vẫn cần thực hiện.
+
+| PA | Quyết định | Căn cứ và giới hạn |
+|---|---|---|
+| PA01 | Giữ hai chỉ mục tra cứu | Q01 tìm theo SĐT và CCCD. Hai chỉ mục không bảo đảm duy nhất khi đăng ký đồng thời. |
+| PA02 | Giữ B3 | Q02 và Q05 hưởng lợi. Theo dõi số đọc tăng ở Q03 khi ghi hóa đơn trong C. |
+| PA03 | Giữ B2 | Q06 tra lượt mở. Q07 chịu thêm chi phí ghi trong C, cần kiểm tra hai cổng cùng lúc. |
+| PA04 | Giữ cặp chỉ mục lịch | Q08 tìm lịch giao nhau. Dùng thêm [giao dịch đặt lịch](#khoa-lich) để tránh hai phiên cùng đặt thành công. |
+| PA05 | Giữ chỉ mục lọc | Q09 tra số buổi. Kiểm tra lại khi hai phiên cùng dùng buổi cuối. |
+| PA06 | Giữ IX_PA06_Goi, tạm giữ IX_PA06_KyThu | Khi bật lại chỉ mục gói, Q12 giảm từ 22.187 xuống 4.931 lượt đọc. Q10 và Q12 trong C chọn IX_PA10_HoaDon. Cần thử riêng trước khi bỏ chỉ mục kỳ thu. |
+| PA07 | Giữ cách viết Q11 | Khớp 18 khung giờ mỗi chi nhánh. Đây là thay đổi câu SQL. |
+| PA08 | Giữ cho Q13 | Thời gian và CPU giảm trong số liệu quan sát, số đọc tăng. Đối soát chi nhánh theo ngày dạy khi chuyển PT. |
+| PA09 | Giữ cho kỳ đã kiểm chứng | Q14 đọc 7 trang mỗi ca. Chỉ dùng tổng khi đúng kỳ và đã cập nhật đủ giao dịch. |
+| PA10 | Giữ hai chỉ mục phân vùng trong C | Q10 và Q12 dùng chỉ mục hóa đơn. Chưa tách được lợi ích của phân vùng. Hai bảng gốc và khóa chính giữ nguyên. |
+
+**Đánh giá lại mô hình.** [Trước khi cài](../../results/optimized/C/before.rpt) có đủ 18 quan hệ cơ sở. [Script C](../../optimized/C/install.sql) giữ nguyên thuộc tính, khóa chính và khóa ngoại của các quan hệ này. EERD đã có thuộc tính dẫn xuất chi tiêu và quy tắc DX05. Kết quả [chuẩn hóa](#chuan-hoa) của 18 quan hệ vẫn áp dụng. C bổ sung 12 chỉ mục và một bảng dẫn xuất, nâng tổng số bảng của mô hình triển khai lên 19. Các bảng đề xuất ở C7 chưa được cài.
+
+- **PA03 và KB03.** Chỉ mục duy nhất trên `CheckIn(MaHV)` chỉ áp dụng khi `ThoiGianRa IS NULL`. Đây là cách thực thi DX05 trên toàn chuỗi. MaHV không trở thành khóa của lịch sử CheckIn. Thử Q06–Q07 từ hai cổng với cùng hội viên, chỉ một lượt mở được ghi nhận. Sau khi ghi ra, hội viên phải vào lại được.
+- **PA09 và KB01, KB02, KB05.** `PA09_ChiTieu(MaHV, TinhDen, TongChiTieu)` lưu một mốc gần nhất cho mỗi hội viên có trong bảng. Khóa MaHV xác định TinhDen và TongChiTieu. Bảng chưa có khóa ngoại tới HoiVien. Dữ liệu lặp lại tổng có thể tính từ HoaDon và ChiTietHoaDon, nên khóa chính không bảo đảm tổng đúng. [Đối soát C](../../results/optimized/C/verify.rpt) khớp 100.000 hội viên tại mốc 01/01/2026.
+- **Điều kiện dùng PA09 trong demo.** Khởi tạo tổng khi tạo hội viên hoặc tính từ nguồn nếu thiếu. Khi thanh toán, cập nhật hóa đơn, tổng và hạng trong cùng giao dịch, tuần tự hóa theo hội viên. Nếu khác mốc hoặc có sửa đổi chưa phản ánh, tính lại từ nguồn theo khoảng 12 tháng ở C5. Thử Q04 và Q14 với hai hóa đơn cùng hội viên, thanh toán lặp, rollback và khoản thu vừa ra khỏi kỳ. So tiền và hạng với truy vấn gốc sau từng ca. Chưa có minh chứng cho các ca này.
+
+Nếu bổ sung cơ chế duy trì tổng, đo lại Q04, Q14 và các thao tác ghi liên quan. Nếu thay chỉ mục kỳ thu, kiểm tra Q03, Q04, Q10 và Q12. Giữ riêng kết quả cấu hình mới để so với C đã đo.
 
 <a id="ung-dung"></a>
 
@@ -1401,7 +1429,7 @@ Khi kết thúc mỗi phép thử, ghi mã phương án, cấu hình đã đo, l
 | K02, K03, K04 | Q03, Q04, Q14 | [PA02](#pa02), [PA09](#pa09) · V4 | [KB02 · Mua gói và xét hạng](#kb02) |
 | K05, K06 | Q02, Q05, Q06, Q07 | [PA02](#pa02), [PA03](#pa03) · V1 | [KB03 · Vào và ra phòng tập](#kb03) |
 | K07, K08 | Q08, Q09 | [PA04](#pa04), [PA05](#pa05), [khóa lịch](#khoa-lich) · V2 | [KB04 · Đặt và sử dụng buổi PT](#kb04) |
-| K02, K03, K04 | Q03, Q04 | [Trừ tồn có điều kiện](#ton-kho), [PA02](#pa02) chỉ hỗ trợ phần xét hạng khi thu | [KB05 · Bán sản phẩm cuối](#kb05) |
+| K02, K03, K04 | Q03, Q04 | [Trừ tồn có điều kiện](#ton-kho), [PA02](#pa02), [PA09](#pa09) khi xét hạng trong C | [KB05 · Bán sản phẩm cuối](#kb05) |
 | K08, K10 | Q13 | [PA08](#pa08), lịch sử công tác · V5 | [KB06 · Điều chuyển và hoa hồng](#kb06) |
 | K09 | Q10, Q11 | [PA06](#pa06), [PA07](#pa07), [PA10](#pa10), [tổng hợp](#tong-hop-v3) · V3 | [KB07 · Hoạt động chi nhánh](#kb07) |
 | K09 | Q12 | [PA06](#pa06), [PA10](#pa10), [tổng hợp](#tong-hop-v3) | [KB08 · Doanh thu gói toàn chuỗi](#kb08) |

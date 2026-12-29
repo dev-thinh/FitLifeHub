@@ -1,0 +1,129 @@
+﻿Q06 A • Không có lượt mở
+MaQ  Ca          DoiChieu
+---- ----------- ----------------------------------------------------------------------------------------------------
+Q06  1           Không có lượt mở
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+MaCheckIn   MaHV                 MaCN                 ThoiGianVao
+----------- -------------------- -------------------- ---------------------------
+
+Table 'CheckIn'. Scan count 1, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Microsoft SQL Server 2005 XML Showplan
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.564" Build="16.0.1000.6"><BatchSequence><Batch><Statements><StmtSimple StatementText="SELECT MaCheckIn, MaHV, MaCN, ThoiGianVao&#xd;&#xa;FROM dbo.CheckIn WHERE MaHV = @
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 12 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 12 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Q06 A • Có lượt mở
+MaQ  Ca          DoiChieu
+---- ----------- ----------------------------------------------------------------------------------------------------
+Q06  2           Có lượt mở
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+MaCheckIn   MaHV                 MaCN                 ThoiGianVao
+----------- -------------------- -------------------- ---------------------------
+900000001   N000001              CN01                 2025-12-31 20:30:00.000
+
+Table 'CheckIn'. Scan count 1, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Microsoft SQL Server 2005 XML Showplan
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.564" Build="16.0.1000.6"><BatchSequence><Batch><Statements><StmtSimple StatementText="SELECT MaCheckIn, MaHV, MaCN, ThoiGianVao&#xd;&#xa;FROM dbo.CheckIn WHERE MaHV = @
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+MaQ  Ca          Ten                                                                                                  SoLanDo     AvgElapsed_ms                           Median_ms                               Min_ms                                  Max_ms                                  P95_ms                                  AvgCPU_ms                               AvgLogicalReads                         AvgSql_ms                               BoDem
+---- ----------- ---------------------------------------------------------------------------------------------------- ----------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- -------------------
+Q06  1           Không có lượt mở                                                                                     20          0.150                                   0.000                                   0.000                                   1.000                                   NULL                                    0.009                                   0.00                                    0.009                                   OK
+Q06  2           Có lượt mở                                                                                           20          0.200                                   0.000                                   0.000                                   1.000                                   NULL                                    0.025                                   8.00                                    0.025                                   OK
+
+MaQ  Ca          Lan         Elapsed_ms
+---- ----------- ----------- ---------------------------------------
+Q06  1           1           1.000
+Q06  1           2           0.000
+Q06  1           3           0.000
+Q06  1           4           1.000
+Q06  1           5           0.000
+Q06  1           6           0.000
+Q06  1           7           0.000
+Q06  1           8           0.000
+Q06  1           9           0.000
+Q06  1           10          1.000
+Q06  1           11          0.000
+Q06  1           12          0.000
+Q06  1           13          0.000
+Q06  1           14          0.000
+Q06  1           15          0.000
+Q06  1           16          0.000
+Q06  1           17          0.000
+Q06  1           18          0.000
+Q06  1           19          0.000
+Q06  1           20          0.000
+Q06  2           1           0.000
+Q06  2           2           0.000
+Q06  2           3           0.000
+Q06  2           4           0.000
+Q06  2           5           1.000
+Q06  2           6           0.000
+Q06  2           7           0.000
+Q06  2           8           1.000
+Q06  2           9           0.000
+Q06  2           10          0.000
+Q06  2           11          1.000
+Q06  2           12          0.000
+Q06  2           13          0.000
+Q06  2           14          0.000
+Q06  2           15          0.000
+Q06  2           16          0.000
+Q06  2           17          0.000
+Q06  2           18          1.000
+Q06  2           19          0.000
+Q06  2           20          0.000
+
+
+Completion time: 2026-12-29T21:37:52.2759964+07:00

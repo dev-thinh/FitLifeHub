@@ -1,0 +1,150 @@
+﻿Q13 A • CN01 • tháng 01
+MaQ  Ca          DoiChieu
+---- ----------- ----------------------------------------------------------------------------------------------------
+Q13  1           CN01 • tháng 01
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+MaCN                 MaNV                 HoTen                                                                                                BuoiDau    BuoiCuoi   SoBuoiDay            SoBuoiChuaChot       HoaHongDaChot
+-------------------- -------------------- ---------------------------------------------------------------------------------------------------- ---------- ---------- -------------------- -------------------- ---------------------------------------
+CN01                 N000001              Hồ Ngọc Hân                                                                                          2025-01-01 2025-01-14 64                   0                    3200000.00
+CN01                 N000002              Đinh Bảo Châu                                                                                        2025-01-01 2025-01-31 139                  0                    6950000.00
+CN01                 N000003              Hồ Ngọc Hân                                                                                          2025-01-01 2025-01-31 144                  0                    7200000.00
+CN01                 N000004              Trương Thanh Hà                                                                                      2025-01-01 2025-01-31 139                  0                    6950000.00
+CN01                 N000005              Lê Đức Anh                                                                                           2025-01-01 2025-01-31 144                  0                    7200000.00
+CN01                 N000006              Trương Quang Huy                                                                                     2025-01-01 2025-01-31 146                  0                    7300000.00
+CN01                 N000007              Lê Bảo Châu                                                                                          2025-01-01 2025-01-31 144                  0                    7200000.00
+CN01                 N000008              Trương Minh Khoa                                                                                     2025-01-01 2025-01-31 142                  0                    7100000.00
+CN01                 N000009              Phan Minh Khoa                                                                                       2025-01-01 2025-01-31 142                  0                    7100000.00
+CN01                 N000010              Mai Đức Anh                                                                                          2025-01-01 2025-01-31 144                  0                    7200000.00
+CN01                 N000011              Đặng Bảo Châu                                                                                        2025-01-01 2025-01-31 140                  0                    7000000.00
+CN01                 N000012              Đinh Minh Khoa                                                                                       2025-01-01 2025-01-31 140                  0                    7000000.00
+CN01                 N000013              Vũ Bảo Châu                                                                                          2025-01-01 2025-01-31 141                  0                    7050000.00
+CN01                 N000014              Đặng Hải Đăng                                                                                        2025-01-01 2025-01-31 134                  0                    6700000.00
+CN01                 N000015              Hồ Hoàng Long                                                                                        2025-01-01 2025-01-31 134                  0                    6700000.00
+CN01                 N100305              Đặng Minh Khoa                                                                                       2025-01-15 2025-01-31 80                   0                    4000000.00
+
+Table 'Nguoi'. Scan count 0, logical reads 6492, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Workfile'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'LichHen'. Scan count 1, logical reads 214, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'KyDayTheoNgay'. Scan count 44, logical reads 112, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'CongTac'. Scan count 1, logical reads 5, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Microsoft SQL Server 2005 XML Showplan
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.564" Build="16.0.1000.6"><BatchSequence><Batch><Statements><StmtSimple StatementText="SELECT c.MaCN, l.MaNV, n.HoTen, MIN(l.Ngay) AS BuoiDau, MAX(l.Ngay) AS BuoiCuoi,&#
+
+
+ SQL Server Execution Times:
+   CPU time = 16 ms,  elapsed time = 32 ms.
+
+ SQL Server Execution Times:
+   CPU time = 16 ms,  elapsed time = 32 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Q13 A • CN02 • tháng 01
+MaQ  Ca          DoiChieu
+---- ----------- ----------------------------------------------------------------------------------------------------
+Q13  2           CN02 • tháng 01
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+MaCN                 MaNV                 HoTen                                                                                                BuoiDau    BuoiCuoi   SoBuoiDay            SoBuoiChuaChot       HoaHongDaChot
+-------------------- -------------------- ---------------------------------------------------------------------------------------------------- ---------- ---------- -------------------- -------------------- ---------------------------------------
+CN02                 N000001              Hồ Ngọc Hân                                                                                          2025-01-15 2025-01-31 77                   0                    4235000.00
+CN02                 N000033              Trương Thanh Hà                                                                                      2025-01-01 2025-01-14 61                   0                    3355000.00
+CN02                 N000034              Phạm Hoàng Long                                                                                      2025-01-01 2025-01-31 137                  0                    7535000.00
+CN02                 N000035              Phan Quang Huy                                                                                       2025-01-01 2025-01-31 135                  0                    7425000.00
+CN02                 N000036              Đặng Hải Đăng                                                                                        2025-01-01 2025-01-31 140                  0                    7700000.00
+CN02                 N000037              Lê Hải Đăng                                                                                          2025-01-01 2025-01-31 146                  0                    8030000.00
+CN02                 N000038              Lê Hoàng Long                                                                                        2025-01-01 2025-01-31 141                  0                    7755000.00
+CN02                 N000039              Lê Ngọc Hân                                                                                          2025-01-01 2025-01-31 144                  0                    7920000.00
+CN02                 N000040              Mai Phương Linh                                                                                      2025-01-01 2025-01-31 143                  0                    7865000.00
+CN02                 N000041              Mai Ngọc Hân                                                                                         2025-01-01 2025-01-31 144                  0                    7920000.00
+CN02                 N000042              Phạm Đức Anh                                                                                         2025-01-01 2025-01-31 142                  0                    7810000.00
+CN02                 N000043              Mai Ngọc Hân                                                                                         2025-01-01 2025-01-31 145                  0                    7975000.00
+CN02                 N000044              Đinh Thanh Hà                                                                                        2025-01-01 2025-01-31 134                  0                    7370000.00
+CN02                 N000045              Mai Thu Trang                                                                                        2025-01-01 2025-01-31 141                  0                    7755000.00
+CN02                 N000046              Đặng Ngọc Hân                                                                                        2025-01-01 2025-01-31 139                  0                    7645000.00
+CN02                 N000047              Mai Thu Trang                                                                                        2025-01-01 2025-01-31 146                  0                    8030000.00
+
+Table 'Nguoi'. Scan count 0, logical reads 6486, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Workfile'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'LichHen'. Scan count 1, logical reads 214, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'KyDayTheoNgay'. Scan count 44, logical reads 113, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'CongTac'. Scan count 1, logical reads 5, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Microsoft SQL Server 2005 XML Showplan
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.564" Build="16.0.1000.6"><BatchSequence><Batch><Statements><StmtSimple StatementText="SELECT c.MaCN, l.MaNV, n.HoTen, MIN(l.Ngay) AS BuoiDau, MAX(l.Ngay) AS BuoiCuoi,&#
+
+
+ SQL Server Execution Times:
+   CPU time = 15 ms,  elapsed time = 60 ms.
+
+ SQL Server Execution Times:
+   CPU time = 15 ms,  elapsed time = 61 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+MaQ  Ca          Ten                                                                                                  SoLanDo     AvgElapsed_ms                           Median_ms                               Min_ms                                  Max_ms                                  P95_ms                                  AvgCPU_ms                               AvgLogicalReads                         AvgSql_ms                               BoDem
+---- ----------- ---------------------------------------------------------------------------------------------------- ----------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- -------------------
+Q13  1           CN01 • tháng 01                                                                                      10          14.575                                  13.917                                  11.811                                  20.495                                  NULL                                    13.976                                  7152.00                                 13.978                                  OK
+Q13  2           CN02 • tháng 01                                                                                      10          13.039                                  12.909                                  11.507                                  15.425                                  NULL                                    12.495                                  7147.00                                 12.498                                  OK
+
+MaQ  Ca          Lan         Elapsed_ms
+---- ----------- ----------- ---------------------------------------
+Q13  1           1           11.841
+Q13  1           2           16.014
+Q13  1           3           13.713
+Q13  1           4           15.913
+Q13  1           5           20.495
+Q13  1           6           17.389
+Q13  1           7           14.121
+Q13  1           8           11.941
+Q13  1           9           12.507
+Q13  1           10          11.811
+Q13  2           1           13.246
+Q13  2           2           14.704
+Q13  2           3           15.425
+Q13  2           4           13.056
+Q13  2           5           14.015
+Q13  2           6           12.015
+Q13  2           7           12.763
+Q13  2           8           11.645
+Q13  2           9           11.507
+Q13  2           10          12.010
+
+
+Completion time: 2026-12-29T21:40:59.3076653+07:00

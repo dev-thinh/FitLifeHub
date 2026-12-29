@@ -41,28 +41,26 @@ Mỗi thành viên cần minh chứng tham gia cả bốn phần. Nộp báo cá
 
 ### Thực nghiệm A → B → C
 
-[Xem phân công và hướng dẫn SSMS cho cả 10 PA](../../optimized/README.md). Nhóm tự thu minh chứng. Mỗi PA chỉ có một cấu hình B chính. Dấu ⭐ trong bảng phân công và đầu tệp SQL chỉ bản ưu tiên đo, các biến thể còn lại được giữ để đối chứng khi cần. Giữ kết quả PA03/B1 đã thu làm đối chiếu bổ sung. Không có vòng thử tổ hợp trung gian.
+[Xem kết quả 30 ca tích hợp và các phép đối chứng tiếp theo](04-ket-qua-ABC.md).
+
+[Bảng phân công và tệp chạy trong SSMS](../../optimized/README.md) liệt kê cấu hình B chính. [Mục C8](02-thiet-ke.md#quyet-dinh-vat-ly) ghi kết quả từng PA, các cặp khác phiên bản và cấu hình đề xuất cho lần đo C.
 
 | Giai đoạn | Phạm vi | Minh chứng |
 |---|---|---|
 | A · Đối chứng | Dữ liệu 2025 và truy vấn gốc. Kiểm tra môi trường và đo lại phần cần thiết nếu khác máy hoặc cấu hình | Kết quả và kế hoạch trước tối ưu |
 | B · Từng PA | Mỗi lần chỉ áp dụng cấu hình của một PA. Sau khi đo, gỡ về A. Chỉ thử thêm biến thể khi cần giải thích vấn đề | Một index.rpt cho mỗi cấu hình thay đổi cấu trúc, báo cáo và ảnh theo từng Q |
-| C · Tổng thể | Cài đồng thời các PA được chọn trên một máy, đo đủ Q01–Q14 và so với A trên chính máy đó | Danh sách PA, dung lượng, kết quả từng ca và ghi nhận tác động chéo |
+| C · Tổng thể | [Thử chung PA01–PA10](../../optimized/C/README.md), đo Q01–Q14 và so với A trên cùng máy | Báo cáo kiểm tra C, 14 tệp .rpt và ảnh plan khi cần giải thích khác biệt |
 
-| TV1 | Đo B | TV2 | Đo B |
-|---|---|---|---|
-| PA03 · B2 | Q06, Q07 | PA02 · B3 | Q02, Q03, Q04, Q05, Q14 |
-| PA07 | Q11 riêng | PA06 | Q10, Q12 |
-| PA04 | Q08 | PA01 | Q01 |
-| PA05 | Q09 | PA08 | Q13 |
-| PA10 | Q10, Q11 gốc, Q12 | PA09 | Q04 và Q14 riêng |
+Đã [đánh giá mô hình sau C](02-thiet-ke.md#quyet-dinh-sau-c). Khi thay cấu hình, lưu riêng kết quả và đo lại các ca chịu tác động.
 
-Ở C, kiểm tra thêm ảnh hưởng của PA03 lên Q11, PA02 lên Q08, Q10 và Q12, PA06 lên Q03 và Q04, cũng như chi phí cập nhật lịch và hồ sơ. Khi có suy giảm, lặp cặp thử có và không có thành phần nghi ngờ trên các ca bị ảnh hưởng. Không suy ra đóng góp riêng của từng chỉ mục trong một cấu hình chỉ từ kết quả chung. Ghi rõ giai đoạn và mã cấu hình trong DoKiem, giữ kết quả theo máy.
+**Chuẩn bị C trên một máy khi tái lập phép đo.** Kiểm tra A bằng [kiem-tra-ssms.sql](../../optimized/kiem-tra-ssms.sql). Chỉ dùng lại A khi xác nhận được cùng máy, dữ liệu và cấu hình. Đo lại phần thiếu trước khi cài C. Lưu riêng để giữ bộ A gốc. Sau khi cài, dùng [verify.sql](../../optimized/C/verify.sql).
+
+**Kiểm tra tác động chéo.** Đối chiếu PA02 và PA09 ở Q04, Q14, PA06 và PA10 ở Q10, Q12, PA03 và PA10 với Q11 của PA07. Kiểm tra Q03, Q04, Q07 và đo riêng thao tác sửa hồ sơ, lịch. Khi có suy giảm, lặp lại ca đó với và không có thành phần nghi ngờ. So cùng bộ tham số và đối chiếu dữ liệu trước khi so thời gian.
 
 #### C · Đánh giá theo tần suất
 
 - Đo 30 ca gốc của Q01–Q14 trên A và cấu hình cuối. Giữ riêng các ca bổ sung và kiểm thử đồng thời. Kiểm tra kết quả, trạng thái sau ghi, lỗi, tranh chấp và yêu cầu bắt buộc trước khi xét tốc độ.
-- Tính riêng CPU (ms/ngày) và đọc logic (lượt/ngày) theo công thức `Σ tần suất thao tác/ngày × Σ (tỷ trọng ca × chi phí trung bình mỗi ca)`. Dùng cùng tần suất và tỷ trọng cho A và B. Tỷ trọng trong một thao tác phải cộng thành 1. Khi thiếu tỷ trọng, báo theo ca hoặc theo các giả định ghi rõ, không dùng số mẫu benchmark làm tỷ trọng thực tế.
+- Tính riêng CPU (ms/ngày) và đọc logic (lượt/ngày) theo công thức `Σ tần suất thao tác/ngày × Σ (tỷ trọng ca × chi phí trung bình mỗi ca)`. Dùng cùng tần suất và tỷ trọng cho A và C. Tỷ trọng trong một thao tác phải cộng thành 1. Khi thiếu tỷ trọng, báo theo ca hoặc theo các giả định ghi rõ, không dùng số mẫu benchmark làm tỷ trọng thực tế.
 - Dùng [tần suất truy vấn](02-thiet-ke.md#q14) theo từng thao tác. Nếu Q05 đã bao gồm tra gói thì chỉ cộng Q02 cho lượt liệt kê độc lập. Nếu Q04 đã xét hạng thì chỉ cộng Q14 cho lần xét độc lập. Tách Q07 thành ghi vào và ghi ra. Không cộng chi phí của các phương án riêng để dự đoán chi phí tổ hợp.
 - Báo riêng độ trễ từng ca quan trọng, P95 khi đủ mẫu, số lượt vượt ngưỡng, lỗi, dung lượng và chi phí bảo trì. Tổng CPU giảm vẫn có thể đi kèm thời gian chờ tại cổng tăng. Đánh giá V1 trên toàn bộ bước tra quyền dưới tải, không suy ra từ Q06 đơn lẻ.
 - Ghi kết luận giữ, loại hoặc cần đo thêm cho từng thành phần, kèm truy vấn được lợi, truy vấn chậm đi, mức chênh lệch và đường dẫn bằng chứng. Nếu chỉ đo được một phần, ghi phạm vi ước tính thay vì kết luận cho toàn hệ thống.
@@ -129,13 +127,13 @@ Bản A sử dụng [schema.sql](../../../schema.sql) theo [kết quả đối c
 
 ### Thực thi và thu minh chứng trên SSMS
 
-Bản A dùng lược đồ chuẩn hóa với các khóa và ràng buộc cần thiết. Ghi nhận cả chỉ mục do khóa tạo ra. Chạy cùng câu lệnh và cùng bộ tham số trên bản B sau khi thay đổi một yếu tố. Với thao tác ghi, khôi phục cùng trạng thái dữ liệu ban đầu trước mỗi lượt so sánh.
+Bản A dùng lược đồ chuẩn hóa và các chỉ mục do khóa tạo ra. Giữ nguyên tham số và trạng thái đầu mỗi lượt. Khi đo C, dùng Q04 và Q14 của PA09, Q11 của PA07 và 11 tệp gốc.
 
 **Chạy một lần cho mỗi tệp.** Mở [Q01](../../baseline/Q01-Tra-hoi-vien.sql) hoặc một tệp khác trong [Q01–Q14](02-thiet-ke.md#q14) ở cửa sổ SSMS mới. Kiểm tra **Include Actual Execution Plan** đang tắt. Chỉ nhấn `Ctrl+M` nếu cần tắt tùy chọn này. Nhấn `F5` để chạy toàn bộ tệp. Mỗi tệp chọn `FitLifeHub`, chạy lần lượt từng ca rồi trả hai bảng cuối gồm tổng hợp và mẫu thời gian từng lượt.
 
 #### Số lần chạy trên mỗi bộ tham số
 
-Mỗi ca giữ cố định dữ liệu đầu vào. Các lượt làm nóng giúp giảm ảnh hưởng của lần biên dịch và đọc dữ liệu đầu tiên. Mỗi ca có thêm một lượt đối chiếu sau cùng, bật `STATISTICS IO`, `STATISTICS TIME` và [STATISTICS XML](https://learn.microsoft.com/en-us/sql/t-sql/statements/set-statistics-xml-transact-sql?view=sql-server-ver16) khi có quyền. Mở liên kết XML trong Results để xem kế hoạch thực tế của từng câu lệnh ở lượt đó. Cả lượt làm nóng và lượt đối chiếu đều đứng ngoài mẫu thống kê.
+Mỗi tệp tự chạy các lượt làm nóng, đo và đối chiếu. Chạy một lần cho mỗi cấu hình.
 
 | Mã | Ca thử | Làm nóng/ca | Đo/ca | Tổng mẫu đo |
 |---|---|---:|---:|---:|
@@ -195,16 +193,16 @@ Giữ nguyên [SQL gốc](../../baseline/) và [minh chứng A hiện có](../..
 | Cấu hình | Thư mục ví dụ |
 |---|---|
 | A đo lại | `results/baseline/Q06/TV1/` |
-| B độc lập | `results/optimized/PA03/B1/Q06/` |
+| B độc lập | `results/optimized/PA03/B2/Q06/` |
 | C toàn hệ thống | `results/optimized/C/Q01/` |
 
 | Minh chứng | Ví dụ cho [Q02 bản A](../../results/baseline/Q02/) |
 |---|---|
 | Tập kết quả, Messages và số đo | `Q02.rpt` nếu dùng Results to File. Khi dùng Results to Grid, có thể lưu hai bảng cuối thành `summary.csv`, `detail.csv` và lưu Messages vào `messages.txt`. |
-| Ảnh kế hoạch theo thứ tự ca | `plan-01.png`, `plan-02.png`, `plan-03.png` |
+| Ảnh kế hoạch theo thứ tự ca | `plan-01.png`, `plan-02.png`, `plan-03.png`. Ở C chỉ chụp thêm khi cần giải thích kết quả. |
 | Kế hoạch gốc nếu lưu từ lưới kết quả | `plan-01.sqlplan`. Nếu một ca có nhiều kế hoạch, thêm số thứ tự câu lệnh như `plan-01-02.sqlplan`. |
 
-Giữ tên tệp như bản A, chẳng hạn `Q06.rpt`, `plan-01.png`, `plan-02.png`. Lưu `index.rpt` ở cấp biến thể, ví dụ `results/optimized/PA02/B3/index.rpt`. Ở C, ghi danh sách script đã áp dụng và cấu hình máy trong `results/optimized/C/`.
+Ở B, lưu `index.rpt` tại thư mục biến thể khi có thay đổi cấu trúc. PA10 lưu thêm `partition.rpt`. Ở C, [hướng dẫn SSMS](../../optimized/C/README.md) quy định tệp kiểm tra chung và thư mục từng Q.
 
 Trang DoKiem ghi mã thao tác và tham số ở cột D, số đọc logic và CPU ở L–M, kết quả đối chiếu ở O, đường dẫn ảnh và log ở P. Chỉ điền sau khi chạy.
 
@@ -212,7 +210,7 @@ Trang DoKiem ghi mã thao tác và tham số ở cột D, số đọc logic và 
 
 ### Đối chứng
 
-A là cách đọc hoặc ghi cơ sở. B thay đổi một phương án mỗi lần theo [thiết kế vật lý](02-thiet-ke.md#vat-ly). Lưu phiên bản hệ quản trị, cấu hình, bộ dữ liệu, tham số, mức đồng thời, cách làm nóng bộ nhớ, số lần chạy và số lỗi. So khớp kết quả trước khi diễn giải tốc độ. Ở C đo cấu hình tổng thể theo cùng điều kiện với A. Trang DoKiem dành cho số đo thực tế, ô trống là chưa đo.
+Ghi phiên bản hệ quản trị, cấu hình, bộ dữ liệu, tham số, mức đồng thời, cách làm nóng bộ nhớ, số lần chạy và số lỗi. So khớp kết quả trước khi diễn giải tốc độ. Ô trống trong DoKiem nghĩa là chưa đo.
 
 | Mã | Dữ liệu và thao tác | Minh chứng cần có |
 |---|---|---|
