@@ -1,0 +1,32 @@
+﻿SQL Server via ODBC 18	FitLifeHub\optimized\kiem-tra-ssms.sql	2026-12-29T18:57:18.848667
+[Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Changed database context to 'FitLifeHub'.
+ThoiDiem	Phien	CSDL	PhienBan	BanDung	compatibility_level	is_read_committed_snapshot_on	CoShowplan	CoBoDem	XemDinhNghia
+2026-12-29T18:57:19.649026+07:00	54	FitLifeHub	Enterprise Developer Edition (64-bit)	17.0.1000.7	170	False	1	1	1
+name	value_in_use
+cost threshold for parallelism	5
+max degree of parallelism	12
+max server memory (MB)	2147483647
+name	value
+MAXDOP	0
+ANSI_NULLS_ON	ANSI_PADDING_ON	ANSI_WARNINGS_ON	ARITHABORT_ON	CONCAT_NULL_YIELDS_NULL_ON	QUOTED_IDENTIFIER_ON	NUMERIC_ROUNDABORT_ON
+1	1	1	1	1	1	0
+Bang	ChiMuc	Loai	is_primary_key	is_unique	is_disabled	filter_definition	Khoa	CotKem	SoDong	DaDung_KiB	DaCap_KiB
+CheckIn	PK__CheckIn__5085DB13E9A2C40B	CLUSTERED	True	True	False	None	[MaCheckIn]	None	5420250	236064	236168
+ChiNhanh	PK__ChiNhanh__27258E0E6AC0A5B5	CLUSTERED	True	True	False	None	[MaCN]	None	12	16	72
+ChiTietGoi	PK__ChiTietG__1B41D7D8F536783A	CLUSTERED	True	True	False	None	[MaHoaDon], [STT], [ThuTuGoi]	None	261900	9128	9160
+ChiTietHoaDon	PK__ChiTietH__9FFF3A52BB393BAA	CLUSTERED	True	True	False	None	[MaHoaDon], [STT]	None	1612400	86184	86280
+CongTac	PK__CongTac__3CE59C5F6F6B438C	CLUSTERED	True	True	False	None	[MaNV], [NgayBatDau]	None	528	40	200
+CungCap	PK__CungCap__E6B983BFDC789BA8	CLUSTERED	True	True	False	None	[MaCN], [MaHang]	None	240	16	72
+GoiDichVu	PK__GoiDichV__19C0DB1DC26CC900	CLUSTERED	True	True	False	None	[MaHang]	None	24	16	72
+HangHoiVien	PK__HangHoiV__19C0DB1D5B5FE874	CLUSTERED	True	True	False	None	[MaHang]	None	3	16	72
+HoaDon	PK__HoaDon__835ED13B89840199	CLUSTERED	True	True	False	None	[MaHoaDon]	None	955400	91216	91272
+HoiVien	PK__HoiVien__ABEE19FD56A5A6BA	CLUSTERED	True	True	False	None	[MaNguoi]	None	100000	2592	2696
+KyDayTheoNgay	PK__KyDayThe__11991971229A51BD	CLUSTERED	True	True	False	None	[MaNV], [Ngay]	None	65700	1712	1800
+LichHen	PK__LichHen__150F264F77C0A26B	CLUSTERED	True	True	False	None	[MaLichHen]	None	328500	30464	30536
+MatHang	PK__MatHang__19C0DB1D8B4A25C8	CLUSTERED	True	True	False	None	[MaHang]	None	224	32	200
+Nguoi	PK__Nguoi__ABEE19FD2FD634B6	CLUSTERED	True	True	False	None	[MaNguoi]	None	100336	11016	11080
+NhanVien	PK__NhanVien__ABEE19FD31D26317	CLUSTERED	True	True	False	None	[MaNguoi]	None	384	40	200
+NoiLapTheoNgay	PK__NoiLapTh__A17B2A814FDC2988	CLUSTERED	True	True	False	None	[MaNV], [NgayLap]	None	34992	1024	1096
+SanPhamBanLe	PK__SanPhamB__19C0DB1DC71984DF	CLUSTERED	True	True	False	None	[MaHang]	None	200	16	72
+TonKho	PK__TonKho__E6B983BFE5BE8D04	CLUSTERED	True	True	False	None	[MaCN], [MaHang]	None	2400	88	200
+elapsed_seconds	0.8394731001462787
