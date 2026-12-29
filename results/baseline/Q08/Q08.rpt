@@ -1,0 +1,137 @@
+﻿Q08 A • 17:30–18:00 • giao nhau
+MaQ  Ca          DoiChieu
+---- ----------- ----------------------------------------------------------------------------------------------------
+Q08  1           17:30–18:00 • giao nhau
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+TrungTheo MaLichHen            MaNV                 GioBatDau        GioKetThuc
+--------- -------------------- -------------------- ---------------- ----------------
+PT        L0000001             N000001              17:05:00         17:55:00
+Hội viên  L0000004             N000002              17:05:00         17:55:00
+
+Table 'LichHen'. Scan count 26, logical reads 7992, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'HoaDon'. Scan count 0, logical reads 526, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'ChiTietHoaDon'. Scan count 0, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'ChiTietGoi'. Scan count 0, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Microsoft SQL Server 2005 XML Showplan
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.599" Build="17.0.1000.7"><BatchSequence><Batch><Statements><StmtSimple StatementText="WITH Lich AS (&#xd;&#xa;    SELECT l.MaLichHen, l.MaNV, l.GioBatDau, l.GioKetThuc,
+
+
+ SQL Server Execution Times:
+   CPU time = 46 ms,  elapsed time = 53 ms.
+
+ SQL Server Execution Times:
+   CPU time = 46 ms,  elapsed time = 53 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Q08 A • 17:55–18:05 • tiếp giáp
+MaQ  Ca          DoiChieu
+---- ----------- ----------------------------------------------------------------------------------------------------
+Q08  2           17:55–18:05 • tiếp giáp
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+TrungTheo MaLichHen            MaNV                 GioBatDau        GioKetThuc
+--------- -------------------- -------------------- ---------------- ----------------
+
+Table 'LichHen'. Scan count 26, logical reads 7992, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'HoaDon'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Microsoft SQL Server 2005 XML Showplan
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.599" Build="17.0.1000.7"><BatchSequence><Batch><Statements><StmtSimple StatementText="WITH Lich AS (&#xd;&#xa;    SELECT l.MaLichHen, l.MaNV, l.GioBatDau, l.GioKetThuc,
+
+
+ SQL Server Execution Times:
+   CPU time = 142 ms,  elapsed time = 27 ms.
+
+ SQL Server Execution Times:
+   CPU time = 142 ms,  elapsed time = 28 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+MaQ  Ca          Ten                                                                                                  SoLanDo     AvgElapsed_ms                           Median_ms                               Min_ms                                  Max_ms                                  P95_ms                                  AvgCPU_ms                               AvgLogicalReads                         AvgSql_ms                               BoDem
+---- ----------- ---------------------------------------------------------------------------------------------------- ----------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- -------------------
+Q08  1           17:30–18:00 • giao nhau                                                                              20          31.895                                  40.350                                  10.549                                  52.728                                  NULL                                    112.779                                 8867.55                                 31.335                                  OK
+Q08  2           17:55–18:05 • tiếp giáp                                                                              20          11.899                                  11.296                                  9.521                                   17.097                                  NULL                                    91.968                                  7992.00                                 11.531                                  OK
+
+MaQ  Ca          Lan         Elapsed_ms
+---- ----------- ----------- ---------------------------------------
+Q08  1           1           47.243
+Q08  1           2           43.387
+Q08  1           3           52.728
+Q08  1           4           52.719
+Q08  1           5           43.731
+Q08  1           6           42.688
+Q08  1           7           41.693
+Q08  1           8           43.191
+Q08  1           9           41.628
+Q08  1           10          40.631
+Q08  1           11          40.070
+Q08  1           12          32.622
+Q08  1           13          19.072
+Q08  1           14          15.553
+Q08  1           15          14.539
+Q08  1           16          18.144
+Q08  1           17          15.092
+Q08  1           18          11.567
+Q08  1           19          10.549
+Q08  1           20          11.062
+Q08  2           1           9.527
+Q08  2           2           9.541
+Q08  2           3           15.041
+Q08  2           4           13.083
+Q08  2           5           13.050
+Q08  2           6           17.097
+Q08  2           7           11.062
+Q08  2           8           11.529
+Q08  2           9           9.521
+Q08  2           10          11.028
+Q08  2           11          11.021
+Q08  2           12          13.608
+Q08  2           13          11.546
+Q08  2           14          11.579
+Q08  2           15          10.041
+Q08  2           16          10.519
+Q08  2           17          16.093
+Q08  2           18          11.033
+Q08  2           19          10.535
+Q08  2           20          11.535
+
+
+Completion time: 2026-12-29T15:18:27.2855933+07:00
