@@ -190,13 +190,13 @@ Lưu Results, Messages và kế hoạch thực thi của từng bản. Có thể
 
 #### Thư mục kết quả SSMS
 
-Giữ nguyên [SQL gốc](../../baseline/) và [minh chứng A hiện có](../../results/baseline/). Dùng thư mục riêng cho mỗi lần chạy, kể cả khi đo lại A. Ví dụ dưới đây dùng đường dẫn tương đối từ gốc repo.
+Giữ nguyên [SQL gốc](../../baseline/) và [minh chứng A hiện có](../../results/baseline/). Mỗi cấu hình giữ một bộ minh chứng chính thức. Lưu riêng kết quả đo lại trên máy khác nếu cần đối chứng. Ví dụ dưới đây dùng đường dẫn tương đối từ gốc repo.
 
 | Cấu hình | Thư mục ví dụ |
 |---|---|
-| A đo lại | `results/baseline/Q06/lan-02/` |
-| B độc lập | `results/optimized/vong-1/PA03/B1/lan-01/Q06/` |
-| C toàn hệ thống | `results/optimized/C/cau-hinh-01/lan-01/Q01/` |
+| A đo lại | `results/baseline/Q06/TV1/` |
+| B độc lập | `results/optimized/PA03/B1/Q06/` |
+| C toàn hệ thống | `results/optimized/C/Q01/` |
 
 | Minh chứng | Ví dụ cho [Q02 bản A](../../results/baseline/Q02/) |
 |---|---|
@@ -204,7 +204,7 @@ Giữ nguyên [SQL gốc](../../baseline/) và [minh chứng A hiện có](../..
 | Ảnh kế hoạch theo thứ tự ca | `plan-01.png`, `plan-02.png`, `plan-03.png` |
 | Kế hoạch gốc nếu lưu từ lưới kết quả | `plan-01.sqlplan`. Nếu một ca có nhiều kế hoạch, thêm số thứ tự câu lệnh như `plan-01-02.sqlplan`. |
 
-Giữ tên tệp như bản A, chẳng hạn `Q06.rpt`, `plan-01.png`, `plan-02.png`. Ở cấp `lan-01/` lưu danh sách script đã áp dụng theo thứ tự, ảnh chỉ mục, dung lượng trước và sau, thông số môi trường. Tăng số lần đo khi lặp lại, đổi mã cấu hình khi thay thành phần.
+Giữ tên tệp như bản A, chẳng hạn `Q06.rpt`, `plan-01.png`, `plan-02.png`. Lưu `index.rpt` ở cấp biến thể, ví dụ `results/optimized/PA02/B3/index.rpt`. Ở C, ghi danh sách script đã áp dụng và cấu hình máy trong `results/optimized/C/`.
 
 Trang DoKiem ghi mã thao tác và tham số ở cột D, số đọc logic và CPU ở L–M, kết quả đối chiếu ở O, đường dẫn ảnh và log ở P. Chỉ điền sau khi chạy.
 

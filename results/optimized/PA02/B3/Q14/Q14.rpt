@@ -1,0 +1,269 @@
+﻿Q14 A • N034180 • 12 hóa đơn
+MaQ  Ca          DoiChieu
+---- ----------- ----------------------------------------------------------------------------------------------------
+Q14  1           N034180 • 12 hóa đơn
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Table 'HoiVien'. Scan count 0, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Microsoft SQL Server 2005 XML Showplan
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.564" Build="16.0.1000.6"><BatchSequence><Batch><Statements><StmtSimple StatementText="SELECT @HangCu = MaHangHoiVien FROM dbo.HoiVien WHERE MaNguoi = @MaHV" StatementId
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Table 'ChiTietHoaDon'. Scan count 12, logical reads 36, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'HoaDon'. Scan count 1, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Microsoft SQL Server 2005 XML Showplan
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.564" Build="16.0.1000.6"><BatchSequence><Batch><Statements><StmtSimple StatementText="WITH Don AS (&#xd;&#xa;    SELECT h.MaHoaDon,&#xd;&#xa;           CONVERT(decimal(
+
+
+ SQL Server Execution Times:
+   CPU time = 15 ms,  elapsed time = 23 ms.
+Table 'HangHoiVien'. Scan count 1, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Microsoft SQL Server 2005 XML Showplan
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.564" Build="16.0.1000.6"><BatchSequence><Batch><Statements><StmtSimple StatementText="SELECT TOP (1) @HangMoi = MaHang FROM dbo.HangHoiVien&#xd;&#xa;WHERE HanMuc &lt;= 
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 1 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+MaHV                 ChiTieu12Thang                          DiemTrongKy          HangCu               HangMoi
+-------------------- --------------------------------------- -------------------- -------------------- --------------------
+N034180              11335010.00                             113                  G                    G
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 15 ms,  elapsed time = 26 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Q14 A • N100000 • 1 hóa đơn
+MaQ  Ca          DoiChieu
+---- ----------- ----------------------------------------------------------------------------------------------------
+Q14  2           N100000 • 1 hóa đơn
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Table 'HoiVien'. Scan count 0, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Microsoft SQL Server 2005 XML Showplan
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.564" Build="16.0.1000.6"><BatchSequence><Batch><Statements><StmtSimple StatementText="SELECT @HangCu = MaHangHoiVien FROM dbo.HoiVien WHERE MaNguoi = @MaHV" StatementId
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 8 ms.
+Table 'ChiTietHoaDon'. Scan count 1, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'HoaDon'. Scan count 1, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Microsoft SQL Server 2005 XML Showplan
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.564" Build="16.0.1000.6"><BatchSequence><Batch><Statements><StmtSimple StatementText="WITH Don AS (&#xd;&#xa;    SELECT h.MaHoaDon,&#xd;&#xa;           CONVERT(decimal(
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 18 ms.
+Table 'HangHoiVien'. Scan count 1, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Microsoft SQL Server 2005 XML Showplan
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.564" Build="16.0.1000.6"><BatchSequence><Batch><Statements><StmtSimple StatementText="SELECT TOP (1) @HangMoi = MaHang FROM dbo.HangHoiVien&#xd;&#xa;WHERE HanMuc &lt;= 
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 3 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+MaHV                 ChiTieu12Thang                          DiemTrongKy          HangCu               HangMoi
+-------------------- --------------------------------------- -------------------- -------------------- --------------------
+N100000              4410000.00                              44                   S                    S
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 30 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Q14 A • N021868 • 25 hóa đơn
+MaQ  Ca          DoiChieu
+---- ----------- ----------------------------------------------------------------------------------------------------
+Q14  3           N021868 • 25 hóa đơn
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Table 'HoiVien'. Scan count 0, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Microsoft SQL Server 2005 XML Showplan
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.564" Build="16.0.1000.6"><BatchSequence><Batch><Statements><StmtSimple StatementText="SELECT @HangCu = MaHangHoiVien FROM dbo.HoiVien WHERE MaNguoi = @MaHV" StatementId
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 16 ms.
+Table 'ChiTietHoaDon'. Scan count 25, logical reads 75, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'HoaDon'. Scan count 1, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Microsoft SQL Server 2005 XML Showplan
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.564" Build="16.0.1000.6"><BatchSequence><Batch><Statements><StmtSimple StatementText="WITH Don AS (&#xd;&#xa;    SELECT h.MaHoaDon,&#xd;&#xa;           CONVERT(decimal(
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 14 ms.
+Table 'HangHoiVien'. Scan count 1, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Microsoft SQL Server 2005 XML Showplan
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.564" Build="16.0.1000.6"><BatchSequence><Batch><Statements><StmtSimple StatementText="SELECT TOP (1) @HangMoi = MaHang FROM dbo.HangHoiVien&#xd;&#xa;WHERE HanMuc &lt;= 
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+MaHV                 ChiTieu12Thang                          DiemTrongKy          HangCu               HangMoi
+-------------------- --------------------------------------- -------------------- -------------------- --------------------
+N021868              19532680.00                             195                  P                    P
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 31 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+MaQ  Ca          Ten                                                                                                  SoLanDo     AvgElapsed_ms                           Median_ms                               Min_ms                                  Max_ms                                  P95_ms                                  AvgCPU_ms                               AvgLogicalReads                         AvgSql_ms                               BoDem
+---- ----------- ---------------------------------------------------------------------------------------------------- ----------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- -------------------
+Q14  1           N034180 • 12 hóa đơn                                                                                 20          0.339                                   0.000                                   0.000                                   1.505                                   NULL                                    0.168                                   43.00                                   0.169                                   OK
+Q14  2           N100000 • 1 hóa đơn                                                                                  20          0.348                                   0.000                                   0.000                                   1.468                                   NULL                                    0.079                                   10.00                                   0.080                                   OK
+Q14  3           N021868 • 25 hóa đơn                                                                                 20          0.422                                   0.000                                   0.000                                   1.743                                   NULL                                    0.241                                   82.00                                   0.241                                   OK
+
+MaQ  Ca          Lan         Elapsed_ms
+---- ----------- ----------- ---------------------------------------
+Q14  1           1           0.507
+Q14  1           2           0.000
+Q14  1           3           0.000
+Q14  1           4           0.000
+Q14  1           5           0.000
+Q14  1           6           0.000
+Q14  1           7           1.465
+Q14  1           8           0.000
+Q14  1           9           1.284
+Q14  1           10          0.000
+Q14  1           11          1.010
+Q14  1           12          0.000
+Q14  1           13          0.000
+Q14  1           14          0.999
+Q14  1           15          0.000
+Q14  1           16          0.000
+Q14  1           17          1.505
+Q14  1           18          0.000
+Q14  1           19          0.000
+Q14  1           20          0.000
+Q14  2           1           0.000
+Q14  2           2           0.000
+Q14  2           3           0.000
+Q14  2           4           0.000
+Q14  2           5           1.468
+Q14  2           6           0.000
+Q14  2           7           0.000
+Q14  2           8           0.994
+Q14  2           9           0.000
+Q14  2           10          1.001
+Q14  2           11          0.000
+Q14  2           12          0.999
+Q14  2           13          0.000
+Q14  2           14          0.000
+Q14  2           15          1.230
+Q14  2           16          0.000
+Q14  2           17          0.000
+Q14  2           18          1.268
+Q14  2           19          0.000
+Q14  2           20          0.000
+Q14  3           1           1.001
+Q14  3           2           0.000
+Q14  3           3           0.000
+Q14  3           4           0.000
+Q14  3           5           1.743
+Q14  3           6           0.000
+Q14  3           7           1.005
+Q14  3           8           0.000
+Q14  3           9           1.000
+Q14  3           10          0.000
+Q14  3           11          0.000
+Q14  3           12          1.001
+Q14  3           13          0.000
+Q14  3           14          0.000
+Q14  3           15          1.508
+Q14  3           16          0.000
+Q14  3           17          0.000
+Q14  3           18          0.000
+Q14  3           19          0.000
+Q14  3           20          1.185
+
+
+Completion time: 2026-12-29T19:20:17.8195016+07:00

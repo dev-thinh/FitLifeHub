@@ -1,0 +1,200 @@
+﻿Q02 A • N000001 • hai gói
+MaQ  Ca          DoiChieu
+---- ----------- ----------------------------------------------------------------------------------------------------
+Q02  1           N000001 • hai gói
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+MaHoaDon             STT         ThuTuGoi    MaHang               Loai                                               NgayBatDau NgayKetThuc
+-------------------- ----------- ----------- -------------------- -------------------------------------------------- ---------- -----------
+H0002056             1           1           G03                  Gym                                                2024-01-31 2025-01-31
+H0080743             1           1           G03                  Gym                                                2025-01-01 2026-01-01
+
+Table 'GoiDichVu'. Scan count 0, logical reads 4, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'CungCap'. Scan count 0, logical reads 4, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'ChiTietHoaDon'. Scan count 0, logical reads 6, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'ChiTietGoi'. Scan count 2, logical reads 6, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'HoaDon'. Scan count 1, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Microsoft SQL Server 2005 XML Showplan
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.564" Build="16.0.1000.6"><BatchSequence><Batch><Statements><StmtSimple StatementText="SELECT g.MaHoaDon, g.STT, g.ThuTuGoi, d.MaHang, dv.Loai, g.NgayBatDau, g.NgayKetTh
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 29 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 29 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Q02 A • N000001 • còn một gói ngày 31/01
+MaQ  Ca          DoiChieu
+---- ----------- ----------------------------------------------------------------------------------------------------
+Q02  2           N000001 • còn một gói ngày 31/01
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+MaHoaDon             STT         ThuTuGoi    MaHang               Loai                                               NgayBatDau NgayKetThuc
+-------------------- ----------- ----------- -------------------- -------------------------------------------------- ---------- -----------
+H0080743             1           1           G03                  Gym                                                2025-01-01 2026-01-01
+
+Table 'GoiDichVu'. Scan count 0, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'CungCap'. Scan count 0, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'ChiTietHoaDon'. Scan count 0, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'ChiTietGoi'. Scan count 2, logical reads 6, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'HoaDon'. Scan count 1, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Microsoft SQL Server 2005 XML Showplan
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.564" Build="16.0.1000.6"><BatchSequence><Batch><Statements><StmtSimple StatementText="SELECT g.MaHoaDon, g.STT, g.ThuTuGoi, d.MaHang, dv.Loai, g.NgayBatDau, g.NgayKetTh
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 30 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 31 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Q02 A • N077000 • không có gói
+MaQ  Ca          DoiChieu
+---- ----------- ----------------------------------------------------------------------------------------------------
+Q02  3           N077000 • không có gói
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+MaHoaDon             STT         ThuTuGoi    MaHang               Loai                                               NgayBatDau NgayKetThuc
+-------------------- ----------- ----------- -------------------- -------------------------------------------------- ---------- -----------
+
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'HoaDon'. Scan count 1, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Microsoft SQL Server 2005 XML Showplan
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.564" Build="16.0.1000.6"><BatchSequence><Batch><Statements><StmtSimple StatementText="SELECT g.MaHoaDon, g.STT, g.ThuTuGoi, d.MaHang, dv.Loai, g.NgayBatDau, g.NgayKetTh
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 15 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 16 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+MaQ  Ca          Ten                                                                                                  SoLanDo     AvgElapsed_ms                           Median_ms                               Min_ms                                  Max_ms                                  P95_ms                                  AvgCPU_ms                               AvgLogicalReads                         AvgSql_ms                               BoDem
+---- ----------- ---------------------------------------------------------------------------------------------------- ----------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- -------------------
+Q02  1           N000001 • hai gói                                                                                    20          0.407                                   0.000                                   0.000                                   1.361                                   NULL                                    0.142                                   31.00                                   0.142                                   OK
+Q02  2           N000001 • còn một gói ngày 31/01                                                                     20          0.435                                   0.000                                   0.000                                   1.519                                   NULL                                    0.089                                   22.00                                   0.089                                   OK
+Q02  3           N077000 • không có gói                                                                               20          0.159                                   0.000                                   0.000                                   1.174                                   NULL                                    0.023                                   3.00                                    0.023                                   OK
+
+MaQ  Ca          Lan         Elapsed_ms
+---- ----------- ----------- ---------------------------------------
+Q02  1           1           0.000
+Q02  1           2           1.361
+Q02  1           3           0.000
+Q02  1           4           1.000
+Q02  1           5           0.000
+Q02  1           6           1.017
+Q02  1           7           0.000
+Q02  1           8           1.243
+Q02  1           9           0.000
+Q02  1           10          0.000
+Q02  1           11          0.000
+Q02  1           12          0.000
+Q02  1           13          0.000
+Q02  1           14          1.005
+Q02  1           15          0.508
+Q02  1           16          0.000
+Q02  1           17          0.000
+Q02  1           18          1.011
+Q02  1           19          0.000
+Q02  1           20          1.002
+Q02  2           1           0.000
+Q02  2           2           0.000
+Q02  2           3           0.000
+Q02  2           4           1.519
+Q02  2           5           0.000
+Q02  2           6           0.000
+Q02  2           7           1.159
+Q02  2           8           0.000
+Q02  2           9           0.000
+Q02  2           10          1.421
+Q02  2           11          0.000
+Q02  2           12          0.998
+Q02  2           13          0.000
+Q02  2           14          1.003
+Q02  2           15          0.000
+Q02  2           16          0.000
+Q02  2           17          1.273
+Q02  2           18          0.000
+Q02  2           19          0.000
+Q02  2           20          1.334
+Q02  3           1           0.000
+Q02  3           2           0.000
+Q02  3           3           1.174
+Q02  3           4           0.000
+Q02  3           5           0.000
+Q02  3           6           0.000
+Q02  3           7           0.000
+Q02  3           8           1.002
+Q02  3           9           0.000
+Q02  3           10          0.000
+Q02  3           11          0.000
+Q02  3           12          0.000
+Q02  3           13          0.000
+Q02  3           14          0.997
+Q02  3           15          0.000
+Q02  3           16          0.000
+Q02  3           17          0.000
+Q02  3           18          0.000
+Q02  3           19          0.000
+Q02  3           20          0.000
+
+
+Completion time: 2026-12-29T18:50:56.8914537+07:00
