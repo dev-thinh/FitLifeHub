@@ -1,0 +1,65 @@
+﻿Q12 A • Toàn chuỗi • tháng 07–12/2025
+MaQ  Ca          DoiChieu
+---- ----------- ----------------------------------------------------------------------------------------------------
+Q12  1           Toàn chuỗi • tháng 07–12/2025
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+MaHang               TenHang                                                                                              SoGoi       DoanhThuDong
+-------------------- ---------------------------------------------------------------------------------------------------- ----------- ---------------------------------------
+G04                  Gym 12 tháng - 4                                                                                     9265        41692500000.00
+
+Table 'HoaDon'. Scan count 17, logical reads 3548, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'GoiDichVu'. Scan count 1, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Workfile'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'ChiTietHoaDon'. Scan count 13, logical reads 10907, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'MatHang'. Scan count 0, logical reads 48, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Microsoft SQL Server 2005 XML Showplan
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.599" Build="17.0.1000.7"><BatchSequence><Batch><Statements><StmtSimple StatementText="SELECT TOP (1) WITH TIES m.MaHang, m.TenHang, SUM(d.SoLuong) AS SoGoi,&#xd;&#xa;  
+
+
+ SQL Server Execution Times:
+   CPU time = 1374 ms,  elapsed time = 221 ms.
+
+ SQL Server Execution Times:
+   CPU time = 1374 ms,  elapsed time = 222 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+MaQ  Ca          Ten                                                                                                  SoLanDo     AvgElapsed_ms                           Median_ms                               Min_ms                                  Max_ms                                  P95_ms                                  AvgCPU_ms                               AvgLogicalReads                         AvgSql_ms                               BoDem
+---- ----------- ---------------------------------------------------------------------------------------------------- ----------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- -------------------
+Q12  1           Toàn chuỗi • tháng 07–12/2025                                                                        10          143.893                                 144.058                                 130.208                                 152.954                                 NULL                                    1373.442                                14511.00                                143.412                                 OK
+
+MaQ  Ca          Lan         Elapsed_ms
+---- ----------- ----------- ---------------------------------------
+Q12  1           1           140.772
+Q12  1           2           150.810
+Q12  1           3           130.208
+Q12  1           4           144.887
+Q12  1           5           138.478
+Q12  1           6           144.092
+Q12  1           7           149.503
+Q12  1           8           144.023
+Q12  1           9           143.198
+Q12  1           10          152.954
+
+
+Completion time: 2026-12-29T19:18:27.7021325+07:00

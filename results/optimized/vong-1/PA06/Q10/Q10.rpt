@@ -1,0 +1,118 @@
+﻿Q10 A • CN01 • tháng 06
+MaQ  Ca          DoiChieu
+---- ----------- ----------------------------------------------------------------------------------------------------
+Q10  1           CN01 • tháng 06
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+MaCN                 TuNgay     SoHoaDon             DoanhThu
+-------------------- ---------- -------------------- ---------------------------------------
+CN01                 2025-06-01 8053                 8981998900.00
+
+Table 'NoiLapTheoNgay'. Scan count 13, logical reads 379, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'HoaDon'. Scan count 13, logical reads 589, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Workfile'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'ChiTietHoaDon'. Scan count 13, logical reads 10345, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Microsoft SQL Server 2005 XML Showplan
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.599" Build="17.0.1000.7"><BatchSequence><Batch><Statements><StmtSimple StatementText="WITH Don AS (&#xd;&#xa;    SELECT h.MaHoaDon,&#xd;&#xa;           CONVERT(decimal(
+
+
+ SQL Server Execution Times:
+   CPU time = 625 ms,  elapsed time = 88 ms.
+
+ SQL Server Execution Times:
+   CPU time = 625 ms,  elapsed time = 88 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Q10 A • CN12 • tháng 06
+MaQ  Ca          DoiChieu
+---- ----------- ----------------------------------------------------------------------------------------------------
+Q10  2           CN12 • tháng 06
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+MaCN                 TuNgay     SoHoaDon             DoanhThu
+-------------------- ---------- -------------------- ---------------------------------------
+CN12                 2025-06-01 2509                 2700215390.00
+
+Table 'NoiLapTheoNgay'. Scan count 13, logical reads 379, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'HoaDon'. Scan count 13, logical reads 589, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Workfile'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'ChiTietHoaDon'. Scan count 13, logical reads 10345, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Microsoft SQL Server 2005 XML Showplan
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.599" Build="17.0.1000.7"><BatchSequence><Batch><Statements><StmtSimple StatementText="WITH Don AS (&#xd;&#xa;    SELECT h.MaHoaDon,&#xd;&#xa;           CONVERT(decimal(
+
+
+ SQL Server Execution Times:
+   CPU time = 627 ms,  elapsed time = 90 ms.
+
+ SQL Server Execution Times:
+   CPU time = 627 ms,  elapsed time = 90 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+MaQ  Ca          Ten                                                                                                  SoLanDo     AvgElapsed_ms                           Median_ms                               Min_ms                                  Max_ms                                  P95_ms                                  AvgCPU_ms                               AvgLogicalReads                         AvgSql_ms                               BoDem
+---- ----------- ---------------------------------------------------------------------------------------------------- ----------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- -------------------
+Q10  1           CN01 • tháng 06                                                                                      10          69.920                                  68.409                                  63.718                                  80.006                                  NULL                                    694.977                                 11319.00                                69.440                                  OK
+Q10  2           CN12 • tháng 06                                                                                      10          65.058                                  65.214                                  62.385                                  67.257                                  NULL                                    651.417                                 11319.00                                64.720                                  OK
+
+MaQ  Ca          Lan         Elapsed_ms
+---- ----------- ----------- ---------------------------------------
+Q10  1           1           63.718
+Q10  1           2           65.256
+Q10  1           3           68.482
+Q10  1           4           71.386
+Q10  1           5           78.216
+Q10  1           6           70.904
+Q10  1           7           80.006
+Q10  1           8           67.206
+Q10  1           9           68.337
+Q10  1           10          65.687
+Q10  2           1           63.145
+Q10  2           2           67.185
+Q10  2           3           65.260
+Q10  2           4           67.257
+Q10  2           5           65.168
+Q10  2           6           65.161
+Q10  2           7           63.151
+Q10  2           8           62.385
+Q10  2           9           65.671
+Q10  2           10          66.195
+
+
+Completion time: 2026-12-29T18:59:19.7699925+07:00

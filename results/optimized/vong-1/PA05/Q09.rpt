@@ -1,0 +1,130 @@
+﻿Q09 A • H0072305 • còn 6
+MaQ  Ca          DoiChieu
+---- ----------- ----------------------------------------------------------------------------------------------------
+Q09  1           H0072305 • còn 6
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+MaHoaDon             STT         ThuTuGoi    SoLuot      DaHoanThanh SoLuotConLai
+-------------------- ----------- ----------- ----------- ----------- ------------
+H0072305             1           1           12          6           6
+
+Table 'LichHen'. Scan count 1, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'ChiTietGoi'. Scan count 0, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'GoiDichVu'. Scan count 0, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'ChiTietHoaDon'. Scan count 0, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Microsoft SQL Server 2005 XML Showplan
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.599" Build="17.0.1000.7"><BatchSequence><Batch><Statements><StmtSimple StatementText="SELECT g.MaHoaDon, g.STT, g.ThuTuGoi, dv.SoLuot,&#xd;&#xa;       COUNT(l.MaLichHen
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 15 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 15 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Q09 A • H0070485 • còn 8
+MaQ  Ca          DoiChieu
+---- ----------- ----------------------------------------------------------------------------------------------------
+Q09  2           H0070485 • còn 8
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+MaHoaDon             STT         ThuTuGoi    SoLuot      DaHoanThanh SoLuotConLai
+-------------------- ----------- ----------- ----------- ----------- ------------
+H0070485             1           1           12          4           8
+
+Table 'LichHen'. Scan count 1, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'ChiTietGoi'. Scan count 0, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'GoiDichVu'. Scan count 0, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'ChiTietHoaDon'. Scan count 0, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Microsoft SQL Server 2005 XML Showplan
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.599" Build="17.0.1000.7"><BatchSequence><Batch><Statements><StmtSimple StatementText="SELECT g.MaHoaDon, g.STT, g.ThuTuGoi, dv.SoLuot,&#xd;&#xa;       COUNT(l.MaLichHen
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 15 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 16 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+MaQ  Ca          Ten                                                                                                  SoLanDo     AvgElapsed_ms                           Median_ms                               Min_ms                                  Max_ms                                  P95_ms                                  AvgCPU_ms                               AvgLogicalReads                         AvgSql_ms                               BoDem
+---- ----------- ---------------------------------------------------------------------------------------------------- ----------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- -------------------
+Q09  1           H0072305 • còn 6                                                                                     20          0.301                                   0.249                                   0.000                                   1.005                                   NULL                                    0.080                                   17.00                                   0.084                                   OK
+Q09  2           H0070485 • còn 8                                                                                     20          0.125                                   0.000                                   0.000                                   0.506                                   NULL                                    0.066                                   17.00                                   0.066                                   OK
+
+MaQ  Ca          Lan         Elapsed_ms
+---- ----------- ----------- ---------------------------------------
+Q09  1           1           1.005
+Q09  1           2           1.005
+Q09  1           3           0.500
+Q09  1           4           0.000
+Q09  1           5           0.000
+Q09  1           6           0.000
+Q09  1           7           0.505
+Q09  1           8           0.499
+Q09  1           9           0.000
+Q09  1           10          0.000
+Q09  1           11          0.000
+Q09  1           12          0.501
+Q09  1           13          0.000
+Q09  1           14          0.000
+Q09  1           15          0.000
+Q09  1           16          0.499
+Q09  1           17          0.500
+Q09  1           18          0.000
+Q09  1           19          0.500
+Q09  1           20          0.500
+Q09  2           1           0.000
+Q09  2           2           0.000
+Q09  2           3           0.000
+Q09  2           4           0.506
+Q09  2           5           0.500
+Q09  2           6           0.000
+Q09  2           7           0.000
+Q09  2           8           0.500
+Q09  2           9           0.000
+Q09  2           10          0.000
+Q09  2           11          0.501
+Q09  2           12          0.500
+Q09  2           13          0.000
+Q09  2           14          0.000
+Q09  2           15          0.000
+Q09  2           16          0.000
+Q09  2           17          0.000
+Q09  2           18          0.000
+Q09  2           19          0.000
+Q09  2           20          0.000
+
+
+Completion time: 2026-12-29T18:52:32.6797833+07:00
