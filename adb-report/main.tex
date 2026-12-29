@@ -1,0 +1,70 @@
+% !TeX program = xelatex
+% Biên dịch hai lần trong thư mục Report. Tìm \bosung{ để điền các mục còn thiếu.
+\documentclass[a4paper,12pt]{article}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\IfFontExistsTF{Consolas}{\setmonofont[Scale=0.92]{Consolas}}{\setmonofont[Scale=0.89]{Latin Modern Mono}}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx,booktabs,tabularx}
+\usepackage{xcolor}
+\definecolor{tvheader}{HTML}{183952}
+\definecolor{tvrow}{HTML}{EAF2F8}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={FitLifeHub - Thiết kế cơ sở dữ liệu mức vật lý},pdfauthor={}}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\setcounter{tocdepth}{2}
+\makeatletter
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.8em}{3.8em}}
+\renewcommand*\l@section[2]{\addvspace{4pt}{\bfseries\@dottedtocline{1}{0em}{2.5em}{#1}{#2}}}
+\makeatother
+\renewcommand{\arraystretch}{1.24}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\ma}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\bosung}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{7pt}\noindent\colorbox{orange!12}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\raggedright\textcolor{brown}{\textbf{Cần bổ sung:}} #1}}\par\endgroup}
+\newcommand{\phan}[1]{\clearpage\section{#1}}
+\newcommand{\bang}[1]{\par\medskip\textbf{\refstepcounter{table}\tablename~\thetable. #1}\par\nopagebreak}
+\begin{document}
+\begin{titlepage}
+\centering
+\textbf{TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN - ĐHQG-HCM}\\[4pt]
+\textbf{KHOA CÔNG NGHỆ THÔNG TIN}
+\vfill
+\includegraphics[width=6.4cm]{logo.png}
+\vfill
+\textbf{BÁO CÁO MÔN CƠ SỞ DỮ LIỆU NÂNG CAO}\\[16pt]
+{\Huge\bfseries FitLifeHub}\\[9pt]
+{\Large Thiết kế cơ sở dữ liệu mức vật lý}
+\vfill
+\begin{minipage}{.93\linewidth}
+\begin{tabular}{@{}ll@{}}
+\textbf{Mã môn}&\\
+\textbf{Giảng viên}&\\
+\textbf{Mã nhóm}&
+\end{tabular}
+
+\medskip\textbf{Danh sách thành viên}
+
+\begin{tabularx}{\linewidth}{@{}cXr@{}}\toprule
+\textbf{STT}&\textbf{Họ và tên}&\textbf{MSSV}\\\midrule
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\end{titlepage}
+{\footnotesize\setlength{\parskip}{0pt}\tableofcontents}
+\input{quan-niem}
+\input{logic}
+\input{tongquan}
+\input{tv01}
+\input{tv02}
+\input{tv03}
+\input{tv04}
+\input{ungdung}
+\input{tongket}
+\end{document}

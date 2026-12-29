@@ -1,0 +1,35 @@
+\phan{Phân tích khối lượng truy vấn}
+\input{kichban}
+\input{data-volume}
+\clearpage
+\subsection{Phạm vi của 14 phép đo}
+
+Mỗi mã Q xác định một phần công việc cần đo độc lập. Q02 nằm trong Q05, Q14 nằm trong Q04. Q06 và Q07 tách phần đọc và phần ghi của T24. Vì các phạm vi giao nhau, tổng tải hệ thống được tính từ T01--T55.
+
+\bang{Tần suất và số dòng dự kiến của từng phép đo}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}lYlrrr@{}}\toprule
+Mã & Phạm vi & Thao tác & Lần/ngày & Lần/giờ bận & Dòng/lần\\\midrule
+Q01 & Tra hồ sơ & T01 & 480 & 80 & 2\\
+Q02 & Liệt kê gói & T23 & 15.000 & 2.500 & 10\\
+Q03 & Lập đơn & T07--T10 & 2.400 & 400 & 17,24\\
+Q04 & Thu và cấp gói & T11--T21 & 2.000 & 333,33 & 55,85\\
+Q05 & Xác thực tại cổng & T22, T23, T25 & 15.000 & 2.500 & 13\\
+Q06 & Dò lượt mở & T24 R, T26 & 29.850 & 4.975 & 1\\
+Q07 & Ghi vào, ra & T24 I, T27 & 29.700 & 4.950 & 1\\
+Q08 & Kiểm tra trùng & T32 & 1.200 & 200 & 13\\
+Q09 & Đếm buổi & T37 & 900 & 150 & 11\\
+Q10 & Doanh thu cơ sở & T40 & 18 & — & 14.620\\
+Q11 & Lấp đầy theo giờ & T41 & 18 & — & 37.126\\
+Q12 & Doanh thu gói & T48 & 6 & — & 1.044.048\\
+Q13 & Hoa hồng PT & T55 & 0,4 & — & 2.732\\
+Q14 & Xét lại hạng & T20--T21 & 2.000 & 333,33 & 37,85\\
+\bottomrule\end{tabularx}\par}
+
+\textbf{Cách tính.} Số dòng mỗi lần gồm các lượt xét và các lượt thay đổi dự kiến trên các quan hệ. Hệ số lẻ là trung bình qua nhiều giao dịch. Dự toán giả định tải phân bố đều giữa các chi nhánh. Các báo cáo tháng dùng 30 ngày để so sánh khối lượng.
+
+\textbf{Ưu tiên tại quầy.} Q05 và Q06 nằm trên đường xác thực tại cổng. Q07 đo riêng thao tác ghi. Q08 và Q09 xác định quyền giữ chỗ và số lượt PT còn lại. Q14 tách chi phí xét hạng khỏi tổng thời gian thanh toán Q04.
+
+\textbf{Ưu tiên báo cáo.} Q12 có tần suất sáu lần mỗi ngày nhưng xét hơn một triệu dòng mỗi lần. Ngoài 14 phép đo chính, T46 tìm lần đến gần nhất của hội viên. Với 12 kỳ 30 ngày, T46 xét 445.500 lượt vào tại một chi nhánh trong tổng số 462.620 dòng mỗi lần. Thu hẹp cửa sổ quan sát có thể bỏ sót lần đến cũ.
+
+\textbf{Đối chứng.} Bản A dùng \ma{schema.sql} gồm 18 bảng, 83 cột, 18 khóa chính và 23 khóa ngoại. Toàn bộ 29 vị trí tham chiếu bắt buộc đều có giá trị. SQL Server tạo chỉ mục cho khóa chính. Bản A chưa có chỉ mục bổ sung, phân vùng hay bảng tổng hợp. Các số liệu trên là dự toán từ phân bổ giao dịch và hệ số trong sổ phân tích. Chưa có kết quả đo trên SSMS.

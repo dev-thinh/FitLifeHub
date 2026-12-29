@@ -1,0 +1,249 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="FitLifeHub" name="FitLife Hub – EERD">
+    <mxGraphModel adaptiveColors="auto" page="1" pageScale="1" pageWidth="1900" pageHeight="1600" background="#ffffff" grid="1" gridSize="10" guides="1" connect="1" arrows="1">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="Nguoi" value="&lt;div style=&quot;text-align:left;font-size:19px;line-height:29px;margin-bottom:0px;&quot;&gt;&lt;b&gt;NGUOI&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;line-height:27px;text-align:left;font-size:18px;&quot;&gt;&lt;b&gt;&lt;u&gt;MaNguoi&lt;/u&gt;&lt;/b&gt;&lt;br/&gt;HoTen&lt;br/&gt;SDT&lt;br/&gt;Email&lt;br/&gt;CCCD&lt;br/&gt;GioiTinh&lt;br/&gt;NgaySinh&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=0;arcSize=15;align=left;verticalAlign=top;spacing=0;spacingLeft=13;spacingRight=13;spacingTop=3;strokeWidth=1.6;strokeColor=#384e58;fillColor=#ffffff;fontColor=#172832;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="838" y="46" width="224" height="244" as="geometry"/>
+        </mxCell>
+        <mxCell id="HangHoiVien" value="&lt;div style=&quot;text-align:left;font-size:19px;line-height:29px;margin-bottom:0px;&quot;&gt;&lt;b&gt;HANGHOIVIEN&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;line-height:27px;text-align:left;font-size:18px;&quot;&gt;&lt;b&gt;&lt;u&gt;MaHang&lt;/u&gt;&lt;/b&gt;&lt;br/&gt;TenHang&lt;br/&gt;HanMuc&lt;br/&gt;TyLeGiam&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=0;arcSize=15;align=left;verticalAlign=top;spacing=0;spacingLeft=13;spacingRight=13;spacingTop=3;strokeWidth=1.6;strokeColor=#384e58;fillColor=#ffffff;fontColor=#172832;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="58" y="428" width="224" height="158" as="geometry"/>
+        </mxCell>
+        <mxCell id="HoiVien" value="&lt;div style=&quot;text-align:center;font-size:19px;line-height:29px;margin-bottom:0px;&quot;&gt;&lt;b&gt;HOIVIEN&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;line-height:27px;text-align:left;font-size:18px;&quot;&gt;NgayDangKy&lt;br/&gt;[Diem]&lt;br/&gt;[TongChiTieu12Thang]&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=0;arcSize=15;align=left;verticalAlign=top;spacing=0;spacingLeft=13;spacingRight=13;spacingTop=3;strokeWidth=1.6;strokeColor=#384e58;fillColor=#ffffff;fontColor=#172832;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="448" y="428" width="224" height="131" as="geometry"/>
+        </mxCell>
+        <mxCell id="NhanVien" value="&lt;div style=&quot;text-align:left;font-size:19px;line-height:29px;margin-bottom:0px;&quot;&gt;&lt;b&gt;NHANVIEN&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;line-height:27px;text-align:left;font-size:18px;&quot;&gt;ChucVu&lt;br/&gt;LuongCoBan&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=0;arcSize=15;align=left;verticalAlign=top;spacing=0;spacingLeft=13;spacingRight=13;spacingTop=3;strokeWidth=1.6;strokeColor=#384e58;fillColor=#ffffff;fontColor=#172832;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="1228" y="428" width="224" height="104" as="geometry"/>
+        </mxCell>
+        <mxCell id="HoaDon" value="&lt;div style=&quot;text-align:center;font-size:19px;line-height:29px;margin-bottom:0px;&quot;&gt;&lt;b&gt;HOADON&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;line-height:27px;text-align:left;font-size:18px;&quot;&gt;&lt;b&gt;&lt;u&gt;MaHoaDon&lt;/u&gt;&lt;/b&gt;&lt;br/&gt;NgayLap&lt;br/&gt;[TongTien]&lt;br/&gt;GiamGiaTheoHang&lt;br/&gt;[ThanhTien]&lt;br/&gt;HinhThuc&lt;br/&gt;TrangThai&lt;br/&gt;ThoiDiemThanhToan&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=0;arcSize=15;align=left;verticalAlign=top;spacing=0;spacingLeft=13;spacingRight=13;spacingTop=3;strokeWidth=1.6;strokeColor=#384e58;fillColor=#ffffff;fontColor=#172832;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="838" y="550.0" width="224" height="266" as="geometry"/>
+        </mxCell>
+        <mxCell id="CheckIn" value="&lt;div style=&quot;text-align:left;font-size:19px;line-height:29px;margin-bottom:0px;&quot;&gt;&lt;b&gt;CHECKIN&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;line-height:27px;text-align:left;font-size:18px;&quot;&gt;&lt;b&gt;&lt;u&gt;MaCheckIn&lt;/u&gt;&lt;/b&gt;&lt;br/&gt;ThoiGianVao&lt;br/&gt;ThoiGianRa&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=0;arcSize=15;align=left;verticalAlign=top;spacing=0;spacingLeft=13;spacingRight=13;spacingTop=3;strokeWidth=1.6;strokeColor=#384e58;fillColor=#ffffff;fontColor=#172832;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="58" y="740" width="224" height="131" as="geometry"/>
+        </mxCell>
+        <mxCell id="ChiNhanh" value="&lt;div style=&quot;text-align:left;font-size:19px;line-height:29px;margin-bottom:0px;&quot;&gt;&lt;b&gt;CHINHANH&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;line-height:27px;text-align:left;font-size:18px;&quot;&gt;&lt;b&gt;&lt;u&gt;MaCN&lt;/u&gt;&lt;/b&gt;&lt;br/&gt;TenCN&lt;br/&gt;DiaChi&lt;br/&gt;SDT&lt;br/&gt;GioMo&lt;br/&gt;GioDong&lt;br/&gt;SucChua&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=0;arcSize=15;align=left;verticalAlign=top;spacing=0;spacingLeft=13;spacingRight=13;spacingTop=3;strokeWidth=1.6;strokeColor=#384e58;fillColor=#ffffff;fontColor=#172832;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="448" y="728" width="224" height="239" as="geometry"/>
+        </mxCell>
+        <mxCell id="CongTac" value="&lt;div style=&quot;text-align:left;font-size:19px;line-height:29px;margin-bottom:0px;&quot;&gt;&lt;b&gt;CONGTAC&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;line-height:27px;text-align:left;font-size:18px;&quot;&gt;&lt;span style=&quot;border-bottom:1px dashed #213449&quot;&gt;NgayBatDau&lt;/span&gt;&lt;br/&gt;NgayKetThuc&lt;br/&gt;DonGiaHoaHong&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=15;align=left;verticalAlign=top;spacing=0;spacingLeft=13;spacingRight=13;spacingTop=3;strokeWidth=1.6;strokeColor=#384e58;fillColor=#ffffff;fontColor=#172832;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="1618" y="812.0" width="224" height="131" as="geometry"/>
+        </mxCell>
+        <mxCell id="TonKho" value="&lt;div style=&quot;text-align:left;font-size:19px;line-height:29px;margin-bottom:0px;&quot;&gt;&lt;b&gt;TONKHO&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;line-height:27px;text-align:left;font-size:18px;&quot;&gt;SoLuongTon&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=15;align=left;verticalAlign=top;spacing=0;spacingLeft=13;spacingRight=13;spacingTop=3;strokeWidth=1.6;strokeColor=#384e58;fillColor=#ffffff;fontColor=#172832;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="58" y="1080" width="224" height="77" as="geometry"/>
+        </mxCell>
+        <mxCell id="MatHang" value="&lt;div style=&quot;text-align:left;font-size:19px;line-height:29px;margin-bottom:0px;&quot;&gt;&lt;b&gt;MATHANG&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;line-height:27px;text-align:left;font-size:18px;&quot;&gt;&lt;b&gt;&lt;u&gt;MaHang&lt;/u&gt;&lt;/b&gt;&lt;br/&gt;TenHang&lt;br/&gt;GiaTien&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=0;arcSize=15;align=left;verticalAlign=top;spacing=0;spacingLeft=13;spacingRight=13;spacingTop=3;strokeWidth=1.6;strokeColor=#384e58;fillColor=#ffffff;fontColor=#172832;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="448" y="1080" width="224" height="131" as="geometry"/>
+        </mxCell>
+        <mxCell id="ChiTietHoaDon" value="&lt;div style=&quot;text-align:left;font-size:19px;line-height:29px;margin-bottom:0px;&quot;&gt;&lt;b&gt;CHITIETHOADON&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;line-height:27px;text-align:left;font-size:18px;&quot;&gt;&lt;span style=&quot;border-bottom:1px dashed #213449&quot;&gt;STT&lt;/span&gt;&lt;br/&gt;SoLuong&lt;br/&gt;DonGiaBan&lt;br/&gt;TienKhuyenMai&lt;br/&gt;[ThanhTienDong]&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=15;align=left;verticalAlign=top;spacing=0;spacingLeft=13;spacingRight=13;spacingTop=3;strokeWidth=1.6;strokeColor=#384e58;fillColor=#ffffff;fontColor=#172832;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="838" y="1080" width="224" height="185" as="geometry"/>
+        </mxCell>
+        <mxCell id="ChiTietGoi" value="&lt;div style=&quot;text-align:left;font-size:19px;line-height:29px;margin-bottom:0px;&quot;&gt;&lt;b&gt;CHITIETGOI&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;line-height:27px;text-align:left;font-size:18px;&quot;&gt;&lt;span style=&quot;border-bottom:1px dashed #213449&quot;&gt;ThuTuGoi¹&lt;/span&gt;&lt;br/&gt;NgayBatDau&lt;br/&gt;NgayKetThuc&lt;br/&gt;[SoLuotConLai]&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=1;arcSize=15;align=left;verticalAlign=top;spacing=0;spacingLeft=13;spacingRight=13;spacingTop=3;strokeWidth=1.6;strokeColor=#384e58;fillColor=#ffffff;fontColor=#172832;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="1228" y="1080" width="224" height="158" as="geometry"/>
+        </mxCell>
+        <mxCell id="LichHen" value="&lt;div style=&quot;text-align:left;font-size:19px;line-height:29px;margin-bottom:0px;&quot;&gt;&lt;b&gt;LICHHEN&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;line-height:27px;text-align:left;font-size:18px;&quot;&gt;&lt;b&gt;&lt;u&gt;MaLichHen&lt;/u&gt;&lt;/b&gt;&lt;br/&gt;Ngay&lt;br/&gt;GioBatDau&lt;br/&gt;GioKetThuc&lt;br/&gt;TrangThai&lt;br/&gt;TienHoaHong&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=0;arcSize=15;align=left;verticalAlign=top;spacing=0;spacingLeft=13;spacingRight=13;spacingTop=3;strokeWidth=1.6;strokeColor=#384e58;fillColor=#ffffff;fontColor=#172832;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="1618" y="1080" width="224" height="212" as="geometry"/>
+        </mxCell>
+        <mxCell id="SanPhamBanLe" value="&lt;div style=&quot;text-align:left;font-size:19px;line-height:29px;margin-bottom:0px;&quot;&gt;&lt;b&gt;SANPHAMBANLE&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;line-height:27px;text-align:left;font-size:18px;&quot;&gt;Loai&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=0;arcSize=15;align=left;verticalAlign=top;spacing=0;spacingLeft=13;spacingRight=13;spacingTop=3;strokeWidth=1.6;strokeColor=#384e58;fillColor=#ffffff;fontColor=#172832;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="216" y="1436" width="224" height="77" as="geometry"/>
+        </mxCell>
+        <mxCell id="GoiDichVu" value="&lt;div style=&quot;text-align:left;font-size:19px;line-height:29px;margin-bottom:0px;&quot;&gt;&lt;b&gt;GOIDICHVU&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;line-height:27px;text-align:left;font-size:18px;&quot;&gt;Loai&lt;br/&gt;ThoiHan&lt;br/&gt;SoLuot&lt;/div&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;rounded=0;arcSize=15;align=left;verticalAlign=top;spacing=0;spacingLeft=13;spacingRight=13;spacingTop=3;strokeWidth=1.6;strokeColor=#384e58;fillColor=#ffffff;fontColor=#172832;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="680" y="1436" width="224" height="131" as="geometry"/>
+        </mxCell>
+        <mxCell id="o" value="o" style="html=1;whiteSpace=wrap;fontFamily=Arial;ellipse;aspect=fixed;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#192933;strokeWidth=2;fontStyle=1;fontSize=23;fontColor=#192933;" vertex="1" parent="1">
+          <mxGeometry x="929" y="341" width="42" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="d" value="d" style="html=1;whiteSpace=wrap;fontFamily=Arial;ellipse;aspect=fixed;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#192933;strokeWidth=2;fontStyle=1;fontSize=23;fontColor=#192933;" vertex="1" parent="1">
+          <mxGeometry x="539" y="1286" width="42" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge0" style="html=1;rounded=0;edgeStyle=none;noEdgeStyle=1;strokeWidth=2;exitX=1.0;exitY=0.4177215;entryX=0.0;entryY=0.5038168;exitPerimeter=0;entryPerimeter=0;jumpStyle=arc;jumpSize=12;startSize=10;endSize=10;startFill=0;endFill=0;strokeColor=#147998;startArrow=ERmandOne;endArrow=ERzeroToMany;" edge="1" source="HangHoiVien" target="HoiVien" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge1" style="html=1;rounded=0;edgeStyle=none;noEdgeStyle=1;strokeWidth=2;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitPerimeter=0;entryPerimeter=0;jumpStyle=arc;jumpSize=12;startSize=10;endSize=10;startFill=0;endFill=0;strokeColor=#147998;startArrow=ERmandOne;endArrow=ERzeroToMany;" edge="1" source="HoiVien" target="CheckIn" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="560" y="649.5"/>
+              <mxPoint x="170" y="649.5"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge2" style="html=1;rounded=0;edgeStyle=none;noEdgeStyle=1;strokeWidth=2;exitX=1.0;exitY=0.5038168;entryX=0.2767857;entryY=0.0;exitPerimeter=0;entryPerimeter=0;jumpStyle=arc;jumpSize=12;startSize=10;endSize=10;startFill=0;endFill=0;strokeColor=#147998;startArrow=ERmandOne;endArrow=ERzeroToMany;" edge="1" source="HoiVien" target="HoaDon" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="900" y="494"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge3" style="html=1;rounded=0;edgeStyle=none;noEdgeStyle=1;strokeWidth=2;exitX=0.0;exitY=0.6346154;entryX=0.7232143;entryY=0.0;exitPerimeter=0;entryPerimeter=0;jumpStyle=arc;jumpSize=12;startSize=10;endSize=10;startFill=0;endFill=0;strokeColor=#147998;startArrow=ERmandOne;endArrow=ERzeroToMany;" edge="1" source="NhanVien" target="HoaDon" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1000" y="494"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge4" style="html=1;rounded=0;edgeStyle=none;noEdgeStyle=1;strokeWidth=2;exitX=1.0;exitY=0.6346154;entryX=0.5;entryY=0.0;exitPerimeter=0;entryPerimeter=0;jumpStyle=arc;jumpSize=12;startSize=10;endSize=10;startFill=0;endFill=0;strokeColor=#147998;startArrow=ERmandOne;endArrow=ERoneToMany;" edge="1" source="NhanVien" target="CongTac" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1730" y="494"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge5" style="html=1;rounded=0;edgeStyle=none;noEdgeStyle=1;strokeWidth=2;exitX=0.0;exitY=0.4853556;entryX=1.0;entryY=0.5343511;exitPerimeter=0;entryPerimeter=0;jumpStyle=arc;jumpSize=12;startSize=10;endSize=10;startFill=0;endFill=0;strokeColor=#147998;startArrow=ERmandOne;endArrow=ERzeroToMany;" edge="1" source="ChiNhanh" target="CheckIn" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="365" y="844"/>
+              <mxPoint x="365" y="810"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge6" style="html=1;rounded=0;edgeStyle=none;noEdgeStyle=1;strokeWidth=2;exitX=1.0;exitY=0.1213389;entryX=0.0;entryY=0.7518797;exitPerimeter=0;entryPerimeter=0;jumpStyle=arc;jumpSize=12;startSize=10;endSize=10;startFill=0;endFill=0;strokeColor=#147998;startArrow=ERmandOne;endArrow=ERzeroToMany;" edge="1" source="ChiNhanh" target="HoaDon" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="755" y="757"/>
+              <mxPoint x="755" y="750"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge7" style="html=1;rounded=0;edgeStyle=none;noEdgeStyle=1;strokeWidth=2;exitX=1.0;exitY=0.7573222;entryX=0.0;entryY=0.6183206;exitPerimeter=0;entryPerimeter=0;jumpStyle=arc;jumpSize=12;startSize=10;endSize=10;startFill=0;endFill=0;strokeColor=#147998;startArrow=ERmandOne;endArrow=ERzeroToMany;" edge="1" source="ChiNhanh" target="CongTac" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1145" y="909"/>
+              <mxPoint x="1145" y="893"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge8" style="html=1;rounded=0;edgeStyle=none;noEdgeStyle=1;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0.0;exitPerimeter=0;entryPerimeter=0;jumpStyle=arc;jumpSize=12;startSize=10;endSize=10;startFill=0;endFill=0;strokeColor=#147998;startArrow=ERmandOne;endArrow=ERzeroToMany;" edge="1" source="ChiNhanh" target="TonKho" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="560" y="1020"/>
+              <mxPoint x="170" y="1020"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge9" style="html=1;rounded=0;edgeStyle=none;noEdgeStyle=1;strokeWidth=2;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitPerimeter=0;entryPerimeter=0;jumpStyle=arc;jumpSize=12;startSize=10;endSize=10;startFill=0;endFill=0;strokeColor=#147998;startArrow=ERmandOne;endArrow=ERzeroToMany;" edge="1" source="HoaDon" target="ChiTietHoaDon" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge10" style="html=1;rounded=0;edgeStyle=none;noEdgeStyle=1;strokeWidth=2;exitX=1.0;exitY=0.4580153;entryX=0.0;entryY=0.3243243;exitPerimeter=0;entryPerimeter=0;jumpStyle=arc;jumpSize=12;startSize=10;endSize=10;startFill=0;endFill=0;strokeColor=#147998;startArrow=ERmandOne;endArrow=ERzeroToMany;" edge="1" source="MatHang" target="ChiTietHoaDon" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge11" style="html=1;rounded=0;edgeStyle=none;noEdgeStyle=1;strokeWidth=2;exitX=1.0;exitY=0.3243243;entryX=0.0;entryY=0.3797468;exitPerimeter=0;entryPerimeter=0;jumpStyle=arc;jumpSize=12;startSize=10;endSize=10;startFill=0;endFill=0;strokeColor=#147998;startArrow=ERmandOne;endArrow=ERzeroToMany;" edge="1" source="ChiTietHoaDon" target="ChiTietGoi" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge12" style="html=1;rounded=0;edgeStyle=none;noEdgeStyle=1;strokeWidth=2;exitX=1.0;exitY=0.3797468;entryX=0.0;entryY=0.2830189;exitPerimeter=0;entryPerimeter=0;jumpStyle=arc;jumpSize=12;startSize=10;endSize=10;startFill=0;endFill=0;strokeColor=#147998;startArrow=ERmandOne;endArrow=ERzeroToMany;" edge="1" source="ChiTietGoi" target="LichHen" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge13" style="html=1;rounded=0;edgeStyle=none;noEdgeStyle=1;strokeWidth=2;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitPerimeter=0;entryPerimeter=0;jumpStyle=arc;jumpSize=12;startSize=10;endSize=10;startFill=0;endFill=0;strokeColor=#147998;startArrow=ERmandOne;endArrow=ERzeroToMany;" edge="1" source="CongTac" target="LichHen" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge14" style="html=1;rounded=0;edgeStyle=none;noEdgeStyle=1;strokeWidth=2;exitX=0.0;exitY=0.5194805;entryX=0.5;entryY=1.0;exitPerimeter=0;entryPerimeter=0;jumpStyle=arc;jumpSize=12;startSize=10;endSize=10;startFill=0;endFill=0;strokeColor=#147998;startArrow=ERmandOne;endArrow=ERzeroToMany;" edge="1" source="SanPhamBanLe" target="TonKho" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="170" y="1476"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CungCap" style="html=1;rounded=0;edgeStyle=none;noEdgeStyle=1;strokeWidth=2;exitX=0.9017857142857143;exitY=1;entryX=0.8660714285714286;entryY=0;exitPerimeter=0;entryPerimeter=0;jumpStyle=arc;jumpSize=12;startSize=10;endSize=10;startFill=0;endFill=0;strokeColor=#147998;startArrow=ERzeroToMany;endArrow=ERzeroToMany;" edge="1" source="ChiNhanh" target="GoiDichVu" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="650" y="1060"/><mxPoint x="795" y="1060"/><mxPoint x="795" y="1340"/><mxPoint x="874" y="1340"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge16" style="html=1;rounded=0;edgeStyle=none;noEdgeStyle=1;strokeWidth=2;exitX=0.4866071;exitY=1.0;entryX=0.4285714;entryY=0.0238095;exitPerimeter=0;entryPerimeter=0;startArrow=none;endArrow=none;strokeColor=#192933;" edge="1" source="Nguoi" target="o" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge17" style="html=1;rounded=0;edgeStyle=none;noEdgeStyle=1;strokeWidth=2;exitX=0.5133929;exitY=1.0;entryX=0.5714286;entryY=0.0238095;exitPerimeter=0;entryPerimeter=0;startArrow=none;endArrow=none;strokeColor=#192933;" edge="1" source="Nguoi" target="o" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge18" style="html=1;rounded=0;edgeStyle=none;noEdgeStyle=1;strokeWidth=2;exitX=0.0;exitY=0.5952381;entryX=0.5;entryY=0.0;exitPerimeter=0;entryPerimeter=0;startArrow=none;endArrow=none;strokeColor=#147998;" edge="1" source="o" target="HoiVien" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge19" style="html=1;rounded=0;edgeStyle=none;noEdgeStyle=1;strokeWidth=2;exitX=1.0;exitY=0.5952381;entryX=0.5;entryY=0.0;exitPerimeter=0;entryPerimeter=0;startArrow=none;endArrow=none;strokeColor=#147998;" edge="1" source="o" target="NhanVien" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge20" style="html=1;rounded=0;edgeStyle=none;noEdgeStyle=1;strokeWidth=2;exitX=0.4866071;exitY=1.0;entryX=0.4285714;entryY=0.0;exitPerimeter=0;entryPerimeter=0;startArrow=none;endArrow=none;strokeColor=#192933;" edge="1" source="MatHang" target="d" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge21" style="html=1;rounded=0;edgeStyle=none;noEdgeStyle=1;strokeWidth=2;exitX=0.5133929;exitY=1.0;entryX=0.5714286;entryY=0.0;exitPerimeter=0;entryPerimeter=0;startArrow=none;endArrow=none;strokeColor=#192933;" edge="1" source="MatHang" target="d" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge22" style="html=1;rounded=0;edgeStyle=none;noEdgeStyle=1;strokeWidth=2;exitX=0.0630102;exitY=0.7429814;entryX=0.5;entryY=0.0;exitPerimeter=0;entryPerimeter=0;startArrow=none;endArrow=none;strokeColor=#147998;" edge="1" source="d" target="SanPhamBanLe" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge23" style="html=1;rounded=0;edgeStyle=none;noEdgeStyle=1;strokeWidth=2;exitX=0.9369898;exitY=0.7429814;entryX=0.5;entryY=0.0;exitPerimeter=0;entryPerimeter=0;startArrow=none;endArrow=none;strokeColor=#147998;" edge="1" source="d" target="GoiDichVu" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="label0" value="Xếp hạng" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontColor=#192933;fontSize=17;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="313.48" y="464.5" width="103.04" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="label1" value="Quét thẻ" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontColor=#192933;fontSize=17;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="313.48" y="618.5" width="103.04" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="label2" value="Mua" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontColor=#192933;fontSize=17;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="754.0" y="464.5" width="64" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="label3" value="Lập" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontColor=#192933;fontSize=17;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1087.0" y="464.5" width="64" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="label4" value="Đảm nhiệm" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontColor=#192933;fontSize=17;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1563.04" y="464.5" width="113.92" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="label5" value="Ghi nhận" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontColor=#192933;fontSize=17;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="313.48" y="780.5" width="103.04" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="label6" value="Phát hành" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontColor=#192933;fontSize=17;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="698.04" y="724.5" width="113.92" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="label7" value="Tiếp nhận" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontColor=#192933;fontSize=17;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1278.04" y="861.89" width="113.92" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="label8" value="Quản lý kho" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontColor=#192933;fontSize=17;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="297.16" y="980.89" width="135.68" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="label9" value="Gồm" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontColor=#192933;fontSize=17;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="957.0" y="971.5" width="64" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="label10" value="Được bán" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontColor=#192933;fontSize=17;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="703.48" y="1109.89" width="103.04" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="label11" value="Cấp gói" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontColor=#192933;fontSize=17;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1098.92" y="1110.5" width="92.16" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="label12" value="Đặt buổi" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontColor=#192933;fontSize=17;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1483.48" y="1110.5" width="103.04" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="label13" value="Phụ trách" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontColor=#192933;fontSize=17;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1719.04" y="995.5" width="113.92" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="label14" value="Có tồn" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontColor=#192933;fontSize=17;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="75.36" y="1307.5" width="81.28" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="label18" value="FITLIFE HUB" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontColor=#133B52;fontSize=36;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="162.28" y="171.12" width="269.44" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="label19" value="CSC12002 / EERD" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontColor=#23566D;fontSize=17;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="207.4" y="219.89" width="179.2" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="label20" value="ĐỊNH DANH THEO QUAN HỆ" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontColor=#23566D;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1295.28" y="1342.0" width="269.44" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="label21" value="TonKho  =  ChiNhanh + SanPhamBanLe" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontColor=#23566D;fontSize=17;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1237.04" y="1382.5" width="385.92" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="label22" value="CongTac  =  NhanVien + NgayBatDau" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontColor=#23566D;fontSize=17;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1242.48" y="1414.5" width="375.04" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="label23" value="ChiTietHoaDon  =  HoaDon + STT" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontColor=#23566D;fontSize=17;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1258.8" y="1446.5" width="342.4" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="label24" value="ChiTietGoi  =  ChiTietHoaDon + ThuTuGoi¹" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontColor=#23566D;fontSize=17;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1204.4" y="1478.5" width="451.2" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="label25" value="¹ ThuTuGoi phân biệt các đơn vị gói cùng dòng hóa đơn." style="html=1;whiteSpace=wrap;fontFamily=Arial;text;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontColor=#23566D;fontSize=17;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1128.24" y="1510.5" width="603.52" height="25" as="geometry"/>
+        </mxCell>
+      <mxCell id="label15" value="Cung cấp" style="html=1;whiteSpace=wrap;fontFamily=Arial;text;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;fontColor=#192933;fontSize=17;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="788" y="1307" width="104" height="25" as="geometry"/>
+        </mxCell>
+        </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

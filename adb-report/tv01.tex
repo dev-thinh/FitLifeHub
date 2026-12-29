@@ -1,0 +1,28 @@
+\phan{Hồ sơ và kiểm soát lượt tập}
+\subsection{Q01 và Q02. Nhận diện hội viên và tra gói}
+
+Q01 tìm hồ sơ theo số điện thoại hoặc CCCD trong Nguoi rồi đối chiếu MaNguoi với HoiVien. Hai thuộc tính tìm kiếm đều có thể để trống và chưa được khai báo duy nhất. Trường hợp nhiều hồ sơ cùng khớp cần được phân biệt bằng mã người.
+
+Q02 nhận mã hội viên, chi nhánh sử dụng, loại dịch vụ và ngày xét. HoaDon được lọc theo MaHV và trạng thái thanh toán. ChiTietHoaDon cung cấp MaHang để đối chiếu với GoiDichVu và CungCap. Cặp (MaHoaDon, STT) xác định các đơn vị đã cấp trong ChiTietGoi. Gói hợp lệ theo ngày khi ngày xét từ NgayBatDau đến trước NgayKetThuc. Chi nhánh sử dụng có thể khác nơi phát hành hóa đơn.
+
+\subsection{Q05. Tải xác thực tại cổng}
+
+Mẫu giả định hai ứng viên ở từng bước tra gói. Một lần xác thực gồm Q02, nhận diện người và hội viên qua mã, cùng một lần tra thông tin nơi vào. Tần suất bình quân là 625 yêu cầu/giờ và 2.500 yêu cầu/giờ trong khung 17--20 giờ.
+
+\bang{Lượt đọc dòng ước tính của Q05}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}Ylrrr@{}}\toprule
+Quan hệ & Loại & Mỗi lần & TB/giờ & Giờ bận\\\midrule
+Nguoi & R & 1 & 625 & 2.500\\
+HoiVien & R & 1 & 625 & 2.500\\
+ChiNhanh & R & 1 & 625 & 2.500\\
+HoaDon & R & 2 & 1.250 & 5.000\\
+ChiTietHoaDon & R & 2 & 1.250 & 5.000\\
+ChiTietGoi & R & 2 & 1.250 & 5.000\\
+GoiDichVu & R & 2 & 1.250 & 5.000\\
+CungCap & R & 2 & 1.250 & 5.000\\
+Tổng & R & 13 & 8.125 & 32.500\\
+\bottomrule\end{tabularx}\par}
+
+Nếu việc xác thực yêu cầu kiểm tra hạn mức PT, phần đếm lịch hoàn thành được đo thêm theo đúng đơn vị gói. Mức 13 dòng chỉ phản ánh đường tra cơ sở.
+\input{caidat}

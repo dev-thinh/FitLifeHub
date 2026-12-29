@@ -1,0 +1,19 @@
+\phan{Lịch PT và hoa hồng}
+
+\subsection{Q08. Xung đột lịch của PT và hội viên}
+
+Một yêu cầu mang ngày, giờ bắt đầu, giờ kết thúc, mã PT và định danh đơn vị gói. Trên cùng ngày, hai buổi giao nhau khi giờ bắt đầu của mỗi buổi nhỏ hơn giờ kết thúc của buổi kia. Lịch hủy được loại khỏi tập chiếm chỗ. Khi đổi giờ, phép dò bỏ qua chính lịch đang sửa.
+
+Nhánh PT lọc LichHen theo MaNV và ngày. Nhánh hội viên truy ngược LichHen qua ChiTietGoi, ChiTietHoaDon và HoaDon để xác định MaHV. Việc kiểm tra bao phủ tất cả gói của hội viên. Mẫu xét năm lịch PT và hai lịch của hội viên. Mỗi lịch hội viên thêm ba lần đối chiếu nguồn gốc. Tổng cộng có 13 lượt xét cho mỗi yêu cầu và 15.600 lượt xét/ngày.
+
+Hai phiên có thể cùng nhìn thấy một khoảng trống. Kết quả đối chứng là số lịch giữ chỗ sau khi cả hai phiên kết thúc. Các tình huống gồm cùng PT khác hội viên, khác PT cùng hội viên, hai khoảng giao một phần, hai buổi nối tiếp và đổi giờ vào khung đã kín.
+
+\subsection{Q09. Số buổi còn lại}
+
+Ba cột MaHoaDon, STT và ThuTuGoi xác định đơn vị gói cần tính. Mỗi buổi hoàn thành của đơn vị này tiêu một lượt. Từ ChiTietHoaDon, MaHang dẫn đến SoLuot trong GoiDichVu. Với tám lịch của một đơn vị gói và ba dòng đối chiếu, mẫu xét 11 dòng mỗi lần. Q09 đo 900 lần kiểm tra T37 mỗi ngày. Phép đếm tương tự khi đặt lịch được tính riêng trong T33.
+
+\subsection{Q13. Hoa hồng khi PT chuyển cơ sở}
+
+LichHen xác định KyDayTheoNgay bằng (MaNV, Ngay). Cặp MaNV và NgayBatDauCongTac sau đó xác định kỳ trong CongTac. Chi nhánh thuộc kỳ này là nơi ghi nhận buổi dạy. Đơn giá của kỳ được áp dụng khi hoàn thành buổi và tiền đã chốt được ghi tại LichHen.
+
+Một cơ sở có bình quân 2.250 lịch, 450 cặp PT và ngày, cùng 32 kỳ nhân viên trong tháng mẫu. Q13 xét khoảng 2.732 dòng mỗi lần. Mỗi tháng có 12 lần tính theo cơ sở. Ca chuyển từ A sang B rồi trở lại A kiểm tra từng MaLichHen, số buổi, kỳ và tổng TienHoaHong tại hai nơi. Buổi chưa ghi tiền được phân biệt với buổi có tiền bằng 0.

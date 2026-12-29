@@ -1,0 +1,30 @@
+\subsection{Tần suất và các nhánh giao dịch}
+
+Mô hình dự toán cho 12 chi nhánh gồm 10 kịch bản (K) và 55 thao tác (T). Tần suất một thao tác bằng số lượt giao dịch nhân số lần gọi bình quân trên mỗi lượt. Chẳng hạn, 2.400 lượt lập hóa đơn với ba lần tra mặt hàng mỗi lượt tạo ra 7.200 lần gọi T07 mỗi ngày. Mỗi thao tác có thể gồm nhiều câu SQL.
+
+\bang{Lượt nghiệp vụ và số lần gọi thao tác trên toàn chuỗi}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}lYlrrr@{}}\toprule
+Mã & Nghiệp vụ & Thao tác & Lượt/ngày & Lượt/giờ bận & Gọi T/ngày\\\midrule
+K01 & Hồ sơ hội viên & T01--T03 & 600 & 100 & 600\\
+K02 & Danh mục và tồn kho & T04--T06 & 60 & --- & 180\\
+K03 & Lập hóa đơn & T07--T10 & 2.400 & 400 & 15.360\\
+K04 & Thanh toán và cấp gói & T11--T21 & 2.000 & 333,33 & 20.100\\
+K05 & Check-in & T22--T25 & 15.000 & 2.500 & 60.000\\
+K06 & Ghi giờ ra & T26--T28 & 14.850 & 2.475 & 44.550\\
+K07 & Đặt và đổi lịch PT & T29--T34 & 1.200 & 200 & 8.300\\
+K08 & Theo dõi buổi PT & T35--T39 & 900 & 150 & 4.410\\
+K09 & Thống kê & T40--T50 & 120 & --- & 120\\
+K10 & Công tác và lương & T51--T55 & 0,8 & --- & 2\\
+ & Tổng &  & 37.130,8 & --- & 153.622\\
+\bottomrule\end{tabularx}\par}
+
+\textbf{Giả định thời gian.} Mức trung bình giờ tính trên 24 giờ. Với K01 và K03--K08, 50\% lượt giao dịch tập trung từ 17 đến 20 giờ. Tần suất bình quân trong khung này bằng lượt ngày chia sáu. K02 phát sinh theo đợt, K09 theo kỳ và K10 theo tháng nên chưa gán tần suất giờ bận.
+
+\textbf{Hồ sơ và bán hàng.} Mỗi ngày có 480 lượt tra, 60 lượt tạo và 60 lượt sửa hồ sơ. Trong 2.400 đơn lập có 1.600 đơn bán lẻ và 200 đơn hỗn hợp, mỗi đơn hai dòng. Có 200 đơn chỉ bán gói và 400 đơn chưa thu hoặc hủy, mỗi đơn một dòng. Tổng cộng có 4.200 dòng, trong đó 3.800 dòng đã thu. Mỗi ngày có 400 dòng gói đã thu, trung bình 1,25 đơn vị mỗi dòng, tương ứng 500 gói được cấp.
+
+\textbf{Cổng kiểm soát.} Trong 15.000 yêu cầu vào có 150 yêu cầu bị từ chối. Số lượt qua cổng bằng số lượt ra bình quân ngày, cùng ở mức 14.850. K05 và K06 chiếm 80,39\% lượt nghiệp vụ và 68,06\% số lần gọi thao tác. Hai tỷ trọng dùng hai mẫu số khác nhau.
+
+\textbf{Lịch PT.} Trong 1.200 yêu cầu có 900 lịch mới, 200 lần đổi giờ và 100 yêu cầu bị từ chối. Bình quân mỗi ngày có 810 buổi hoàn thành và 90 buổi hủy. Chỉ các buổi hoàn thành tiêu lượt và được xét hoa hồng. Một lịch có thể được tạo và hoàn thành ở hai ngày khác nhau.
+
+\textbf{Thống kê và nhân sự.} K09 phân bổ 120 lượt cho 11 báo cáo. K10 gồm 12 lần điều chuyển và 12 lần tính lương theo chi nhánh mỗi tháng, bình quân 0,8 lượt/ngày trong kỳ 30 ngày.

@@ -1,0 +1,35 @@
+\clearpage
+\subsection{Quy mô dữ liệu và khối lượng truy xuất}
+
+Mẫu gồm 365 ngày giao dịch và 12 kỳ lương. Số dòng của bảy quan hệ có dấu * là phần phát sinh trong năm. Các quan hệ khác thể hiện quy mô cuối kỳ. Dữ liệu mua gói trước kỳ của hội viên cũ được tính riêng. Tải đọc và ghi theo ngày được tổng hợp từ 166 dòng phân tích theo thao tác, quan hệ và loại truy xuất.
+
+\bang{Quy mô 18 quan hệ và số lượt tác động dòng bình quân ngày}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}\toprule
+Quan hệ & Số dòng & Đọc & Thêm & Sửa & Xóa\\\midrule
+Nguoi & 100.336 & 21.636,8 & 60 & 60 & 0\\
+HangHoiVien & 3 & 8.078 & 0 & 0 & 0\\
+HoiVien & 100.000 & 650.942 & 60 & 100 & 0\\
+NhanVien & 384 & 10.484,8 & 0 & 0 & 0\\
+HoaDon* & 876.000 & 2.795.384 & 2.400 & 2.048 & 0\\
+CheckIn* & 5.420.250 & 6.044.244 & 14.850 & 14.850 & 0\\
+ChiNhanh & 12 & 38.146,8 & 0 & 0 & 0\\
+CongTac & 528 & 8.909,6 & 0,4 & 0,4 & 0\\
+TonKho & 2.400 & 11.620 & 0 & 3.460 & 0\\
+MatHang & 224 & 17.492 & 0 & 0 & 0\\
+ChiTietHoaDon* & 1.533.000 & 5.272.284 & 4.800 & 360 & 600\\
+ChiTietGoi* & 182.500 & 50.024 & 500 & 0 & 0\\
+LichHen* & 328.500 & 234.416 & 900 & 1.910 & 0\\
+SanPhamBanLe & 200 & 8.260 & 0 & 0 & 0\\
+GoiDichVu & 24 & 34.132 & 0 & 0 & 0\\
+CungCap & 240 & 34.240 & 3 & 0 & 3\\
+NoiLapTheoNgay* & 17.520 & 18.104 & 48 & 0 & 0\\
+KyDayTheoNgay* & 65.700 & 40.214 & 180 & 0 & 0\\
+Tổng lượt/ngày & --- & 15.298.612 & 23.801,4 & 22.788,4 & 603\\
+\bottomrule\end{tabularx}\par}
+
+\textbf{Quy mô đầu kỳ.} Có 78.100 hội viên ban đầu và 21.900 hội viên mới. Trong 384 nhân viên có 48 người cũng là hội viên nên Nguoi có 100.336 dòng. Với 12 lần điều chuyển mỗi tháng, 384 kỳ công tác ban đầu tăng thành 528 kỳ.
+
+\textbf{Tăng trưởng.} Mỗi ngày 4.800 lần thêm dòng và 600 lần xóa tạo ra 4.200 dòng hóa đơn còn lại. Giờ ra cập nhật lượt đã tồn tại. CheckIn tăng 445.500 dòng trong 30 ngày và 5.420.250 dòng trong 365 ngày. Mỗi cơ sở có bốn người lập đơn và 15 PT có lịch mỗi ngày. Một người chỉ tạo một cặp với ngày tương ứng, bất kể số hóa đơn hoặc số buổi.
+
+\textbf{Phân bố tải.} Toàn chuỗi dự kiến có 15.298.612 lượt đọc và 47.192,8 lượt ghi mỗi ngày. Riêng CheckIn có 29.700 lượt ghi. K09 dự kiến xét 14.822.574 dòng khi tổng hợp trực tiếp từ lịch sử. Số trang thực đọc và thời gian thực thi phụ thuộc vào kế hoạch của SQL Server.

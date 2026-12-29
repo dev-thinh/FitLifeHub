@@ -1,0 +1,307 @@
+\begingroup
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\nhan}[1]{\par\medskip{\color{tvheader}\bfseries #1}\par\nopagebreak}
+\newcommand{\khoa}[1]{\underline{#1}}
+\setlength{\parskip}{4pt}
+\phan{Thiết kế cơ sở dữ liệu mức logic}
+\label{sec:logic}
+\subsection{Ánh xạ mô hình quan niệm sang quan hệ}
+
+Phép ánh xạ 15 thực thể và mối kết hợp nhiều -- nhiều giữa chi nhánh và gói dịch vụ tạo ra 16 quan hệ ban đầu. Hai phụ thuộc hàm theo ngày dẫn đến việc phân rã HoaDon và LichHen. Lược đồ sau chuẩn hóa gồm \textbf{18 quan hệ, 18 khóa chính và 23 khóa ngoại}.
+
+\bang{Kết quả ánh xạ từ mô hình thực thể -- kết hợp}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}P{3.95cm}Y@{}}\toprule
+\textbf{Thành phần EERD}&\textbf{Biểu diễn trong mô hình quan hệ}\\\midrule
+R1. Thực thể mạnh & Nguoi, HangHoiVien, ChiNhanh, MatHang, HoaDon, CheckIn và LichHen dùng định danh riêng làm khóa chính.\\
+R2. Thuộc tính phức hợp & HoTen và DiaChi là các giá trị đơn trong phạm vi truy vấn của hệ thống.\\
+R3. Thuộc tính đa trị & Mỗi hồ sơ có một giá trị cho từng thuộc tính đã mô tả. Danh sách gói của cơ sở được biểu diễn qua liên kết Cung cấp.\\
+R4. Thực thể yếu & CongTac ghép mã nhân viên với ngày bắt đầu. ChiTietHoaDon ghép mã hóa đơn với STT. ChiTietGoi ghép khóa dòng với ThuTuGoi.\\
+R5. Liên kết 1:N & Mỗi quan hệ phía nhiều tham chiếu khóa của phía một. Mười lăm liên kết sinh 15 khóa ngoại, bao gồm các tham chiếu ghép đến dòng bán, đơn vị gói và kỳ công tác.\\
+R6. Liên kết N:N & CungCap có khóa chính (MaCN, MaHang). Hai thành phần lần lượt tham chiếu ChiNhanh và GoiDichVu.\\
+R7. Liên kết 1:1 & Mô hình không có mối kết hợp 1:1 độc lập ngoài các liên kết kế thừa.\\
+R8. Thực thể kết hợp & Khóa của TonKho gồm mã chi nhánh và mã sản phẩm bán lẻ. Mỗi cặp xác định một số dư tồn kho.\\
+R9. Chuyên biệt hóa & Hai kiểu cha và bốn kiểu con tương ứng với sáu quan hệ. Khóa chính của mỗi kiểu con đồng thời tham chiếu đến kiểu cha.\\
+\bottomrule\end{tabularx}\par}
+
+\nhan{Hợp nhất các khung nhìn}
+MaHV và MaNV biểu diễn vai trò của MaNguoi. MaHang trong HangHoiVien định danh hạng, còn MaHang trong MatHang định danh hàng hóa. Vì vậy HoiVien dùng tên MaHangHoiVien. Cùng một mặt hàng có thể xuất hiện trên hai dòng khác giá nên cặp mã hóa đơn và mã hàng không thay thế được STT.
+
+Sau khi tách sáu thuộc tính dẫn xuất, lược đồ ban đầu có $60-6+25=79$ vị trí thuộc tính. Trong đó 25 cột tham gia 21 khóa ngoại, gồm 15 khóa từ liên kết 1:N, hai khóa của CungCap và bốn khóa kế thừa.
+
+\clearpage
+\subsection{Phụ thuộc hàm và khóa ứng viên}
+\label{sec:pth}
+Trong 16 quan hệ ban đầu, HoaDon lưu chi nhánh phát hành cùng thông tin người lập và ngày lập. LichHen lưu ngày bắt đầu kỳ công tác cùng mã PT và ngày dạy. Đây là hai quan hệ có thuộc tính ngoài khóa phụ thuộc vào cặp nhân viên và ngày.
+
+\begin{quote}\small\raggedright
+\textbf{HoaDon}(\khoa{MaHoaDon}, NgayLap, GiamGiaTheoHang, HinhThuc, TrangThai, ThoiDiemThanhToan, MaHV, MaNV, MaCN)\par
+\textbf{LichHen}(\khoa{MaLichHen}, Ngay, GioBatDau, GioKetThuc, TrangThai, TienHoaHong, MaHoaDon, STT, ThuTuGoi, MaNV, NgayBatDauCongTac)
+\end{quote}
+
+Với mỗi quan hệ $R(U)$ có khóa $K$, tập $F_R$ ban đầu gồm các phụ thuộc hàm $K\to A$ cho từng $A\in U\setminus K$. Trong 79 vị trí thuộc tính, 22 vị trí thuộc khóa chính. Ngoài 57 phụ thuộc đơn từ khóa, quy tắc công tác xác lập thêm hai phụ thuộc hàm.
+
+\begin{center}
+\begin{tabular}{@{}llcl@{}}
+$f_1$ & (MaNV, NgayLap) & $\to$ & MaCN\\
+$f_2$ & (MaNV, Ngay) & $\to$ & NgayBatDauCongTac
+\end{tabular}
+\end{center}
+
+Theo DX01 và DX06, nhân viên lập hóa đơn tại nơi công tác và các kỳ của cùng một nhân viên không giao nhau. Khi mỗi ngày thuộc tối đa một kỳ, các hóa đơn do cùng một người lập trong ngày có chung nơi phát hành. Các buổi của cùng PT trong ngày cũng thuộc một kỳ. Phạm vi của $f_2$ bao gồm cả lịch hủy còn lưu. Hai phụ thuộc này dựa trên giả định không có điều chuyển giữa ngày.
+
+\bang{Kết quả tính bao đóng trên lược đồ ban đầu}
+{\small
+\begin{tabularx}{\linewidth}{@{}lP{4.0cm}Y@{}}\toprule
+\textbf{Quan hệ}&\textbf{Tập X}&\textbf{Bao đóng $X^+$ và kết luận}\\\midrule
+HoaDon & MaNV, NgayLap & Bao đóng gồm MaNV, NgayLap và MaCN. Tập này không xác định MaHoaDon.\\
+HoaDon & MaHoaDon & Đủ 9 thuộc tính, kể cả MaCN qua $f_1$.\\
+LichHen & MaNV, Ngay & Bao đóng gồm MaNV, Ngay và NgayBatDauCongTac. Một PT có thể dạy nhiều buổi cùng ngày.\\
+LichHen & MaLichHen & Đủ 11 thuộc tính, kể cả ngày bắt đầu kỳ qua $f_2$.\\
+ChiTietGoi & MaHoaDon, STT & Bao đóng chỉ gồm hai thuộc tính ban đầu. Bộ ba có thêm ThuTuGoi xác định đủ 5 thuộc tính.\\
+CungCap & MaCN hoặc MaHang & Mỗi thuộc tính riêng lẻ chỉ suy ra chính nó. Cặp đầy đủ mới là khóa.\\
+\bottomrule\end{tabularx}\par}
+
+Với tập phụ thuộc đang xét, mọi thuộc tính của $K$ đều vắng ở vế phải và $K^+=U$. Mọi khóa phải chứa trọn $K$, nên mỗi quan hệ có đúng một khóa ứng viên. Chưa có quy định duy nhất và bắt buộc cho CCCD, SDT hay Email. Quy tắc chống trùng lịch chỉ áp dụng với lịch còn chiếm chỗ nên không suy ra khóa mới cho toàn bộ lịch sử.
+
+\clearpage
+\subsection{Phủ tối thiểu và đánh giá dạng chuẩn}
+
+Phủ tối thiểu của từng quan hệ gồm các phụ thuộc có vế phải đơn. Trong NhanVien, MaNguoi xác định ChucVu và LuongCoBan. Trong HoaDon và LichHen, ngoài các phụ thuộc từ khóa còn có $f_1$ và $f_2$ tương ứng.
+
+\bang{Phủ tối thiểu theo từng quan hệ trước phân rã}
+{\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}P{2.7cm}P{3.1cm}Yr@{}}\toprule
+\textbf{Quan hệ} & \textbf{Khóa K} & \textbf{Các vế phải đơn do K xác định} & \textbf{Số} \\
+\midrule
+Nguoi & MaNguoi & HoTen, SDT, Email, CCCD, GioiTinh, NgaySinh & 6 \\
+HangHoiVien & MaHang & TenHang, HanMuc, TyLeGiam & 3 \\
+HoiVien & MaNguoi & NgayDangKy, MaHangHoiVien & 2 \\
+NhanVien & MaNguoi & ChucVu, LuongCoBan & 2 \\
+HoaDon & MaHoaDon & NgayLap, GiamGiaTheoHang, HinhThuc, TrangThai, ThoiDiemThanhToan, MaHV, MaNV & 8 \\
+CheckIn & MaCheckIn & ThoiGianVao, ThoiGianRa, MaHV, MaCN & 4 \\
+ChiNhanh & MaCN & TenCN, DiaChi, SDT, GioMo, GioDong, SucChua & 6 \\
+CongTac & MaNV, NgayBatDau & NgayKetThuc, DonGiaHoaHong, MaCN & 3 \\
+TonKho & MaCN, MaHang & SoLuongTon & 1 \\
+MatHang & MaHang & TenHang, GiaTien & 2 \\
+ChiTietHoaDon & MaHoaDon, STT & SoLuong, DonGiaBan, TienKhuyenMai, MaHang & 4 \\
+ChiTietGoi & MaHoaDon, STT, ThuTuGoi & NgayBatDau, NgayKetThuc & 2 \\
+LichHen & MaLichHen & Ngay, GioBatDau, GioKetThuc, TrangThai, TienHoaHong, MaHoaDon, STT, ThuTuGoi, MaNV & 10 \\
+SanPhamBanLe & MaHang & Loai & 1 \\
+GoiDichVu & MaHang & Loai, ThoiHan, SoLuot & 3 \\
+CungCap & MaCN, MaHang & Không có & 0 \\
+\bottomrule
+\end{tabularx}\par}
+
+\nhan{Rút gọn và kiểm tra tương đương}
+Tập ban đầu có $57+2=59$ phụ thuộc vế phải đơn. Kết quả tính bao đóng cho thấy không có thuộc tính thừa ở vế trái. Hai phụ thuộc MaHoaDon $\to$ MaCN và MaLichHen $\to$ NgayBatDauCongTac được suy ra qua $f_1$ và $f_2$. Sau khi loại hai phụ thuộc dư, phủ tối thiểu còn \textbf{57 phụ thuộc hàm}. Bao đóng của 3.048 tập con thuộc tính trên 16 quan hệ đều trùng khớp trước và sau rút gọn. Việc loại thêm bất kỳ phụ thuộc nào đều làm thay đổi ít nhất một bao đóng.
+
+\nhan{Dạng chuẩn trước phân rã}
+Cả 16 quan hệ đạt 1NF do các giá trị là nguyên tử theo miền đã chọn. Không có thuộc tính ngoài khóa phụ thuộc vào một phần thực sự của khóa ứng viên, kể cả ở năm quan hệ có khóa ghép, nên cả 16 đạt 2NF. Trong 14 quan hệ, mọi vế trái của phụ thuộc không tầm thường đều là siêu khóa. Hai ngoại lệ là HoaDon và LichHen.
+
+\clearpage
+\subsection{Phân rã và chứng minh tính đúng đắn}
+Một phụ thuộc không tầm thường $X\to A$ thỏa 3NF nếu $X$ là siêu khóa hoặc $A$ thuộc một khóa ứng viên. BCNF yêu cầu $X$ là siêu khóa. Cả $f_1$ và $f_2$ đều có vế trái chưa đủ xác định giao dịch và vế phải là thuộc tính ngoài khóa. Vì vậy HoaDon và LichHen ban đầu chỉ đạt 2NF.
+
+\nhan{Dư thừa khi giữ lược đồ ban đầu}
+Nếu Q lập hai hóa đơn ngày 01/06 tại A, việc đổi chi nhánh trên một hóa đơn sang B sẽ tạo hai nơi làm việc khác nhau cho Q trong cùng ngày. Tương tự, hai buổi lúc 09:00 và 14:00 của T có thể trỏ tới hai kỳ công tác khác nhau trong cùng ngày. Trong cả hai trường hợp, các khóa ngoại vẫn hợp lệ nếu các bản ghi đích đều tồn tại.
+
+\bang{Kết quả phân rã HoaDon và LichHen}
+{\small
+\begin{tabularx}{\linewidth}{@{}lP{3.85cm}Y@{}}\toprule
+\textbf{Phép tách}&\textbf{Thuộc tính chung}&\textbf{Kết quả}\\\midrule
+HoaDon & MaNV, NgayLap & Chuyển MaCN sang NoiLapTheoNgay. HoaDon giữ MaHoaDon và bảy thuộc tính còn lại.\\
+LichHen & MaNV, Ngay & Chuyển NgayBatDauCongTac sang KyDayTheoNgay. LichHen giữ MaLichHen và chín thuộc tính còn lại.\\
+\bottomrule\end{tabularx}\par}
+
+\nhan{Bảo toàn thuộc tính và nối không mất thông tin}
+Với mỗi $X\to A$ vi phạm, đặt $U_1=X\cup\{A\}$ và $U_2=U\setminus\{A\}$. Khi đó $U_1\cup U_2=U$ và $U_1\cap U_2=X$. Vì $X\to U_1$, phần giao là khóa của quan hệ theo ngày. Do đó với mọi thể hiện $r$ thỏa các phụ thuộc đã nêu, $\pi_{U_1}(r)\bowtie\pi_{U_2}(r)=r$. Hai phép tách thỏa điều kiện này nhờ $f_1$ và $f_2$.
+
+\nhan{Bảo toàn phụ thuộc và dạng chuẩn sau phân rã}
+Mỗi phụ thuộc của phủ tối thiểu nằm trọn trong một quan hệ kết quả. Từ mã giao dịch có thể suy ra nhân viên và ngày, rồi suy ra thuộc tính đã chuyển theo tính bắc cầu. Các quan hệ giao dịch rút gọn có khóa là mã giao dịch. Hai quan hệ mới có khóa là cặp nhân viên và ngày. Các phụ thuộc chiếu không tầm thường đều có vế trái chứa khóa. Cùng với 14 quan hệ giữ nguyên, \textbf{18 quan hệ đạt BCNF} theo tập phụ thuộc đang xét.
+
+Phủ tối thiểu của 14 quan hệ giữ nguyên có 39 phụ thuộc đơn. HoaDon và LichHen sau phân rã lần lượt có 7 và 9 phụ thuộc từ khóa. Mỗi quan hệ theo ngày có thêm một phụ thuộc, nên tổng số phụ thuộc đơn vẫn là $39+7+9+1+1=57$.
+
+\clearpage
+\subsection{Lược đồ 18 quan hệ sau chuẩn hóa}
+\label{sec:luocdo}
+Hai quan hệ phát sinh sau phân rã là NoiLapTheoNgay và KyDayTheoNgay. Quan hệ thứ nhất xác định nơi phát hành hóa đơn, quan hệ thứ hai xác định kỳ công tác của PT theo ngày dạy.
+\bang{Lược đồ chuẩn hóa với khóa chính gạch dưới}
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.29}
+\begin{tabularx}{\linewidth}{@{}rlY@{}}\toprule
+\textbf{STT} & \textbf{Quan hệ} & \textbf{Thuộc tính} \\
+\midrule
+1 & \textbf{Nguoi} & \khoa{MaNguoi}, HoTen, SDT, Email, CCCD, GioiTinh, NgaySinh \\
+2 & \textbf{HoiVien} & \khoa{MaNguoi}, NgayDangKy, MaHangHoiVien \\
+3 & \textbf{NhanVien} & \khoa{MaNguoi}, ChucVu, LuongCoBan \\
+4 & \textbf{HangHoiVien} & \khoa{MaHang}, TenHang, HanMuc, TyLeGiam \\
+5 & \textbf{CongTac} & \khoa{MaNV}, \khoa{NgayBatDau}, NgayKetThuc, DonGiaHoaHong, MaCN \\
+6 & \textbf{ChiNhanh} & \khoa{MaCN}, TenCN, DiaChi, SDT, GioMo, GioDong, SucChua \\
+7 & \textbf{MatHang} & \khoa{MaHang}, TenHang, GiaTien \\
+8 & \textbf{GoiDichVu} & \khoa{MaHang}, Loai, ThoiHan, SoLuot \\
+9 & \textbf{SanPhamBanLe} & \khoa{MaHang}, Loai \\
+10 & \textbf{TonKho} & \khoa{MaCN}, \khoa{MaHang}, SoLuongTon \\
+11 & \textbf{CungCap} & \khoa{MaCN}, \khoa{MaHang} \\
+12 & \textbf{HoaDon} & \khoa{MaHoaDon}, NgayLap, GiamGiaTheoHang, HinhThuc, TrangThai, ThoiDiemThanhToan, MaHV, MaNV \\
+13 & \textbf{ChiTietHoaDon} & \khoa{MaHoaDon}, \khoa{STT}, SoLuong, DonGiaBan, TienKhuyenMai, MaHang \\
+14 & \textbf{ChiTietGoi} & \khoa{MaHoaDon}, \khoa{STT}, \khoa{ThuTuGoi}, NgayBatDau, NgayKetThuc \\
+15 & \textbf{NoiLapTheoNgay} & \khoa{MaNV}, \khoa{NgayLap}, MaCN \\
+16 & \textbf{CheckIn} & \khoa{MaCheckIn}, ThoiGianVao, ThoiGianRa, MaHV, MaCN \\
+17 & \textbf{LichHen} & \khoa{MaLichHen}, Ngay, GioBatDau, GioKetThuc, TrangThai, TienHoaHong, MaHoaDon, STT, ThuTuGoi, MaNV \\
+18 & \textbf{KyDayTheoNgay} & \khoa{MaNV}, \khoa{Ngay}, NgayBatDauCongTac \\
+\bottomrule
+\end{tabularx}\par}
+
+\nhan{Đối chiếu cấu trúc}
+Lược đồ có 11 khóa chính đơn và 7 khóa chính ghép. Hai cặp thuộc tính dùng để nối xuất hiện ở cả hai phía sau khi tách, đưa số vị trí cột từ 79 lên 83. Trong đó 26 vị trí thuộc khóa chính. Hai quan hệ theo ngày chỉ có dữ liệu khi phát sinh hóa đơn hoặc lịch tương ứng.
+
+Với đơn vị gói (H, 1, 2), H xác định hóa đơn, 1 xác định dòng bán và 2 chọn đơn vị thứ hai. Khóa này xác định thời gian hiệu lực riêng và được dùng nguyên bộ khi đặt buổi. Đếm buổi theo riêng mã hóa đơn sẽ trừ nhầm lượt của đơn vị thứ nhất.
+
+\clearpage
+\subsection{Khóa ngoại và đường truy xuất}
+\label{sec:fk}
+Lược đồ có 18 khóa ngoại đơn, bốn khóa ngoại hai cột và một khóa ngoại ba cột. Toàn bộ 29 cột tham chiếu đều bắt buộc có giá trị. Các thành phần của khóa ngoại ghép cùng tham chiếu một bộ duy nhất ở quan hệ đích.
+
+\bang{Các khóa ngoại theo thứ tự ghép cột}
+{\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.27}
+\begin{tabularx}{\linewidth}{@{}lP{7.5cm}Y@{}}\toprule
+\textbf{Mã} & \textbf{Thuộc tính tham chiếu} & \textbf{Khóa đích} \\
+\midrule
+FK01 & HoiVien\allowbreak(MaHangHoiVien) & HangHoiVien\allowbreak(MaHang) \\
+FK02 & CheckIn\allowbreak(MaHV) & HoiVien\allowbreak(MaNguoi) \\
+FK03 & HoaDon\allowbreak(MaHV) & HoiVien\allowbreak(MaNguoi) \\
+FK04 & NoiLapTheoNgay\allowbreak(MaNV) & NhanVien\allowbreak(MaNguoi) \\
+FK05 & CongTac\allowbreak(MaNV) & NhanVien\allowbreak(MaNguoi) \\
+FK06 & CheckIn\allowbreak(MaCN) & ChiNhanh\allowbreak(MaCN) \\
+FK07 & NoiLapTheoNgay\allowbreak(MaCN) & ChiNhanh\allowbreak(MaCN) \\
+FK08 & CongTac\allowbreak(MaCN) & ChiNhanh\allowbreak(MaCN) \\
+FK09 & TonKho\allowbreak(MaCN) & ChiNhanh\allowbreak(MaCN) \\
+FK10 & ChiTietHoaDon\allowbreak(MaHoaDon) & HoaDon\allowbreak(MaHoaDon) \\
+FK11 & ChiTietHoaDon\allowbreak(MaHang) & MatHang\allowbreak(MaHang) \\
+FK12 & ChiTietGoi\allowbreak(MaHoaDon, STT) & ChiTietHoaDon\allowbreak(MaHoaDon, STT) \\
+FK13 & LichHen\allowbreak(MaHoaDon, STT, ThuTuGoi) & ChiTietGoi\allowbreak(MaHoaDon, STT, ThuTuGoi) \\
+FK14 & KyDayTheoNgay\allowbreak(MaNV, NgayBatDauCongTac) & CongTac\allowbreak(MaNV, NgayBatDau) \\
+FK15 & TonKho\allowbreak(MaHang) & SanPhamBanLe\allowbreak(MaHang) \\
+FK16 & CungCap\allowbreak(MaCN) & ChiNhanh\allowbreak(MaCN) \\
+FK17 & CungCap\allowbreak(MaHang) & GoiDichVu\allowbreak(MaHang) \\
+FK18 & HoiVien\allowbreak(MaNguoi) & Nguoi\allowbreak(MaNguoi) \\
+FK19 & NhanVien\allowbreak(MaNguoi) & Nguoi\allowbreak(MaNguoi) \\
+FK20 & SanPhamBanLe\allowbreak(MaHang) & MatHang\allowbreak(MaHang) \\
+FK21 & GoiDichVu\allowbreak(MaHang) & MatHang\allowbreak(MaHang) \\
+FK22 & HoaDon\allowbreak(MaNV, NgayLap) & NoiLapTheoNgay\allowbreak(MaNV, NgayLap) \\
+FK23 & LichHen\allowbreak(MaNV, Ngay) & KyDayTheoNgay\allowbreak(MaNV, Ngay) \\
+\bottomrule
+\end{tabularx}\par}
+\nhan{Nơi bán, người mua và nơi dạy}
+FK22 nối hóa đơn với nơi lập theo nhân viên và ngày. Từ đó FK04 và FK07 xác định người lập và cơ sở phát hành. Khi kiểm tra quyền đặt buổi, FK13, FK12, FK10 và FK03 dẫn từ lịch đến chính hội viên đã mua gói.
+
+FK23 chọn kỳ dạy theo PT và ngày hẹn. FK14 dẫn tới kỳ công tác cụ thể, sau đó FK08 xác định cơ sở dạy. Khi tính hoa hồng của T trong tháng 6, hai lịch ngày 10 và 20 vì thế được quy lần lượt về B và C. Dùng riêng MaNV để nối tới CongTac sẽ nhân một lịch với tất cả các kỳ của T.
+
+\clearpage
+\subsection{Miền giá trị và thuộc tính dẫn xuất}
+\bang{Miền logic và điều kiện có giá trị}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}P{3.6cm}Y@{}}\toprule
+\textbf{Nhóm thuộc tính}&\textbf{Ràng buộc}\\\midrule
+Định danh & Mỗi khóa chính có giá trị duy nhất và đầy đủ các thành phần. SDT và CCCD là chuỗi ký tự để bảo toàn chữ số 0 ở đầu. Họ tên có thể trùng giữa các hồ sơ.\\
+Số lượng và sức chứa & STT, ThuTuGoi và SoLuong là số nguyên dương. SoLuongTon và SucChua là số nguyên không âm. Phân biệt gói không giới hạn với gói hữu hạn hết lượt.\\
+Tiền và tỷ lệ & Giá, tiền khuyến mãi, tiền giảm, lương và hoa hồng dùng đồng. Tỷ lệ giảm nằm trong khoảng từ 0 đến 100\%. Khoản giảm không làm số phải thu âm.\\
+Ngày và giờ & NgayLap và Ngay xác định ngày nghiệp vụ. Lượt vào dùng thời điểm có cả ngày và giờ. ThoiGianRa có thể trống khi chưa ra. Kỳ công tác mở có thể chưa có NgayKetThuc.\\
+Thanh toán & Chứng từ đã thu có thời điểm và hình thức thanh toán như tiền mặt, VNPay hoặc thẻ. Chứng từ chưa thu chưa có thời điểm thu thành công.\\
+Lịch hẹn & Trạng thái gồm đã đặt, đã hoàn thành hoặc hủy. Hoa hồng chưa chốt khác với khoản bằng 0. Buổi hoàn thành là căn cứ ghi nhận hoa hồng.\\
+\bottomrule\end{tabularx}\par}
+
+\nhan{Sáu giá trị tính từ dữ liệu cơ sở}
+Trong mô hình tính tiền, khuyến mãi áp dụng cho cả dòng bán. Tổng tiền là tổng giá trị các dòng sau khuyến mãi. Khoản giảm theo hạng được ghi nhận một lần trên hóa đơn. Phép tính này giả định các khoản tiền đã được quy về cùng đơn vị đồng.
+
+\bang{Nguồn tính và phạm vi tổng hợp}
+{\small
+\begin{tabularx}{\linewidth}{@{}P{3.65cm}Y@{}}\toprule
+\textbf{Thuộc tính}&\textbf{Cách xác định}\\\midrule
+ThanhTienDong & Với mỗi dòng, lấy SoLuong nhân DonGiaBan rồi trừ TienKhuyenMai đúng một lần.\\
+TongTien & Cộng ThanhTienDong của các dòng cùng MaHoaDon.\\
+ThanhTien & Lấy TongTien trừ GiamGiaTheoHang của chứng từ.\\
+TongChiTieu12Thang & Cộng ThanhTien đủ điều kiện theo người mua và thời điểm thu trong 12 tháng gần nhất. Xét cả khoản vừa ra khỏi kỳ.\\
+Diem & Mỗi 100.000 đồng chi tiêu đủ điều kiện tương ứng một điểm. Kết quả phụ thuộc vào kỳ tích điểm và cách xử lý phần dư giữa các hóa đơn.\\
+SoLuotConLai & Với gói PT hữu hạn, lấy hạn mức áp dụng cho đơn vị trừ số lịch hoàn thành của đúng bộ (MaHoaDon, STT, ThuTuGoi).\\
+\bottomrule\end{tabularx}\par}
+
+DonGiaBan, GiamGiaTheoHang và TienHoaHong ghi nhận giá trị tại thời điểm phát sinh. Nhờ đó, thay đổi về giá niêm yết, hạng hội viên hoặc đơn giá hoa hồng không làm thay đổi số tiền đã ghi nhận.
+
+\clearpage
+\subsection{Ràng buộc toàn vẹn liên quan nhiều quan hệ}
+\label{sec:rbtv}
+Khóa ngoại bảo đảm sự tồn tại của bộ được tham chiếu. Tính hợp lệ của giao dịch còn phụ thuộc vào vai trò của người thực hiện, trạng thái chứng từ và thời gian hiệu lực của các bản ghi liên quan.
+
+\nhan{Toàn vẹn của phân cấp và sự tham gia}
+Gọi $N,H,V$ lần lượt là tập mã người, hội viên, nhân viên. Gọi $M,G,S$ là tập mã mặt hàng, gói dịch vụ, sản phẩm bán lẻ. Tính đầy đủ và loại trừ của EERD được diễn tả bởi
+\[
+ N=H\cup V,\qquad M=G\cup S,\qquad G\cap S=\emptyset.
+\]
+Giao $H\cap V$ có thể khác rỗng. Mọi nhân viên có ít nhất một kỳ công tác, kể cả kỳ đã kết thúc. Các điều kiện này áp dụng cho trạng thái dữ liệu sau khi giao dịch tạo hoặc sửa hồ sơ hoàn tất.
+
+\nhan{Nơi lập và kỳ phụ trách (DX01, DX06)}
+Đặt $C(n,d)$ là tập các kỳ của nhân viên $n$ chứa ngày $d$. Theo quy ước về biên thời gian, kỳ $[a,b)$ chứa $d$ khi $a\le d$ và $d<b$, hoặc khi $a\le d$ và kỳ chưa có ngày kết thúc. Mọi ngày thỏa $|C(n,d)|\le 1$. Nếu cặp $(n,d)$ có giao dịch thì phải có đúng một kỳ $c$ trong tập này.
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item Với NoiLapTheoNgay, MaCN phải trùng cơ sở của $c$.
+\item Với KyDayTheoNgay, NgayBatDauCongTac phải trùng ngày bắt đầu của $c$. Cả buổi phải thuộc kỳ, hiệu lực gói và giờ hoạt động tại nơi dạy.
+\end{itemize}
+Khi đổi nơi công tác, đóng kỳ cũ rồi mở kỳ mới. Sửa trực tiếp chi nhánh của kỳ cũ có thể làm sai lịch sử hoa hồng dù mọi khóa ngoại vẫn hợp lệ.
+
+\nhan{Cấp gói và kiểm tra quyền (RB07--RB09, DX02--DX04)}
+Với dòng $i$ của hóa đơn $h$, gọi $q_i$ là số lượng bán và $g_i$ là số đơn vị gói đã cấp. Luôn có $0\le g_i\le q_i$. Dòng bán lẻ có $g_i=0$. Hóa đơn đã thu có ít nhất một dòng và mỗi dòng gói phải đạt $g_i=q_i$. Khi đặt, người sử dụng phải là người mua và cặp (nơi dạy, mã gói) phải có trong CungCap. Lúc vào tập, kiểm tra điều kiện cung cấp theo chính cơ sở tiếp nhận.
+
+\nhan{Lịch, lượt vào và hoa hồng (RB01--RB04, DX05--DX07)}
+Hai lịch khác nhau còn chiếm chỗ, cùng ngày và cùng PT hoặc cùng người mua, phải thỏa $e_1\le s_2$ hoặc $e_2\le s_1$, với $s_i,e_i$ là giờ bắt đầu và kết thúc. Mỗi hội viên có tối đa một lượt vào chưa có giờ ra. Số buổi hoàn thành không vượt hạn mức của đơn vị gói hữu hạn. Mỗi buổi chỉ được ghi nhận hoàn thành một lần, với hoa hồng tính theo kỳ phụ trách.
+
+\clearpage
+\subsection{Tầm ảnh hưởng của thao tác cập nhật}
+\label{sec:anh-huong}
+Một lần sửa kỳ công tác có thể ảnh hưởng đồng thời đến hóa đơn và lịch hẹn. Phạm vi kiểm tra bao gồm cả các giao dịch tham chiếu đến kỳ cũ và những giao dịch thuộc khoảng thời gian mới.
+
+\bang{Tầm ảnh hưởng của thao tác thêm, xóa và sửa}
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}P{3.02cm}P{3.08cm}P{3.08cm}Y@{}}\toprule
+\textbf{Điều kiện} & \textbf{Thêm} & \textbf{Xóa} & \textbf{Sửa hoặc đổi trạng thái}\\\midrule
+Phủ đủ vai trò & Nguoi & HoiVien, NhanVien & Mã người ở vai trò cũ và mới.\\
+Phủ đủ và loại trừ mặt hàng & MatHang, GoiDichVu, SanPhamBanLe & GoiDichVu, SanPhamBanLe & Mã hàng và việc chuyển kiểu con.\\
+Mỗi nhân viên có kỳ công tác & NhanVien & CongTac & MaNV của kỳ được chuyển.\\
+Các kỳ không giao nhau & CongTac & --- & MaNV, NgayBatDau, NgayKetThuc.\\
+Nơi lập và kỳ dạy đúng ngày & NoiLapTheoNgay, KyDayTheoNgay & CongTac & Nhân viên, ngày, nơi của bản ghi ngày hoặc chi nhánh và biên kỳ công tác.\\
+Hóa đơn đã thu có dòng và cấp đúng số lượng & HoaDon, ChiTietHoaDon, ChiTietGoi & ChiTietHoaDon, ChiTietGoi & Trạng thái thu, MaHang, SoLuong và khóa dòng gắn với đơn vị gói.\\
+Gói thuộc về người dùng, đúng nơi và còn hạn & CheckIn, LichHen & CungCap, ChiTietGoi & Người mua, mã gói, cơ sở, thời gian, trạng thái thu và hạn sử dụng.\\
+Tối đa một lượt mở & CheckIn & --- & MaHV, ThoiGianRa, kể cả khi mở lại lượt cũ.\\
+Lịch hợp lệ và không giao nhau & LichHen & --- & PT, người mua, đơn vị gói, ngày, giờ, trạng thái lịch, kỳ và giờ mở cửa.\\
+Lượt và hoa hồng khi hoàn thành & LichHen & LichHen đã chốt & Trạng thái, tiền, đơn vị, hạn mức và kỳ áp dụng cho buổi.\\
+Chi tiêu, điểm và hạng & HoaDon, ChiTietHoaDon & HoaDon, ChiTietHoaDon & Người mua, số tiền, trạng thái, thời điểm thu, ngưỡng hạng và mốc xét.\\
+\bottomrule\end{tabularx}\par}
+
+\nhan{Tính nhất quán của giao dịch}
+Thanh toán là một giao dịch gồm ghi nhận khoản thu, trừ tồn và cấp gói. Nếu một thao tác thất bại, toàn bộ thay đổi của giao dịch được hoàn tác. Với lịch PT, hai yêu cầu đồng thời có thể cùng đọc được một khung giờ trống. Việc tuần tự hóa kiểm tra và ghi lịch theo cả PT lẫn hội viên ngăn hai yêu cầu xung đột cùng được chấp nhận.
+
+Khi đổi ngày, chỉ giao dịch được sửa chuyển sang cặp nhân viên và ngày mới. Bản ghi ngày cũ vẫn có hiệu lực với các giao dịch còn tham chiếu, kể cả lịch hủy còn lưu. Việc ngừng cung cấp một gói ảnh hưởng đến quyền sử dụng sau thời điểm thay đổi nhưng không làm mất lịch sử bán hàng.
+
+\clearpage
+\subsection{Đối chiếu báo cáo và giới hạn của thiết kế}
+Bảy báo cáo cấp chi nhánh và bốn báo cáo cấp công ty sử dụng các đơn vị tổng hợp khác nhau. Doanh thu được tổng hợp theo hóa đơn, số lượng bán theo dòng và hoa hồng theo buổi hoàn thành. Nếu cộng trực tiếp giá trị hóa đơn sau khi nối với các lịch tập, một khoản thu có thể xuất hiện nhiều lần.
+
+\bang{Kết quả minh họa theo từng yêu cầu báo cáo}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}P{3.45cm}Y@{}}\toprule
+\textbf{Yêu cầu}&\textbf{Kết quả và giới hạn}\\\midrule
+CN1, CT1. Doanh thu & Hóa đơn H không có giảm giá. Doanh thu của A là $2\times 400.000+100.000=900.000$ đồng. B và C không phát sinh doanh thu trong ví dụ này.\\
+CN2. Lấp đầy & P hiện diện 60 phút tại B trong khung 09:00--10:00. Với sức chứa 20 người, tỷ lệ lấp đầy bình quân là $60/(20\times60)=5\%$.\\
+CN3, CN4. Bán và tồn & A bán hai gói G và một bình W. Tồn W tại A giảm từ 5 xuống 4, tại B vẫn là 7.\\
+CN5. Lịch sử hội viên & P có một lượt vào và ba lịch. Hai buổi hoàn thành trừ hai lượt của đơn vị gói thứ hai. Hai đơn vị còn lần lượt 3 và 1 lượt.\\
+CN6. Hiệu suất PT & T hoàn thành hai buổi. U chưa hoàn thành buổi nào. Mô hình chưa có điểm do hội viên đánh giá.\\
+CN7. Chăm sóc hội viên & Hai đơn vị gói của P đều hết hạn tại mốc 01/09. Q chưa từng vào tập nên không có ngày đến gần nhất.\\
+CT2. Doanh thu gói & Hai đơn vị G đóng góp 800.000 đồng theo dòng bán. Doanh thu thực thu theo gói trong sáu tháng còn phụ thuộc vào cách phân bổ giảm giá của hóa đơn.\\
+CT3. Phân bố hạng & Nếu P và Q đều thuộc Silver, tỷ lệ Silver là 100\%. Với toàn bộ hóa đơn H đủ điều kiện, P nhận 9 điểm.\\
+CT4. Nhân sự & B ghi nhận 50.000 đồng và C ghi nhận 70.000 đồng hoa hồng của T. Tổng cộng là 120.000 đồng. Lương cơ bản và chức vụ chỉ phản ánh hiện tại.\\
+\bottomrule\end{tabularx}\par}
+
+\nhan{Giới hạn của dữ liệu hiện có}
+CheckIn ghi nhận hội viên, chi nhánh và thời gian hiện diện. Dữ liệu này chưa xác định được cửa hoặc thiết bị quét, cũng như đơn vị gói đã dùng khi có nhiều gói hợp lệ. CungCap lưu danh mục hiện hành nên không thể khôi phục đầy đủ danh mục của chi nhánh tại một thời điểm trong quá khứ.
+
+\clearpage
+\endgroup

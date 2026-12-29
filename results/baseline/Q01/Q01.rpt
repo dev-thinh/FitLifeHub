@@ -1,0 +1,244 @@
+﻿Q01 A • SĐT khớp N000001
+MaQ  Ca          DoiChieu
+---- ----------- ----------------------------------------------------------------------------------------------------
+Q01  1           SĐT khớp N000001
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+MaNguoi              HoTen                                                                                                SDT             CCCD            Email                                                                                                                                                                                                                                                          NgayDangKy MaHangHoiVien
+-------------------- ---------------------------------------------------------------------------------------------------- --------------- --------------- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ---------- --------------------
+N000001              Hồ Ngọc Hân                                                                                          0900000001      000000000001    hv1@example.invalid                                                                                                                                                                                                                                            2023-06-18 G
+
+Table 'HoiVien'. Scan count 0, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Nguoi'. Scan count 1, logical reads 1377, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Microsoft SQL Server 2005 XML Showplan
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.564" Build="16.0.1000.6"><BatchSequence><Batch><Statements><StmtSimple StatementText="SELECT n.MaNguoi, n.HoTen, n.SDT, n.CCCD, n.Email, hv.NgayDangKy, hv.MaHangHoiVien
+
+
+ SQL Server Execution Times:
+   CPU time = 16 ms,  elapsed time = 28 ms.
+
+ SQL Server Execution Times:
+   CPU time = 16 ms,  elapsed time = 28 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Q01 A • CCCD khớp N100000
+MaQ  Ca          DoiChieu
+---- ----------- ----------------------------------------------------------------------------------------------------
+Q01  2           CCCD khớp N100000
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+MaNguoi              HoTen                                                                                                SDT             CCCD            Email                                                                                                                                                                                                                                                          NgayDangKy MaHangHoiVien
+-------------------- ---------------------------------------------------------------------------------------------------- --------------- --------------- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ---------- --------------------
+N100000              Phan Minh Khoa                                                                                       0900100000      000000100000    hv100000@example.invalid                                                                                                                                                                                                                                       2025-12-31 S
+
+Table 'HoiVien'. Scan count 0, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Nguoi'. Scan count 1, logical reads 1377, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Microsoft SQL Server 2005 XML Showplan
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.564" Build="16.0.1000.6"><BatchSequence><Batch><Statements><StmtSimple StatementText="SELECT n.MaNguoi, n.HoTen, n.SDT, n.CCCD, n.Email, hv.NgayDangKy, hv.MaHangHoiVien
+
+
+ SQL Server Execution Times:
+   CPU time = 31 ms,  elapsed time = 39 ms.
+
+ SQL Server Execution Times:
+   CPU time = 31 ms,  elapsed time = 40 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Q01 A • Không có hồ sơ
+MaQ  Ca          DoiChieu
+---- ----------- ----------------------------------------------------------------------------------------------------
+Q01  3           Không có hồ sơ
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+MaNguoi              HoTen                                                                                                SDT             CCCD            Email                                                                                                                                                                                                                                                          NgayDangKy MaHangHoiVien
+-------------------- ---------------------------------------------------------------------------------------------------- --------------- --------------- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ---------- --------------------
+
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Nguoi'. Scan count 1, logical reads 1377, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Microsoft SQL Server 2005 XML Showplan
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.564" Build="16.0.1000.6"><BatchSequence><Batch><Statements><StmtSimple StatementText="SELECT n.MaNguoi, n.HoTen, n.SDT, n.CCCD, n.Email, hv.NgayDangKy, hv.MaHangHoiVien
+
+
+ SQL Server Execution Times:
+   CPU time = 16 ms,  elapsed time = 24 ms.
+
+ SQL Server Execution Times:
+   CPU time = 16 ms,  elapsed time = 25 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+MaQ  Ca          Ten                                                                                                  SoLanDo     AvgElapsed_ms                           Median_ms                               Min_ms                                  Max_ms                                  P95_ms                                  AvgCPU_ms                               AvgLogicalReads                         AvgSql_ms                               BoDem
+---- ----------- ---------------------------------------------------------------------------------------------------- ----------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- --------------------------------------- -------------------
+Q01  1           SĐT khớp N000001                                                                                     40          17.188                                  17.267                                  13.453                                  21.312                                  20.042                                  16.894                                  1385.00                                 16.897                                  OK
+Q01  2           CCCD khớp N100000                                                                                    40          17.773                                  17.808                                  12.912                                  21.784                                  20.734                                  17.367                                  1385.00                                 17.369                                  OK
+Q01  3           Không có hồ sơ                                                                                       40          15.910                                  15.899                                  11.579                                  19.854                                  18.038                                  15.453                                  1377.00                                 15.455                                  OK
+
+MaQ  Ca          Lan         Elapsed_ms
+---- ----------- ----------- ---------------------------------------
+Q01  1           1           17.516
+Q01  1           2           15.386
+Q01  1           3           19.629
+Q01  1           4           19.988
+Q01  1           5           16.362
+Q01  1           6           18.000
+Q01  1           7           15.772
+Q01  1           8           15.759
+Q01  1           9           19.151
+Q01  1           10          21.078
+Q01  1           11          19.522
+Q01  1           12          18.689
+Q01  1           13          16.675
+Q01  1           14          19.515
+Q01  1           15          21.312
+Q01  1           16          19.320
+Q01  1           17          17.415
+Q01  1           18          18.299
+Q01  1           19          16.566
+Q01  1           20          17.529
+Q01  1           21          13.453
+Q01  1           22          17.119
+Q01  1           23          16.160
+Q01  1           24          15.449
+Q01  1           25          18.536
+Q01  1           26          15.008
+Q01  1           27          14.880
+Q01  1           28          15.167
+Q01  1           29          18.302
+Q01  1           30          17.447
+Q01  1           31          17.803
+Q01  1           32          14.562
+Q01  1           33          17.571
+Q01  1           34          14.341
+Q01  1           35          15.718
+Q01  1           36          16.899
+Q01  1           37          16.284
+Q01  1           38          15.916
+Q01  1           39          14.597
+Q01  1           40          18.834
+Q01  2           1           20.721
+Q01  2           2           20.159
+Q01  2           3           20.987
+Q01  2           4           21.784
+Q01  2           5           17.418
+Q01  2           6           18.740
+Q01  2           7           17.014
+Q01  2           8           15.991
+Q01  2           9           18.010
+Q01  2           10          20.309
+Q01  2           11          16.588
+Q01  2           12          19.059
+Q01  2           13          15.671
+Q01  2           14          17.621
+Q01  2           15          18.609
+Q01  2           16          18.227
+Q01  2           17          17.347
+Q01  2           18          12.912
+Q01  2           19          17.363
+Q01  2           20          14.820
+Q01  2           21          16.083
+Q01  2           22          18.211
+Q01  2           23          18.789
+Q01  2           24          18.552
+Q01  2           25          16.982
+Q01  2           26          14.047
+Q01  2           27          15.943
+Q01  2           28          20.025
+Q01  2           29          18.541
+Q01  2           30          17.845
+Q01  2           31          15.018
+Q01  2           32          15.691
+Q01  2           33          17.751
+Q01  2           34          17.044
+Q01  2           35          17.770
+Q01  2           36          18.442
+Q01  2           37          17.283
+Q01  2           38          19.439
+Q01  2           39          20.142
+Q01  2           40          17.987
+Q01  3           1           17.608
+Q01  3           2           16.954
+Q01  3           3           17.428
+Q01  3           4           14.040
+Q01  3           5           14.247
+Q01  3           6           18.021
+Q01  3           7           16.977
+Q01  3           8           14.967
+Q01  3           9           17.392
+Q01  3           10          16.109
+Q01  3           11          14.867
+Q01  3           12          15.129
+Q01  3           13          17.508
+Q01  3           14          12.826
+Q01  3           15          14.599
+Q01  3           16          15.783
+Q01  3           17          17.854
+Q01  3           18          15.823
+Q01  3           19          16.894
+Q01  3           20          14.444
+Q01  3           21          14.673
+Q01  3           22          16.216
+Q01  3           23          16.209
+Q01  3           24          17.216
+Q01  3           25          15.060
+Q01  3           26          19.854
+Q01  3           27          15.413
+Q01  3           28          15.829
+Q01  3           29          17.239
+Q01  3           30          15.448
+Q01  3           31          15.968
+Q01  3           32          16.930
+Q01  3           33          11.579
+Q01  3           34          14.050
+Q01  3           35          18.360
+Q01  3           36          13.698
+Q01  3           37          14.631
+Q01  3           38          14.511
+Q01  3           39          17.233
+Q01  3           40          16.799
+
+
+Completion time: 2026-12-29T13:40:57.7801269+07:00

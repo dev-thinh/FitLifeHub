@@ -1,0 +1,234 @@
+\begingroup
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\nhan}[1]{\par\medskip{\color{tvheader}\bfseries #1}\par\nopagebreak}
+\setlength{\parskip}{4pt}
+\phan{Thiết kế cơ sở dữ liệu mức quan niệm}
+\label{sec:quan-niem}
+\subsection{Phạm vi và nhu cầu thông tin}
+
+FitLife Hub quản lý 12 chi nhánh. Mỗi hóa đơn ghi nhận doanh thu tại nơi bán, mỗi lượt vào phản ánh mức sử dụng của cơ sở tiếp nhận và mỗi buổi huấn luyện phát sinh hoa hồng tại nơi huấn luyện viên (PT) công tác khi dạy. Ba địa điểm này có thể khác nhau dù các giao dịch đều thuộc cùng một hội viên.
+
+\bang{Nhu cầu thông tin và đối tượng trung tâm của từng nghiệp vụ}
+{\small
+\begin{tabularx}{\linewidth}{@{}P{2.9cm}P{4.2cm}Y@{}}\toprule
+\textbf{Người sử dụng} & \textbf{Đối tượng trung tâm} & \textbf{Nhu cầu thông tin}\\\midrule
+Hội viên & HoiVien, ChiTietGoi & Đơn vị gói đã mua, thời hạn, số lượt còn lại và lịch đã đặt bằng từng đơn vị.\\
+Lễ tân & CheckIn, ChiNhanh & Quyền vào cơ sở hiện tại, lượt chưa đóng trên toàn chuỗi và thời điểm ra.\\
+Nhân viên bán hàng & HoaDon, ChiTietHoaDon & Người mua, đơn giá khi bán, giảm giá, số tồn tại quầy và số gói phải cấp.\\
+Huấn luyện viên (PT) & LichHen, CongTac & Khung giờ còn trống, nơi dạy, hội viên tham gia và hoa hồng từng buổi.\\
+Quản lý cơ sở & ChiNhanh, TonKho & Doanh thu, mật độ sử dụng, tồn theo sản phẩm và nhân viên theo từng kỳ.\\
+Ban giám đốc & ChiNhanh, HangHoiVien & Doanh thu toàn chuỗi, phân bố hạng và chi phí hoa hồng khi PT điều chuyển.\\
+\bottomrule\end{tabularx}\par}
+
+\nhan{Tích hợp các khung nhìn}
+Mô hình dùng chung hồ sơ người và danh mục mặt hàng trên toàn chuỗi. Một người có thể vừa là nhân viên vừa là hội viên. Một hóa đơn có thể gồm cả gói lẫn hàng bán lẻ. Hai phân cấp trong EERD cho phép dùng chung thông tin định danh nhưng vẫn tách quyền lợi của hội viên, thông tin lương và đặc điểm của từng loại hàng.
+
+\nhan{Phạm vi dữ liệu tại chi nhánh}
+Mỗi chi nhánh quản lý tồn kho, danh sách gói đang cung cấp và các lượt vào tại cơ sở. Hồ sơ hội viên, lịch tập và chi tiêu được quản lý trên phạm vi toàn chuỗi. Nhờ đó, một lượt đang mở tại cơ sở B vẫn được tính khi hội viên quét thẻ tại A, và các khoản thanh toán ở nhiều cơ sở cùng đóng góp vào mức chi tiêu xét hạng.
+
+\clearpage
+\subsection{Sơ đồ thực thể -- kết hợp mở rộng}
+\label{sec:eerd}
+Mô hình gồm \textbf{15 thực thể, 60 thuộc tính, 16 mối kết hợp và hai phân cấp}. Hóa đơn liên kết người mua với mặt hàng. Đơn vị gói đã cấp liên kết giao dịch mua với các buổi tập. Mỗi buổi gắn với kỳ công tác xác định người dạy và chi nhánh phụ trách.
+
+\begin{center}
+\includegraphics[width=\linewidth,trim=49 42 44 44,clip]{pictures/EERD.png}
+\refstepcounter{figure}\label{fig:fitlife}\par
+{\small\textbf{Hình \thefigure.} Mô hình quan niệm của FitLife Hub.}
+\end{center}
+
+\nhan{Phân cấp người và mặt hàng}
+Nguoi được chuyên biệt hóa toàn bộ và chồng lấp. Mỗi cá nhân có ít nhất một trong hai vai trò HoiVien và NhanVien. Khi một nhân viên đăng ký hội viên, hai vai trò dùng chung mã người và thông tin liên hệ.
+
+MatHang được chuyên biệt hóa toàn bộ và loại trừ. Mỗi mặt hàng thuộc đúng một trong hai loại GoiDichVu hoặc SanPhamBanLe. Cả hai loại đều có thể xuất hiện trên cùng hóa đơn. Chỉ sản phẩm bán lẻ có số dư tồn kho, còn gói dịch vụ có thời hạn và có thể có hạn mức sử dụng.
+
+\clearpage
+\subsection{Từ điển dữ liệu và định danh}
+
+Định danh chung MaNguoi liên kết hồ sơ cá nhân với thông tin của từng vai trò. NgayDangKy thuộc HoiVien, trong khi ChucVu và LuongCoBan thuộc NhanVien. Kỳ công tác lưu riêng lịch sử làm việc tại từng chi nhánh.
+
+\bang{Hồ sơ, hạng, chi nhánh và công tác}
+{\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}P{2.55cm}P{3.46cm}P{2.45cm}Y@{}}\toprule
+\textbf{Thực thể} & \textbf{Thuộc tính} & \textbf{Miền / đơn vị} & \textbf{Ý nghĩa} \\
+\midrule
+Nguoi & {MaNguoi} & Mã định danh & Phân biệt cá nhân trên toàn hệ thống. \\
+ & {HoTen} & Họ và tên & Tên đầy đủ của cá nhân. \\
+ & {SDT} & Số điện thoại & Số liên hệ của cá nhân. \\
+ & {Email} & Địa chỉ thư điện tử & Địa chỉ liên lạc của người có hồ sơ. \\
+ & {CCCD} & Số giấy tờ & Số căn cước công dân dùng để đối chiếu nhân thân. \\
+ & {GioiTinh} & Thông tin cá nhân & Giới tính ghi trên hồ sơ của cá nhân. \\
+ & {NgaySinh} & Ngày & Ngày sinh dùng để tính tuổi tại ngày xét. \\
+HoiVien & {NgayDangKy} & Ngày & Ngày gia nhập hệ thống hội viên. \\
+ & {[Diem]} & Điểm & Điểm tích lũy từ các khoản chi đủ điều kiện. \\
+ & {[TongChiTieu12Thang]} & Đồng & Chi tiêu đủ điều kiện trong 12 tháng qua. \\
+HangHoiVien & {MaHang} & Mã định danh & Phân biệt các hạng hội viên. \\
+ & {TenHang} & Tên hạng & Silver, Gold hoặc Platinum. \\
+ & {HanMuc} & Đồng & Mốc chi tiêu dùng khi xét hạng. \\
+ & {TyLeGiam} & Tỷ lệ & Tỷ lệ ưu đãi áp dụng cho hạng. \\
+NhanVien & {ChucVu} & Vai trò công việc & Chức vụ hiện tại, ví dụ PT, lễ tân, nhân viên bán hàng hoặc quản lý chi nhánh. \\
+ & {LuongCoBan} & Đồng theo kỳ lương & Lương hiện tại, chưa cộng hoa hồng. \\
+ChiNhanh & {MaCN} & Mã định danh & Định danh của cơ sở trong toàn chuỗi. \\
+ & {TenCN} & Tên cơ sở & Tên dùng để nhận biết chi nhánh trong giao dịch và báo cáo. \\
+ & {DiaChi} & Địa chỉ & Địa điểm hoạt động của chi nhánh. \\
+ & {SDT} & Số điện thoại & Số liên hệ của cơ sở. \\
+ & {GioMo} & Giờ trong ngày & Giờ bắt đầu đón khách. \\
+ & {GioDong} & Giờ trong ngày & Giờ kết thúc hoạt động. \\
+ & {SucChua} & Người & Số người có thể tập đồng thời. \\
+CongTac & {NgayBatDau} & Ngày, định danh bộ phận & Ngày bắt đầu kỳ công tác. \\
+ & {NgayKetThuc} & Ngày & Mốc kết thúc kỳ làm việc tại cơ sở. \\
+ & {DonGiaHoaHong} & Đồng mỗi buổi & Mức hoa hồng cho một buổi dạy thuộc kỳ công tác này. \\
+\bottomrule
+\end{tabularx}\par}
+
+\clearpage
+\nhan{Danh mục mặt hàng và giá trị giao dịch}
+Giá niêm yết có thể thay đổi sau ngày bán. Việc giữ đơn giá trên từng dòng giúp tái lập đúng số tiền đã tính cho hội viên. Tương tự, số tiền giảm theo hạng trên chứng từ phản ánh ưu đãi khi bán, dù hội viên đã đổi hạng sau đó.
+
+\bang{Mặt hàng, tồn kho, hóa đơn và dòng bán}
+{\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}P{2.55cm}P{3.46cm}P{2.45cm}Y@{}}\toprule
+\textbf{Thực thể} & \textbf{Thuộc tính} & \textbf{Miền / đơn vị} & \textbf{Ý nghĩa} \\
+\midrule
+MatHang & {MaHang} & Mã định danh & Định danh dùng chung cho hai loại hàng. \\
+ & {TenHang} & Tên mặt hàng & Tên thương mại hiển thị khi tra cứu hoặc lập hóa đơn. \\
+ & {GiaTien} & Đồng mỗi đơn vị & Giá niêm yết tại thời điểm tra cứu. \\
+GoiDichVu & {Loai} & Nhóm dịch vụ & Phân loại theo dịch vụ như Gym, Yoga, PT 1-1 hoặc Spa. \\
+ & {ThoiHan} & Khoảng thời gian & Thời lượng danh nghĩa, ví dụ 3, 6 hoặc 12 tháng. \\
+ & {SoLuot} & Lượt hoặc buổi & Hạn mức ban đầu của gói hữu hạn. \\
+SanPhamBanLe & {Loai} & Nhóm sản phẩm & Nhóm hàng bán lẻ như thực phẩm bổ sung hoặc phụ kiện tập luyện. \\
+TonKho & {SoLuongTon} & Đơn vị sản phẩm & Số đơn vị hiện có tại một cơ sở. \\
+HoaDon & {MaHoaDon} & Mã định danh & Phân biệt chứng từ, kể cả các lần mua của cùng một người trong cùng ngày. \\
+ & {NgayLap} & Ngày & Ngày chứng từ được tạo. \\
+ & {[TongTien]} & Đồng & Tổng giá trị các dòng của hóa đơn. \\
+ & {GiamGiaTheoHang} & Đồng & Số tiền ưu đãi theo hạng áp dụng cho riêng hóa đơn tại thời điểm bán. \\
+ & {[ThanhTien]} & Đồng & Số tiền sau các khoản giảm. \\
+ & {HinhThuc} & Phương thức thanh toán & Cách thanh toán của hóa đơn, ví dụ tiền mặt, VNPay hoặc thẻ. \\
+ & {TrangThai} & Tình trạng hóa đơn & Tình trạng xử lý chứng từ. \\
+ & {ThoiDiemThanhToan} & Ngày và giờ & Thời điểm thu tiền thành công. \\
+ChiTietHoaDon & {STT} & Số thứ tự, định danh bộ phận & Phân biệt các dòng trong phạm vi một hóa đơn. \\
+ & {SoLuong} & Đơn vị mặt hàng & Số gói hoặc số đơn vị sản phẩm được bán trên dòng. \\
+ & {DonGiaBan} & Đồng mỗi đơn vị & Giá một đơn vị tại thời điểm bán. \\
+ & {TienKhuyenMai} & Đồng & Khoản khuyến mãi gắn với dòng bán. \\
+ & {[ThanhTienDong]} & Đồng & Giá trị dòng tính từ số lượng, đơn giá bán và khoản khuyến mãi của dòng. \\
+\bottomrule
+\end{tabularx}\par}
+
+\clearpage
+\nhan{Gói đã cấp, lượt vào và buổi tập}
+GoiDichVu mô tả sản phẩm trong danh mục. ChiTietGoi mô tả một đơn vị cụ thể mà hội viên đã mua. CheckIn ghi sự hiện diện tại cơ sở. Một hội viên có thể đến tập mà không có lịch PT.
+
+\bang{Gói đã cấp, lượt vào và lịch hẹn}
+{\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}P{2.55cm}P{3.46cm}P{2.45cm}Y@{}}\toprule
+\textbf{Thực thể} & \textbf{Thuộc tính} & \textbf{Miền / đơn vị} & \textbf{Ý nghĩa} \\
+\midrule
+ChiTietGoi & {ThuTuGoi} & Số thứ tự, định danh bộ phận & Phân biệt các đơn vị gói phát sinh từ cùng một dòng hóa đơn. \\
+ & {NgayBatDau} & Ngày & Mốc bắt đầu hiệu lực của đơn vị gói, có thể khác ngày lập hóa đơn. \\
+ & {NgayKetThuc} & Ngày & Mốc kết thúc hiệu lực của từng đơn vị gói. \\
+ & {[SoLuotConLai]} & Lượt hoặc buổi & Phần hạn mức chưa sử dụng của chính đơn vị gói. Với PT hữu hạn, mỗi buổi hoàn thành tiêu một lượt (DX07). \\
+CheckIn & {MaCheckIn} & Mã định danh & Phân biệt từng lượt đến, kể cả khi hội viên vào cùng cơ sở nhiều lần trong ngày. \\
+ & {ThoiGianVao} & Ngày và giờ & Thời điểm hội viên vào cơ sở, dùng để đếm lượt đến theo khung giờ. \\
+ & {ThoiGianRa} & Ngày và giờ & Thời điểm kết thúc lượt hiện diện. Khi chưa có mốc ra, thời lượng thực tế chưa xác định. \\
+LichHen & {MaLichHen} & Mã định danh & Phân biệt từng buổi hẹn, kể cả các buổi của cùng hội viên với cùng PT. \\
+ & {Ngay} & Ngày & Ngày dự kiến diễn ra buổi tập, khác với ngày thực hiện thao tác đặt. \\
+ & {GioBatDau} & Giờ trong ngày & Giờ bắt đầu buổi tập vào ngày hẹn. \\
+ & {GioKetThuc} & Giờ trong ngày & Giờ kết thúc buổi tập vào ngày hẹn. \\
+ & {TrangThai} & Tình trạng lịch & Đã đặt, đã hoàn thành hoặc hủy. \\
+ & {TienHoaHong} & Đồng & Khoản hoa hồng ghi nhận khi buổi tập hoàn thành. Giá trị 0 biểu thị buổi không hưởng hoa hồng. \\
+\bottomrule
+\end{tabularx}\par}
+
+\bang{Bốn định danh phụ thuộc vào mối kết hợp}
+{\small
+\begin{tabularx}{\linewidth}{@{}lP{5.0cm}Y@{}}\toprule
+\textbf{Thực thể}&\textbf{Thành phần định danh}&\textbf{Lý do}\\\midrule
+TonKho & ChiNhanh và SanPhamBanLe & Mỗi cơ sở có một số dư cho một sản phẩm.\\
+CongTac & NhanVien và NgayBatDau & Nhân viên có thể trở lại cơ sở cũ trong kỳ mới.\\
+ChiTietHoaDon & HoaDon và STT & Cùng mặt hàng có thể xuất hiện ở nhiều dòng với giá khác nhau.\\
+ChiTietGoi & ChiTietHoaDon và ThuTuGoi & Hai đơn vị cùng dòng có thể có lịch và hạn sử dụng riêng.\\
+\bottomrule\end{tabularx}\par}
+
+Trong 15 thực thể, bảy thực thể có định danh riêng, bốn kiểu con kế thừa định danh và bốn thực thể được định danh qua mối kết hợp. Một dòng bán hai gói cùng loại sinh hai đơn vị phân biệt bằng ThuTuGoi. Mỗi đơn vị có lịch sử sử dụng riêng.
+
+\clearpage
+\subsection{Mối kết hợp và điều kiện tham gia}
+Mỗi nhân viên có ít nhất một kỳ công tác, trong khi một chi nhánh mới có thể chưa tiếp nhận nhân viên nào. Riêng mối kết hợp Cung cấp cho phép một gói xuất hiện ở nhiều chi nhánh và một chi nhánh cung cấp nhiều gói.
+\bang{Bản số theo hai chiều của 16 mối kết hợp}
+{\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}P{2.67cm}P{2.03cm}P{2.68cm}ccY@{}}\toprule
+\textbf{A} & \textbf{Liên kết} & \textbf{B} & \textbf{Số B/A} & \textbf{Số A/B} & \textbf{Ý nghĩa} \\
+\midrule
+HangHoiVien & Xếp hạng & HoiVien & 0..N & 1..1 & Ghi hạng hiện tại của hội viên. \\
+HoiVien & Quét thẻ & CheckIn & 0..N & 1..1 & Xác định hội viên thực hiện từng lượt vào. \\
+HoiVien & Mua & HoaDon & 0..N & 1..1 & Xác định người mua trên chứng từ, qua đó truy ra người mua từng đơn vị gói. \\
+NhanVien & Lập & HoaDon & 0..N & 1..1 & Xác định nhân viên chịu trách nhiệm lập hóa đơn, độc lập với vai trò người mua. \\
+NhanVien & Đảm nhiệm & CongTac & 1..N & 1..1 & Gắn mỗi kỳ công tác với một nhân viên. \\
+ChiNhanh & Ghi nhận & CheckIn & 0..N & 1..1 & Xác định cơ sở mà hội viên thực sự đến trong một lượt. \\
+ChiNhanh & Phát hành & HoaDon & 0..N & 1..1 & Xác định cơ sở bán hàng của hóa đơn, dùng để tổng hợp doanh thu theo nơi bán. \\
+ChiNhanh & Tiếp nhận & CongTac & 0..N & 1..1 & Xác định nơi nhân viên làm việc trong từng kỳ. \\
+ChiNhanh & Quản lý kho & TonKho & 0..N & 1..1 & Xác định chi nhánh chịu trách nhiệm về số dư của từng sản phẩm. \\
+HoaDon & Gồm & ChiTietHoaDon & 0..N & 1..1 & Xác định chứng từ chứa từng dòng bán. \\
+MatHang & Được bán & ChiTietHoaDon & 0..N & 1..1 & Xác định mặt hàng của từng dòng, bao gồm cả gói và sản phẩm bán lẻ. \\
+ChiTietHoaDon & Cấp gói & ChiTietGoi & 0..N & 1..1 & Truy ngược từng đơn vị gói đến dòng bán đã tạo ra nó. \\
+ChiTietGoi & Đặt buổi & LichHen & 0..N & 1..1 & Xác định đơn vị gói được dùng cho mỗi cuộc hẹn. Một đơn vị có thể gắn với nhiều buổi khác nhau. \\
+CongTac & Phụ trách & LichHen & 0..N & 1..1 & Gắn buổi với kỳ công tác cụ thể để xác định đồng thời người dạy và nơi dạy. \\
+SanPhamBanLe & Có tồn & TonKho & 0..N & 1..1 & Xác định sản phẩm bán lẻ mà số dư kho đang mô tả. \\
+ChiNhanh & Cung cấp & GoiDichVu & 0..N & 0..N & Ghi danh mục gói hiện có ở từng chi nhánh. \\
+\bottomrule
+\end{tabularx}\par}
+\nhan{Người sở hữu gói và nơi dạy}
+Mỗi lịch hẹn gắn với một đơn vị gói. Dòng bán và hóa đơn của đơn vị này xác định duy nhất người mua. Vì vậy, LichHen không lưu thêm mã hội viên. Kỳ công tác gắn với lịch xác định PT và chi nhánh dạy. Gói được sử dụng phải thuộc danh mục dịch vụ của chi nhánh đó.
+
+\clearpage
+\subsection{Quy tắc nghiệp vụ ngoài ký hiệu của EERD}
+Bản số của mối kết hợp \emph{Gồm} cho phép hóa đơn nháp chưa có dòng. Khi chuyển sang trạng thái đã thanh toán, hóa đơn phải có ít nhất một dòng. Điều kiện này phụ thuộc vào trạng thái chứng từ, tương tự các ràng buộc về lượt tập và hoa hồng phụ thuộc vào trạng thái buổi hẹn.
+
+\bang{Điều kiện nghiệp vụ và hệ quả đối với mô hình}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}P{2.5cm}Y@{}}\toprule
+\textbf{Mã}&\textbf{Ràng buộc nghiệp vụ}\\\midrule
+RB01--RB04 & Hội viên có gói còn hạn khi vào tập. Buổi PT được đặt trước bằng gói phù hợp. Các buổi còn chiếm chỗ của cùng PT không giao nhau. Hoa hồng thuộc nơi dạy trong kỳ tương ứng.\\
+RB05--RB06 & Hạng Silver, Gold hoặc Platinum phụ thuộc vào chi tiêu trong 12 tháng qua. Mỗi 100.000 đồng chi tiêu đủ điều kiện tương ứng một điểm.\\
+RB07--RB09 & Chỉ dòng gói mới sinh đơn vị sử dụng. Số đơn vị không vượt số lượng bán. Số lượng bán là số nguyên dương và số tồn là số nguyên không âm.\\
+RB10--RB11 & Giờ ra sau giờ vào, giờ kết thúc buổi sau giờ bắt đầu. Ngày kết thúc kỳ công tác hoặc đơn vị gói không trước ngày bắt đầu.\\
+RB12--RB14 & Ngày thu không trước ngày lập. Mỗi khoản giảm chỉ được tính một lần. Số lượt còn lại nằm trong hạn mức của đơn vị gói. Sức chứa không âm. Tỷ lệ lấp đầy chỉ xác định khi mẫu số dương.\\
+\midrule
+DX01 & Nhân viên lập hóa đơn thuộc chi nhánh phát hành vào ngày lập.\\
+DX02 & Hóa đơn đã thu phải có ít nhất một dòng. Khi thu thành công, cấp đủ số đơn vị của từng dòng gói và không cấp gói cho dòng bán lẻ.\\
+DX03--DX04 & Chỉ người mua được đặt bằng đơn vị gói của mình. Nơi vào hoặc nơi dạy phải cung cấp gói đang sử dụng, kể cả khi khác nơi bán.\\
+DX05 & Mỗi hội viên có tối đa một lượt chưa đóng trên toàn chuỗi. Các lịch còn chiếm chỗ của cùng hội viên không được giao nhau.\\
+DX06 & Các kỳ của cùng nhân viên không giao nhau. Cả buổi phải nằm trong kỳ công tác, hiệu lực gói và giờ mở cửa của nơi dạy.\\
+DX07 & Buổi PT hoàn thành tiêu một lượt của gói hữu hạn và ghi hoa hồng theo đơn giá của kỳ phụ trách. Buổi hủy không tiêu lượt.\\
+\bottomrule\end{tabularx}\par}
+
+\nhan{Hiệu lực của kỳ công tác}
+Trong ví dụ điều chuyển, kỳ công tác được biểu diễn bằng khoảng $[a,b)$, trong đó $a$ là ngày đầu tiên có hiệu lực và $b$ là ngày đầu tiên hết hiệu lực. Khi PT chuyển từ B sang C ngày 16/06, kỳ ở B kết thúc và kỳ ở C bắt đầu tại cùng mốc. Mọi buổi ngày 16/06 thuộc kỳ tại C.
+
+\clearpage
+\subsection{Giao dịch nghiệp vụ và tần suất dự kiến}
+\nhan{Giao dịch của một hội viên tại ba chi nhánh}
+Ngày 01/06/2026, nhân viên Q lập hóa đơn H cho hội viên P tại A. Dòng 1 bán hai gói PT G với giá 400.000 đồng mỗi gói, mỗi gói có ba buổi. Dòng 2 bán một bình W giá 100.000 đồng. Cả hai đơn vị gói có hiệu lực từ 01/06 đến trước 01/09. A, B và C cùng cung cấp G.
+
+P vào B từ 09:00 đến 10:00 ngày 10/06. Đơn vị gói thứ hai có ba lịch. Huấn luyện viên T dạy tại B ngày 10/06 và tại C ngày 20/06 sau khi chuyển công tác ngày 16/06. Buổi với U ngày 11/06 bị hủy. Đơn giá tại B và C lần lượt là 50.000 và 70.000 đồng mỗi buổi.
+
+Tần suất của mười nghiệp vụ là số lượt trung bình mỗi ngày theo dự toán của 12 chi nhánh. Riêng công tác và lương có 24 lượt trong 30 ngày, tương đương 0,8 lượt mỗi ngày. Các giá trị này phản ánh khối lượng dự kiến, chưa đo mức truy cập đồng thời.
+
+\bang{Mười nghiệp vụ chính của chuỗi phòng tập}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}lP{3.2cm}Yr@{}}\toprule
+\textbf{Mã}&\textbf{Nghiệp vụ}&\textbf{Tác động lên dữ liệu}&\textbf{Lượt/ngày}\\\midrule
+K01 & Hồ sơ hội viên & Q có hai vai trò nhưng chỉ một hồ sơ người. & 600\\
+K02 & Danh mục và tồn & B ngừng cung cấp G thì G bị loại khỏi danh sách dùng tại B. Tồn W tách theo cơ sở. & 60\\
+K03 & Lập hóa đơn & Q làm tại A nên được lập H tại A. Có thể bỏ dòng thêm nhầm trước khi thu. & 2.400\\
+K04 & Thanh toán & H cấp hai đơn vị gói và trừ một sản phẩm ở A. Yêu cầu thu lặp không làm tăng số gói. & 2.000\\
+K05 & Vào tập & P có hai gói phù hợp tại B. Khi P còn lượt mở tại B thì từ chối mở lượt thứ hai tại A. & 15.000\\
+K06 & Ghi giờ ra & Mỗi lượt chỉ được đóng một lần và giờ ra phải sau giờ vào. & 14.850\\
+K07 & Đặt hoặc đổi lịch & Buổi 09:30--10:30 xung đột với buổi 09:00--10:00 nếu trùng PT hoặc hội viên. & 1.200\\
+K08 & Theo dõi buổi & Hai buổi hoàn thành và một buổi hủy tiêu đúng hai lượt của đơn vị đã chọn. & 900\\
+K09 & Thống kê & Một hóa đơn có nhiều dòng và lịch vẫn đóng góp doanh thu đúng một lần. & 120\\
+K10 & Công tác và lương & T chuyển cơ sở giữa tháng. Buổi đã dạy vẫn thuộc cơ sở cũ. & 0,8\\
+\bottomrule\end{tabularx}\par}
+
+\clearpage
+\endgroup

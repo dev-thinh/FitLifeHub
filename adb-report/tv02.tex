@@ -1,0 +1,28 @@
+\phan{Lập hóa đơn và thanh toán}
+
+\subsection{Q03. Lập hóa đơn nhiều dòng}
+
+Mỗi ngày có 2.400 lần lập hóa đơn. Mỗi lần tra ba mặt hàng bình quân, tạo hai dòng rồi phát sinh trung bình 0,4 lần điều chỉnh. Trong 960 điều chỉnh, mẫu giả định 600 lần bỏ dòng và 360 lần sửa. 48 thay đổi thông tin đơn nháp có thể xảy ra cùng một lần điều chỉnh dòng.
+
+Ngày lập và nhân viên xác định nơi phát hành qua NoiLapTheoNgay. Trước khi tạo hoặc sử dụng lại cặp (MaNV, NgayLap), giao dịch đối chiếu CongTac tại chi nhánh. Một hóa đơn có nhiều dòng vẫn dùng một nơi phát hành.
+
+\subsection{Q04. Thu tiền, trừ tồn và cấp gói}
+
+Trong 2.000 đơn đã thu mỗi ngày có 3.400 dòng sản phẩm và 400 dòng gói. Tồn kho được xác định bằng cặp (MaCN, MaHang) của chi nhánh bán. Khi hai quầy cùng bán đơn vị cuối, tối đa một giao dịch được trừ tồn thành công. Với dòng gói, mỗi đơn vị được phân biệt bằng ThuTuGoi trong phạm vi (MaHoaDon, STT). Gửi lại yêu cầu thanh toán cùng một đơn đã thu không được cấp gói hoặc trừ kho lần nữa.
+
+\subsection{Q14. Xét hạng khi thanh toán}
+
+Q14 xét lịch sử theo MaHV, trạng thái thanh toán và ThoiDiemThanhToan trong 12 tháng. Mỗi hóa đơn được tính từ tổng tiền các dòng, sau đó trừ GiamGiaTheoHang một lần. Mẫu hội viên thường xuyên có 12 hóa đơn, bình quân 1,9 dòng mỗi đơn. Ba ngưỡng hạng được xét sau khi cộng chi tiêu. Giả định 5\% giao dịch làm thay đổi hạng.
+
+\bang{Tải dự kiến của Q14 trong 2.000 lượt thanh toán mỗi ngày}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}Ylrrr@{}}\toprule
+Quan hệ & Loại & Dòng/lần & Dòng/ngày & Dòng/giờ bận\\\midrule
+HoaDon & R & 12 & 24.000 & 4.000\\
+ChiTietHoaDon & R & 22,8 & 45.600 & 7.600\\
+HangHoiVien & R & 3 & 6.000 & 1.000\\
+HoiVien & U & 0,05 & 100 & 16,67\\
+Tổng &  & 37,85 & 75.700 & 12.616,67\\
+\bottomrule\end{tabularx}\par}
+
+Điểm thưởng được đối chiếu theo mức một điểm cho 100.000 đồng đủ điều kiện. Kỳ tích điểm có thể khác kỳ xét hạng. Hai tình huống cần kiểm tra là hai quầy thu tiền của cùng hội viên và một khoản thu vừa rời cửa sổ 12 tháng.

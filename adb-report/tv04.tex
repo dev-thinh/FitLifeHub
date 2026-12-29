@@ -1,0 +1,35 @@
+\phan{Báo cáo chi nhánh và toàn chuỗi}
+\subsection{Q10. Doanh thu theo chi nhánh}
+
+Đầu vào gồm mã chi nhánh và khoảng thanh toán. Ngày lập và mã nhân viên trên HoaDon được nối với NoiLapTheoNgay để xác định nơi phát hành. Thời điểm thu tiền quyết định kỳ doanh thu. Một đơn lập trước kỳ nhưng thu trong kỳ vẫn được tính tại nơi phát hành.
+
+Một tháng 30 ngày có bình quân 5.000 hóa đơn đã thu và 9.500 dòng bán mỗi chi nhánh. Mẫu đối chiếu thêm 120 cặp người lập và ngày, tổng cộng 14.620 lượt xét mỗi lần. Tiền giảm hạng được trừ một lần trên từng hóa đơn sau khi cộng các dòng. Tổng doanh thu các cơ sở phải bằng tổng toàn chuỗi trên cùng tập đơn.
+
+\subsection{Q11. Lượt đến và tỷ lệ lấp đầy theo giờ}
+
+Báo cáo lấy CheckIn theo MaCN và khoảng hiện diện giao với khung giờ. Một người đến trước đầu khung có thể vẫn hiện diện trong khung. Với các khoảng trùng của cùng người tại một cơ sở, phần giao được gộp trước khi cộng số phút.
+
+\[
+\textstyle
+\frac{\mbox{Tổng số phút hiện diện của hội viên}}
+{\mbox{Sức chứa}\ \times\ \mbox{Số phút mở cửa trong khung}}
+\times 100\%
+\]
+
+Mẫu cơ sở xét 37.125 lượt trong tháng và một dòng ChiNhanh chứa SucChua. Dữ liệu đối chứng có thêm lượt qua biên giờ và biên tháng. Khi sức chứa bằng 0 hoặc thời lượng khung bằng 0, tỷ lệ chưa xác định. Lượt thiếu giờ ra được tách để đối soát.
+
+\subsection{Q12. Gói có doanh thu cao nhất trong sáu tháng}
+
+Phép tính dự toán dùng 180 ngày. Hóa đơn đủ điều kiện được lọc theo trạng thái và thời điểm thu. ChiTietHoaDon được nối theo MaHoaDon rồi đối chiếu MaHang với GoiDichVu và MatHang. Kết quả nhóm theo gói và xếp giảm dần theo tổng tiền dòng. Đây là doanh thu trước khi phân bổ giảm giá chung của hóa đơn.
+
+\bang{Khối lượng Q12 trên toàn chuỗi}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}\toprule
+Quan hệ & Dòng/lần & Dòng/ngày\\\midrule
+HoaDon & 360.000 & 2.160.000\\
+ChiTietHoaDon & 684.000 & 4.104.000\\
+GoiDichVu và MatHang & 48 & 288\\
+Tổng & 1.044.048 & 6.264.288\\
+\bottomrule\end{tabularx}\par}
+
+Kỳ báo cáo thực tế dùng biên tháng theo lịch. Số dòng mỗi lần là cơ sở chọn truy vấn đo, còn số trang đọc và thời gian được xác định bằng thực nghiệm trên cùng dữ liệu và tham số.
